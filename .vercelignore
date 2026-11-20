@@ -1,0 +1,15 @@
+_backup_videos
+_backup_videos/**
+WhatsApp_Video_2026-10-28_at_16_55_28_frames
+WhatsApp_Video_2026-10-28_at_16_55_28_frames/**
+desktopnew_frame
+desktopnew_frame/**
+moblienew_frame
+moblienew_frame/**
+node_modules
+node_modules/**
+.next
+.next/**
+*.cjs
+*.mp4
+**/*.mp4
