@@ -36,22 +36,22 @@ export default function Home() {
       <Brands />
 
       {/* CTA section */}
-      <section className="py-section-gap bg-surface transition-all duration-1000 ease-out">
-        <div className="max-w-container-max mx-auto px-margin-desktop bg-surface-container-highest p-margin-desktop relative overflow-hidden ghost-border">
+      <section className="py-section-gap bg-[#FAF7F2] transition-all duration-1000 ease-out">
+        <div className="max-w-container-max mx-auto px-margin-desktop bg-[#FFFFFF] p-margin-desktop relative overflow-hidden rounded-3xl border border-[#E5DACB] shadow-xl">
           <div className="relative z-10 py-8 text-left flex flex-col items-start max-w-3xl lg:w-2/3 animate-fade-in">
-            <h2 className="font-headline-lg text-headline-lg text-on-surface mb-8">
+            <h2 className="font-headline-lg text-headline-lg text-[#082622] font-serif mb-6">
               Ready To Buy Your Dream Car?
             </h2>
-            <p className="font-body-lg text-on-surface-variant mb-12 text-base">
+            <p className="font-body-lg text-[#5C534E] mb-10 text-base leading-relaxed">
               Join the exclusive club of owners who demand transparency and excellence in luxury mobility with Luxury Car India.
             </p>
             <a href="/browse">
-              <button className="bg-primary text-on-primary font-label-caps text-label-caps px-16 py-6 hover:bg-primary-container transition-all font-bold text-xs tracking-widest cursor-pointer">
+              <button className="bg-[#082622] text-[#FFFFFF] hover:bg-[#C5A059] hover:text-[#082622] font-label-caps text-label-caps px-14 py-5 rounded-full transition-all font-bold text-xs tracking-widest cursor-pointer shadow-md uppercase">
                 BROWSE COLLECTION
               </button>
             </a>
           </div>
-          <div className="absolute -right-20 top-0 h-full w-1/3 opacity-20 hidden lg:block">
+          <div className="absolute -right-20 top-0 h-full w-1/3 opacity-15 hidden lg:block pointer-events-none">
             <div
               className="w-full h-full bg-cover bg-center"
               style={{

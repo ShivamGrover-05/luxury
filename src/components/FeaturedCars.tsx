@@ -119,15 +119,15 @@ export default function FeaturedCars() {
         </div>
 
         {/* Brand Selection Tabs */}
-        <div className="flex items-center justify-start lg:justify-center gap-x-8 overflow-x-auto pb-4 mb-16 border-b border-white/5 font-label-caps text-[11px] tracking-[0.2em] font-bold uppercase select-none scrollbar-none whitespace-nowrap">
+        <div className="flex items-center justify-start lg:justify-center gap-x-8 overflow-x-auto pb-4 mb-16 border-b border-[#E5DACB] font-label-caps text-[11px] tracking-[0.2em] font-bold uppercase select-none scrollbar-none whitespace-nowrap">
           {BRANDS.map((b) => (
             <button
               key={b}
               onClick={() => setSelectedBrand(b)}
-              className={`hover:text-primary transition-all duration-300 cursor-pointer pb-2 border-b-2 font-bold ${
+              className={`hover:text-[#C5A059] transition-all duration-300 cursor-pointer pb-2 border-b-2 font-bold ${
                 selectedBrand === b 
-                  ? "text-primary border-primary" 
-                  : "text-on-surface-variant/50 border-transparent hover:border-primary/20"
+                  ? "text-[#C5A059] border-[#C5A059]" 
+                  : "text-[#5C534E] border-transparent hover:border-[#C5A059]/40"
               }`}
             >
               {b}
@@ -138,24 +138,24 @@ export default function FeaturedCars() {
         {/* Cars Layout Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter min-h-[380px]">
           {filteredCars.map((car) => (
-            <a key={car.id} href={`/cars/${car.id}`} className="group cursor-pointer animate-fade-in block">
-              <div className="relative aspect-[16/10] overflow-hidden mb-6 ghost-border gold-glow transition-all duration-500">
+            <a key={car.id} href={`/cars/${car.id}`} className="group cursor-pointer animate-fade-in block bg-[#FFFFFF] p-4 rounded-2xl border border-[#E5DACB] hover:border-[#C5A059] shadow-sm hover:shadow-xl transition-all duration-500">
+              <div className="relative aspect-[16/10] overflow-hidden mb-5 rounded-xl border border-[#E5DACB]/50 transition-all duration-500">
                 <div
                   className="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
                   style={{ backgroundImage: `url('${car.imageUrl}')` }}
                 />
                 {car.verified && (
-                  <div className="absolute top-4 left-4 bg-primary text-on-primary px-4 py-1 font-label-caps text-[10px] font-bold tracking-widest">
+                  <div className="absolute top-4 left-4 bg-[#082622] text-[#FFFFFF] px-3.5 py-1 rounded font-label-caps text-[9px] font-bold tracking-widest shadow-md">
                     VERIFIED
                   </div>
                 )}
               </div>
               <div className="flex justify-between items-start mb-4">
                 <div>
-                  <h3 className="font-headline-md text-2xl text-on-surface mb-1">
+                  <h3 className="font-headline-md text-xl text-[#082622] font-bold mb-1 group-hover:text-[#C5A059] transition-colors">
                     {car.name}
                   </h3>
-                  <div className="flex gap-4 font-label-caps text-[10px] text-on-surface-variant font-bold tracking-wider">
+                  <div className="flex gap-3 font-label-caps text-[10px] text-[#5C534E] font-semibold tracking-wider">
                     <span>{car.year}</span>
                     <span>•</span>
                     <span>{car.kms}</span>
@@ -163,7 +163,7 @@ export default function FeaturedCars() {
                     <span>{car.engine}</span>
                   </div>
                 </div>
-                <div className="text-primary font-price-display text-price-display">
+                <div className="text-[#8A631E] font-price-display text-price-display font-extrabold text-lg">
                   {car.price}
                 </div>
               </div>
@@ -172,7 +172,7 @@ export default function FeaturedCars() {
                   e.preventDefault();
                   handleBookInspection(car.name);
                 }}
-                className="w-full border border-white/10 font-label-caps text-label-caps py-4 text-on-surface hover:border-primary hover:text-primary transition-all cursor-pointer font-bold text-xs tracking-widest"
+                className="w-full border border-[#DFD2C0] bg-[#FAF7F2] rounded-xl font-label-caps text-label-caps py-3 text-[#082622] hover:bg-[#082622] hover:text-[#FFFFFF] hover:border-[#082622] transition-all cursor-pointer font-bold text-xs tracking-widest shadow-xs"
               >
                 BOOK INSPECTION
               </button>

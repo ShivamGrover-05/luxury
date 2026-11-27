@@ -1,53 +1,53 @@
 @import "tailwindcss";
 
 @theme {
-  --color-inverse-on-surface: #303031;
-  --color-on-tertiary-fixed-variant: #474646;
-  --color-on-secondary-fixed: #1c1b1b;
-  --color-outline-variant: #4d4639;
-  --color-tertiary-fixed: #e5e2e1;
-  --color-surface-container-lowest: #070707;
-  --color-surface-variant: #1a1a1a;
-  --color-inverse-surface: #e3e2e2;
-  --color-on-background: #E5C453;
-  --color-primary-container: #C9A227;
-  --color-on-surface: #E5C453;
-  --color-on-primary: #1c1b1b;
-  --color-surface: #0f0f0f;
-  --color-on-primary-fixed: #1c1b1b;
-  --color-surface-container-low: #0b0b0b;
-  --color-tertiary-fixed-dim: #c8c6c5;
-  --color-secondary-fixed-dim: #c9c6c5;
-  --color-surface-container-highest: #1a1a1a;
-  --color-error-container: #93000a;
-  --color-on-secondary-fixed-variant: #474646;
-  --color-primary-fixed-dim: #D4AF37;
-  --color-tertiary-container: #aaa8a8;
-  --color-inverse-primary: #8F721A;
-  --color-on-primary-container: #402d00;
-  --color-on-tertiary: #313030;
-  --color-background: #070707;
-  --color-on-tertiary-fixed: #1c1b1b;
-  --color-on-primary-fixed-variant: #5c4202;
-  --color-surface-dim: #0b0b0b;
-  --color-surface-tint: #D4AF37;
-  --color-surface-container-high: #151515;
-  --color-on-tertiary-container: #3e3d3d;
-  --color-on-error-container: #ffdad6;
-  --color-tertiary: #c8c6c5;
-  --color-on-secondary: #313030;
-  --color-error: #ffb4ab;
-  --color-secondary-fixed: #e5e2e1;
-  --color-secondary: #c9c6c5;
-  --color-on-surface-variant: #BCA250;
-  --color-outline: #9a8f80;
-  --color-surface-container: #0f0f0f;
-  --color-primary-fixed: #FFE89E;
-  --color-on-secondary-container: #b7b4b4;
-  --color-secondary-container: #474646;
-  --color-on-error: #690005;
-  --color-surface-bright: #222222;
-  --color-primary: #D4AF37;
+  --color-inverse-on-surface: #FAF7F2;
+  --color-on-tertiary-fixed-variant: #5C534E;
+  --color-on-secondary-fixed: #082622;
+  --color-outline-variant: #E5DACB;
+  --color-tertiary-fixed: #EFE6D8;
+  --color-surface-container-lowest: #F5EFEB;
+  --color-surface-variant: #F4EFEB;
+  --color-inverse-surface: #082622;
+  --color-on-background: #082622;
+  --color-primary-container: #DFBA73;
+  --color-on-surface: #082622;
+  --color-on-primary: #082622;
+  --color-surface: #FFFFFF;
+  --color-on-primary-fixed: #082622;
+  --color-surface-container-low: #FAF7F2;
+  --color-tertiary-fixed-dim: #DFD2C0;
+  --color-secondary-fixed-dim: #DFD2C0;
+  --color-surface-container-highest: #EBE3D5;
+  --color-error-container: #FFE5E5;
+  --color-on-secondary-fixed-variant: #5C534E;
+  --color-primary-fixed-dim: #C5A059;
+  --color-tertiary-container: #EFE6D8;
+  --color-inverse-primary: #DFBA73;
+  --color-on-primary-container: #082622;
+  --color-on-tertiary: #FFFFFF;
+  --color-background: #FBF9F5;
+  --color-on-tertiary-fixed: #082622;
+  --color-on-primary-fixed-variant: #8A631E;
+  --color-surface-dim: #FAF7F2;
+  --color-surface-tint: #C5A059;
+  --color-surface-container-high: #F2ECE1;
+  --color-on-tertiary-container: #082622;
+  --color-on-error-container: #800000;
+  --color-tertiary: #8A725B;
+  --color-on-secondary: #FFFFFF;
+  --color-error: #D32F2F;
+  --color-secondary-fixed: #EFE6D8;
+  --color-secondary: #082622;
+  --color-on-surface-variant: #5C534E;
+  --color-outline: #DFD2C0;
+  --color-surface-container: #FFFFFF;
+  --color-primary-fixed: #F5E8C7;
+  --color-on-secondary-container: #082622;
+  --color-secondary-container: #EFE6D8;
+  --color-on-error: #FFFFFF;
+  --color-surface-bright: #FFFFFF;
+  --color-primary: #C5A059;
 
   /* Fonts */
   --font-sans: var(--font-dm-sans);
@@ -76,8 +76,8 @@
 }
 
 :root {
-  --background: #070707;
-  --foreground: #E5C453;
+  --background: #FBF9F5;
+  --foreground: #082622;
 }
 
 /* Absolute Zero-Overflow Base Rules */
@@ -108,28 +108,27 @@ img, video, canvas, svg {
   height: auto;
 }
 
-/* Glass Panels & Luxury Visual Utilities */
+/* Glass Panels & Luxury Visual Utilities (Light Luxury Ivory/Beige/White Edition) */
 .glass-panel {
-  background: rgba(15, 15, 15, 0.75);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(212, 175, 55, 0.15);
+  border: 1px solid #E5DACB;
+  box-shadow: 0 10px 30px rgba(11, 59, 54, 0.04);
 }
 
 .ghost-border {
-  border: 1px solid transparent;
-  background-image: linear-gradient(#070707, #070707), linear-gradient(to bottom right, rgba(255,255,255,0.05), rgba(212, 175, 55, 0.2));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
+  border: 1px solid #E5DACB;
+  background-color: #FFFFFF;
 }
 
 .gold-glow:hover {
-  box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
-  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow: 0 12px 35px rgba(197, 160, 89, 0.22);
+  border-color: rgba(197, 160, 89, 0.6);
 }
 
 .text-gold-gradient {
-  background: linear-gradient(to right, #DFBA73, #FFF3B0, #C29339);
+  background: linear-gradient(135deg, #8A631E 0%, #C5A059 50%, #8A631E 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -141,7 +140,7 @@ img, video, canvas, svg {
 }
 
 .timeline-line {
-  background: linear-gradient(90deg, rgba(212, 175, 55, 0) 0%, rgba(212, 175, 55, 1) 50%, rgba(212, 175, 55, 0) 100%);
+  background: linear-gradient(90deg, rgba(197, 160, 89, 0) 0%, rgba(197, 160, 89, 1) 50%, rgba(197, 160, 89, 0) 100%);
   height: 1px;
   width: 100%;
 }
@@ -158,22 +157,22 @@ img, video, canvas, svg {
   height: 5px;
 }
 .custom-horizontal-scrollbar::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(197, 160, 89, 0.06);
   border-radius: 9999px;
 }
 .custom-horizontal-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 55, 0.3);
+  background: rgba(197, 160, 89, 0.4);
   border-radius: 9999px;
 }
 .custom-horizontal-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 175, 55, 0.6);
+  background: rgba(197, 160, 89, 0.7);
 }
 
 /* Animations */
 @keyframes gold-pulse {
-  0% { border-color: rgba(212, 175, 55, 0.15); }
-  50% { border-color: rgba(212, 175, 55, 0.6); }
-  100% { border-color: rgba(212, 175, 55, 0.15); }
+  0% { border-color: rgba(197, 160, 89, 0.25); }
+  50% { border-color: rgba(197, 160, 89, 0.7); }
+  100% { border-color: rgba(197, 160, 89, 0.25); }
 }
 
 .animate-gold-pulse {

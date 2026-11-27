@@ -243,7 +243,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
   };
 
   return (
-    <div className="min-h-screen bg-background text-[#E5C453] relative">
+    <div className="min-h-screen bg-background text-[#082622] relative">
       <Navbar />
 
       <main className="pt-32 pb-24 max-w-container-max mx-auto px-margin-desktop space-y-12">
@@ -253,7 +253,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
           
           {/* LEFT COLUMN: Gallery */}
           <div className="lg:col-span-8 space-y-6">
-            <div className="relative aspect-[16/10] bg-[#0c0c0c] rounded-2xl overflow-hidden border border-primary/20 shadow-2xl">
+            <div className="relative aspect-[16/10] bg-[#FAF7F2] rounded-2xl overflow-hidden border border-[#DFD2C0] shadow-md">
               <div
                 className="w-full h-full bg-cover bg-center transition-all duration-700"
                 style={{ backgroundImage: `url('${galleryImages[activeImgIndex]}')` }}
@@ -267,13 +267,13 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
               {/* Prev / Next controls */}
               <button
                 onClick={() => setActiveImgIndex(prev => (prev === 0 ? galleryImages.length - 1 : prev - 1))}
-                className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 border border-white/10 flex items-center justify-center text-white hover:border-primary transition-all cursor-pointer"
+                className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#FAF7F2] border border-[#DFD2C0] flex items-center justify-center text-[#082622] hover:border-primary transition-all cursor-pointer"
               >
                 <span className="material-symbols-outlined text-sm">arrow_back_ios_new</span>
               </button>
               <button
                 onClick={() => setActiveImgIndex(prev => (prev === galleryImages.length - 1 ? 0 : prev + 1))}
-                className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 border border-white/10 flex items-center justify-center text-white hover:border-primary transition-all cursor-pointer"
+                className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#FAF7F2] border border-[#DFD2C0] flex items-center justify-center text-[#082622] hover:border-primary transition-all cursor-pointer"
               >
                 <span className="material-symbols-outlined text-sm">arrow_forward_ios</span>
               </button>
@@ -286,7 +286,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                   key={idx}
                   onClick={() => setActiveImgIndex(idx)}
                   className={`relative w-24 aspect-[16/10] bg-cover bg-center rounded-lg border overflow-hidden shrink-0 transition-all ${
-                    activeImgIndex === idx ? "border-primary scale-[1.03] shadow" : "border-white/5 opacity-55 hover:opacity-85"
+                    activeImgIndex === idx ? "border-primary scale-[1.03] shadow" : "border-[#E5DACB] opacity-55 hover:opacity-85"
                   }`}
                   style={{ backgroundImage: `url('${img}')` }}
                 />
@@ -295,7 +295,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
           </div>
 
           {/* RIGHT COLUMN: Action Buy Deck */}
-          <div className="lg:col-span-4 border border-white/5 bg-[#0a0a0a]/80 rounded-2xl p-8 space-y-6 shadow-2xl relative">
+          <div className="lg:col-span-4 border border-[#E5DACB] bg-[#FFFFFF]/80 rounded-2xl p-8 space-y-6 shadow-2xl relative">
             <div>
               <span className="font-label-caps text-[10px] tracking-[0.2em] font-bold text-primary block uppercase">
                 {car.brand} • {car.year}
@@ -308,7 +308,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
               </span>
             </div>
 
-            <div className="border-t border-b border-white/5 py-5 space-y-2">
+            <div className="border-t border-b border-[#E5DACB] py-5 space-y-2">
               <div className="text-3xl font-bold font-price-display text-primary">
                 {car.price}
               </div>
@@ -322,16 +322,16 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
             </div>
 
             {/* Trust Badges */}
-            <div className="grid grid-cols-3 gap-2 text-center border-b border-white/5 pb-5 text-[8px] font-bold uppercase text-primary/80">
-              <div className="flex flex-col items-center p-2 bg-white/[0.02] border border-white/5 rounded-lg">
+            <div className="grid grid-cols-3 gap-2 text-center border-b border-[#E5DACB] pb-5 text-[8px] font-bold uppercase text-primary/80">
+              <div className="flex flex-col items-center p-2 bg-white/[0.02] border border-[#E5DACB] rounded-lg">
                 <span className="material-symbols-outlined text-xs mb-1">verified_user</span>
                 <span>OWNER VERIFIED</span>
               </div>
-              <div className="flex flex-col items-center p-2 bg-white/[0.02] border border-white/5 rounded-lg">
+              <div className="flex flex-col items-center p-2 bg-white/[0.02] border border-[#E5DACB] rounded-lg">
                 <span className="material-symbols-outlined text-xs mb-1">fact_check</span>
                 <span>INSPECTED</span>
               </div>
-              <div className="flex flex-col items-center p-2 bg-white/[0.02] border border-white/5 rounded-lg">
+              <div className="flex flex-col items-center p-2 bg-white/[0.02] border border-[#E5DACB] rounded-lg">
                 <span className="material-symbols-outlined text-xs mb-1">description</span>
                 <span>DOCS VERIFIED</span>
               </div>
@@ -341,7 +341,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
             <div className="space-y-3">
               <button
                 onClick={() => setIsTestDriveOpen(true)}
-                className="w-full bg-primary text-black font-label-caps text-xs font-bold tracking-widest py-4 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer shadow-[0_4px_15px_rgba(212,175,55,0.2)] uppercase"
+                className="w-full bg-primary text-[#082622] font-label-caps text-xs font-bold tracking-widest py-4 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer shadow-[0_4px_15px_rgba(212,175,55,0.2)] uppercase"
               >
                 BOOK TEST DRIVE
               </button>
@@ -364,7 +364,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
 
         {/* Vehicle Overview / Description Section */}
         {car.description && (
-          <section className="bg-[#0a0a0a]/75 border border-primary/20 rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+          <section className="bg-[#FFFFFF]/75 border border-primary/20 rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10">
               <span className="font-label-caps text-[10px] tracking-[0.2em] font-bold text-primary mb-2 block uppercase">
@@ -378,38 +378,38 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
         )}
 
         {/* Row 2: Specifications Panel */}
-        <section className="bg-[#0a0a0a]/50 border border-white/5 rounded-2xl p-8 shadow">
+        <section className="bg-[#FFFFFF]/50 border border-[#E5DACB] rounded-2xl p-8 shadow">
           <h2 className="font-label-caps text-[11px] tracking-[0.2em] font-bold text-primary mb-8 uppercase">
             QUICK SPECIFICATIONS
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 text-center select-none">
-            <div className="flex flex-col p-4 bg-[#050505] border border-white/5 rounded-xl">
+            <div className="flex flex-col p-4 bg-[#FAF7F2] border border-[#E5DACB] rounded-xl">
               <span className="text-[10px] text-on-surface-variant/40 font-bold uppercase tracking-wider mb-2">YEAR</span>
               <span className="text-sm font-bold text-on-surface">{car.year}</span>
             </div>
-            <div className="flex flex-col p-4 bg-[#050505] border border-white/5 rounded-xl">
+            <div className="flex flex-col p-4 bg-[#FAF7F2] border border-[#E5DACB] rounded-xl">
               <span className="text-[10px] text-on-surface-variant/40 font-bold uppercase tracking-wider mb-2">KM DRIVEN</span>
               <span className="text-sm font-bold text-on-surface">{car.kms}</span>
             </div>
-            <div className="flex flex-col p-4 bg-[#050505] border border-white/5 rounded-xl">
+            <div className="flex flex-col p-4 bg-[#FAF7F2] border border-[#E5DACB] rounded-xl">
               <span className="text-[10px] text-on-surface-variant/40 font-bold uppercase tracking-wider mb-2">FUEL</span>
               <span className="text-sm font-bold text-on-surface">{car.fuel.toUpperCase()}</span>
             </div>
-            <div className="flex flex-col p-4 bg-[#050505] border border-white/5 rounded-xl">
+            <div className="flex flex-col p-4 bg-[#FAF7F2] border border-[#E5DACB] rounded-xl">
               <span className="text-[10px] text-on-surface-variant/40 font-bold uppercase tracking-wider mb-2">TRANSMISSION</span>
               <span className="text-sm font-bold text-on-surface">{car.transmission.toUpperCase()}</span>
             </div>
-            <div className="flex flex-col p-4 bg-[#050505] border border-white/5 rounded-xl">
+            <div className="flex flex-col p-4 bg-[#FAF7F2] border border-[#E5DACB] rounded-xl">
               <span className="text-[10px] text-on-surface-variant/40 font-bold uppercase tracking-wider mb-2">ENGINE</span>
               <span className="text-sm font-bold text-on-surface">{car.engineSize}</span>
             </div>
-            <div className="flex flex-col p-4 bg-[#050505] border border-white/5 rounded-xl">
+            <div className="flex flex-col p-4 bg-[#FAF7F2] border border-[#E5DACB] rounded-xl">
               <span className="text-[10px] text-on-surface-variant/40 font-bold uppercase tracking-wider mb-2">POWER</span>
               <span className="text-sm font-bold text-on-surface">{car.power}</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8 pt-8 border-t border-white/5 text-xs font-semibold text-on-surface/85">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8 pt-8 border-t border-[#E5DACB] text-xs font-semibold text-on-surface/85">
             <div>
               <span className="text-on-surface-variant/40 block mb-1">Ownership</span>
               <span>{car.owners}</span>
@@ -430,7 +430,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
         </section>
 
         {/* Row 3: 250+ Point Inspection — Trust Section */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-[#0b0c0c]/85 border border-primary/20 rounded-2xl p-8 lg:p-12 shadow-2xl relative overflow-hidden">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-[#FFFFFF] border border-[#DFD2C0] rounded-2xl p-8 lg:p-12 shadow-sm relative overflow-hidden">
           <div className="lg:col-span-5 space-y-6 z-10">
             <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary uppercase block">
               250+ POINT INSPECTION REPORT
@@ -474,7 +474,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                   <span>{item.cat.toUpperCase()}</span>
                   <span className="text-primary">{item.val}%</span>
                 </div>
-                <div className="w-full h-1 bg-[#1a1a1a] rounded overflow-hidden">
+                <div className="w-full h-1 bg-[#E5DACB] rounded overflow-hidden">
                   <div className="h-full bg-primary" style={{ width: `${item.val}%` }}></div>
                 </div>
               </div>
@@ -486,7 +486,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           
           {/* Timeline History */}
-          <div className="lg:col-span-6 border border-white/5 bg-[#0a0a0a]/50 rounded-2xl p-8 space-y-6">
+          <div className="lg:col-span-6 border border-[#E5DACB] bg-[#FFFFFF]/50 rounded-2xl p-8 space-y-6">
             <h3 className="font-label-caps text-[11px] tracking-[0.2em] font-bold text-primary uppercase">
               VEHICLE HISTORY
             </h3>
@@ -519,7 +519,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 pt-4 border-t border-white/5 text-[9px] font-bold text-primary/75 uppercase select-none">
+            <div className="grid grid-cols-2 gap-2 pt-4 border-t border-[#E5DACB] text-[9px] font-bold text-primary/75 uppercase select-none">
               <span>✓ Ownership Verified</span>
               <span>✓ Service History OK</span>
               <span>✓ Insurance Verified</span>
@@ -528,7 +528,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
           </div>
 
           {/* Service History Table */}
-          <div className="lg:col-span-6 border border-white/5 bg-[#0a0a0a]/50 rounded-2xl p-8 space-y-6">
+          <div className="lg:col-span-6 border border-[#E5DACB] bg-[#FFFFFF]/50 rounded-2xl p-8 space-y-6">
             <h3 className="font-label-caps text-[11px] tracking-[0.2em] font-bold text-primary uppercase">
               SERVICE RECOVERY DATA
             </h3>
@@ -536,7 +536,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-white/10 font-label-caps text-[9px] tracking-wider text-primary font-bold">
+                  <tr className="border-b border-[#DFD2C0] font-label-caps text-[9px] tracking-wider text-primary font-bold">
                     <th className="pb-3 uppercase">DATE</th>
                     <th className="pb-3 text-right uppercase">KM</th>
                     <th className="pb-3 uppercase pl-4">SERVICE</th>
@@ -570,7 +570,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
         </div>
 
         {/* Row 5: Finance Calculator */}
-        <section className="border border-white/5 bg-[#0a0a0a]/80 rounded-2xl p-8 shadow-2xl">
+        <section className="border border-[#E5DACB] bg-[#FFFFFF]/80 rounded-2xl p-8 shadow-2xl">
           <div className="flex flex-col lg:flex-row gap-10 items-center justify-between">
             <div className="space-y-4 max-w-sm">
               <span className="font-label-caps text-xs tracking-widest font-bold text-primary block uppercase">
@@ -590,7 +590,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
 
               <button
                 onClick={() => alert("Connecting finance terminal credentials...")}
-                className="bg-primary text-black font-label-caps text-[10px] font-bold tracking-widest px-8 py-3 rounded-full hover:scale-105 transition-transform cursor-pointer uppercase shadow-[0_2px_8px_rgba(212,175,55,0.25)]"
+                className="bg-primary text-[#082622] font-label-caps text-[10px] font-bold tracking-widest px-8 py-3 rounded-full hover:scale-105 transition-transform cursor-pointer uppercase shadow-[0_2px_8px_rgba(212,175,55,0.25)]"
               >
                 CHECK FINANCE ELIGIBILITY →
               </button>
@@ -610,7 +610,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                   step={50000}
                   value={calcPrice}
                   onChange={(e) => setCalcPrice(parseFloat(e.target.value))}
-                  className="w-full accent-primary h-1 bg-[#1c1c1c] rounded-lg appearance-none cursor-pointer"
+                  className="w-full accent-primary h-1 bg-[#DFD2C0] rounded-lg appearance-none cursor-pointer"
                 />
               </div>
 
@@ -626,7 +626,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                   step={50000}
                   value={downPayment}
                   onChange={(e) => setDownPayment(parseFloat(e.target.value))}
-                  className="w-full accent-primary h-1 bg-[#1c1c1c] rounded-lg appearance-none cursor-pointer"
+                  className="w-full accent-primary h-1 bg-[#DFD2C0] rounded-lg appearance-none cursor-pointer"
                 />
               </div>
 
@@ -642,7 +642,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                   step={1}
                   value={tenureYears}
                   onChange={(e) => setTenureYears(parseInt(e.target.value))}
-                  className="w-full accent-primary h-1 bg-[#1c1c1c] rounded-lg appearance-none cursor-pointer"
+                  className="w-full accent-primary h-1 bg-[#DFD2C0] rounded-lg appearance-none cursor-pointer"
                 />
               </div>
 
@@ -658,7 +658,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                   step={0.1}
                   value={interestRate}
                   onChange={(e) => setInterestRate(parseFloat(e.target.value))}
-                  className="w-full accent-primary h-1 bg-[#1c1c1c] rounded-lg appearance-none cursor-pointer"
+                  className="w-full accent-primary h-1 bg-[#DFD2C0] rounded-lg appearance-none cursor-pointer"
                 />
               </div>
             </div>
@@ -667,7 +667,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
         </section>
 
         {/* Row 6: Features list */}
-        <section className="bg-[#0a0a0a]/50 border border-white/5 rounded-2xl p-8">
+        <section className="bg-[#FFFFFF]/50 border border-[#E5DACB] rounded-2xl p-8">
           <h2 className="font-label-caps text-[11px] tracking-[0.2em] font-bold text-primary mb-8 uppercase">
             FEATURES & EQUIPMENT
           </h2>
@@ -687,7 +687,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
         </section>
 
         {/* Row 7: Seller Trust Card */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border border-white/5 bg-[#0a0a0a]/50 rounded-2xl p-8 shadow select-none">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border border-[#E5DACB] bg-[#FFFFFF]/50 rounded-2xl p-8 shadow select-none">
           <div className="lg:col-span-8 flex flex-col sm:flex-row gap-6 items-start sm:items-center">
             <div className="w-16 h-16 rounded-full border border-primary/20 bg-white/[0.02] flex items-center justify-center text-primary text-xl font-bold shrink-0">
               {car.brand.charAt(0)}
@@ -709,7 +709,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
             </button>
             <button
               onClick={() => alert("Concierge call requested. A callback is scheduled.")}
-              className="flex-1 bg-primary text-black font-label-caps text-[10px] font-bold tracking-widest py-3 rounded-xl hover:scale-105 transition-all cursor-pointer uppercase font-bold"
+              className="flex-1 bg-primary text-[#082622] font-label-caps text-[10px] font-bold tracking-widest py-3 rounded-xl hover:scale-105 transition-all cursor-pointer uppercase font-bold"
             >
               REQUEST CALL
             </button>
@@ -717,14 +717,14 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
         </section>
 
         {/* Row 8: You May Also Like / Similars */}
-        <section className="border-t border-white/5 pt-16">
+        <section className="border-t border-[#E5DACB] pt-16">
           <div className="mb-12">
             <span className="font-label-caps text-xs tracking-widest font-bold text-primary block mb-3">RECOMMENDATIONS</span>
             <h2 className="font-headline-lg text-headline-lg text-on-surface">YOU MAY ALSO LIKE</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {CARS_DATABASE.filter(c => c.id !== car.id).slice(0, 3).map(simCar => (
-              <div key={simCar.id} className="group bg-[#090909]/90 border border-white/5 rounded-xl overflow-hidden hover:border-primary/30 transition-all duration-300">
+              <div key={simCar.id} className="group bg-[#FFFFFF] border border-[#E5DACB] rounded-xl overflow-hidden hover:border-primary/40 transition-all duration-300 shadow-sm hover:shadow-md">
                 <div className="relative aspect-[16/10] overflow-hidden shrink-0">
                   <div
                     className="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
@@ -748,7 +748,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                   </div>
                   <a
                     href={`/cars/${simCar.id}`}
-                    className="block w-full text-center bg-[#070707] border border-white/10 hover:border-primary text-on-surface hover:text-primary font-label-caps text-[9px] font-bold tracking-widest py-3 rounded-lg transition-colors uppercase"
+                    className="block w-full text-center bg-[#FBF9F5] border border-[#DFD2C0] hover:border-primary text-on-surface hover:text-primary font-label-caps text-[9px] font-bold tracking-widest py-3 rounded-lg transition-colors uppercase"
                   >
                     VIEW DETAILS →
                   </a>
@@ -763,12 +763,12 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
       {/* MODAL 1: Book Test Drive Form */}
       {isTestDriveOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm animate-fade-in p-6 select-none">
-          <div className="w-full max-w-md bg-[#0a0a0a] border border-primary/30 rounded-2xl p-8 shadow-2xl flex flex-col gap-5 animate-fade-up">
-            <div className="flex justify-between items-center pb-3 border-b border-white/5">
+          <div className="w-full max-w-md bg-[#FFFFFF] border border-primary/30 rounded-2xl p-8 shadow-2xl flex flex-col gap-5 animate-fade-up">
+            <div className="flex justify-between items-center pb-3 border-b border-[#E5DACB]">
               <span className="font-label-caps text-xs tracking-widest font-bold text-on-surface">BOOK A TEST DRIVE</span>
               <button
                 onClick={() => setIsTestDriveOpen(false)}
-                className="w-7 h-7 rounded-full border border-white/10 flex items-center justify-center text-on-surface/75 hover:text-primary cursor-pointer"
+                className="w-7 h-7 rounded-full border border-[#DFD2C0] flex items-center justify-center text-on-surface/75 hover:text-primary cursor-pointer"
               >
                 <span className="material-symbols-outlined text-xs">close</span>
               </button>
@@ -786,7 +786,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                     type="date"
                     value={testDriveDate}
                     onChange={(e) => setTestDriveDate(e.target.value)}
-                    className="bg-transparent border border-white/15 rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface"
+                    className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
@@ -795,7 +795,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                     type="time"
                     value={testDriveTime}
                     onChange={(e) => setTestDriveTime(e.target.value)}
-                    className="bg-transparent border border-white/15 rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface"
+                    className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface"
                   />
                 </div>
               </div>
@@ -805,10 +805,10 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                 <select
                   value={testDriveLoc}
                   onChange={(e) => setTestDriveLoc(e.target.value)}
-                  className="bg-transparent border border-white/15 rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface cursor-pointer"
+                  className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface cursor-pointer"
                 >
-                  <option value="Home Delivery" className="bg-[#070707]">Deliver to my location (Gurgaon)</option>
-                  <option value="Showroom Private View" className="bg-[#070707]">Visit verified partner lounge</option>
+                  <option value="Home Delivery" className="bg-[#FBF9F5]">Deliver to my location (Gurgaon)</option>
+                  <option value="Showroom Private View" className="bg-[#FBF9F5]">Visit verified partner lounge</option>
                 </select>
               </div>
 
@@ -819,7 +819,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                   placeholder="Enter full name"
                   value={buyerName}
                   onChange={(e) => setBuyerName(e.target.value)}
-                  className="bg-transparent border border-white/15 rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface"
+                  className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface"
                 />
               </div>
 
@@ -830,7 +830,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                   placeholder="Enter mobile number"
                   value={buyerPhone}
                   onChange={(e) => setBuyerPhone(e.target.value)}
-                  className="bg-transparent border border-white/15 rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface"
+                  className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface"
                 />
               </div>
             </div>
@@ -840,7 +840,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                 alert("Test drive details submitted successfully. Our lounge rep will call you within 15 minutes.");
                 setIsTestDriveOpen(false);
               }}
-              className="bg-primary text-black font-label-caps text-[10px] font-bold tracking-widest py-3.5 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase w-full mt-2"
+              className="bg-primary text-[#082622] font-label-caps text-[10px] font-bold tracking-widest py-3.5 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase w-full mt-2"
             >
               BOOK TEST DRIVE NOW
             </button>
@@ -851,12 +851,12 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
       {/* MODAL 2: Make An Offer Form */}
       {isOfferOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm animate-fade-in p-6 select-none">
-          <div className="w-full max-w-sm bg-[#0a0a0a] border border-primary/30 rounded-2xl p-8 shadow-2xl flex flex-col gap-5 animate-fade-up">
-            <div className="flex justify-between items-center pb-3 border-b border-white/5">
+          <div className="w-full max-w-sm bg-[#FFFFFF] border border-primary/30 rounded-2xl p-8 shadow-2xl flex flex-col gap-5 animate-fade-up">
+            <div className="flex justify-between items-center pb-3 border-b border-[#E5DACB]">
               <span className="font-label-caps text-xs tracking-widest font-bold text-on-surface">MAKE AN OFFER</span>
               <button
                 onClick={() => setIsOfferOpen(false)}
-                className="w-7 h-7 rounded-full border border-white/10 flex items-center justify-center text-on-surface/75 hover:text-primary cursor-pointer"
+                className="w-7 h-7 rounded-full border border-[#DFD2C0] flex items-center justify-center text-on-surface/75 hover:text-primary cursor-pointer"
               >
                 <span className="material-symbols-outlined text-xs">close</span>
               </button>
@@ -874,7 +874,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                 placeholder='e.g. "₹75L"'
                 value={offerVal}
                 onChange={(e) => setOfferVal(e.target.value)}
-                className="bg-transparent border border-white/15 rounded-lg px-3 py-3 outline-none focus:border-primary text-on-surface"
+                className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-3 outline-none focus:border-primary text-on-surface"
               />
             </div>
 
@@ -883,7 +883,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
               <textarea
                 placeholder="Include custom terms (optional)"
                 rows={3}
-                className="bg-transparent border border-white/15 rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface resize-none"
+                className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface resize-none"
               />
             </div>
 
@@ -896,7 +896,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                 alert(`Offer of ${offerVal} submitted to the verified owner. You will be notified on response.`);
                 setIsOfferOpen(false);
               }}
-              className="bg-primary text-black font-label-caps text-[10px] font-bold tracking-widest py-3.5 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase w-full"
+              className="bg-primary text-[#082622] font-label-caps text-[10px] font-bold tracking-widest py-3.5 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase w-full"
             >
               SUBMIT OFFER
             </button>
@@ -907,12 +907,12 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
       {/* MODAL 3: Enquire Now Form */}
       {isEnquireOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm animate-fade-in p-6 select-none">
-          <div className="w-full max-w-sm bg-[#0a0a0a] border border-primary/30 rounded-2xl p-8 shadow-2xl flex flex-col gap-5 animate-fade-up">
-            <div className="flex justify-between items-center pb-3 border-b border-white/5">
+          <div className="w-full max-w-sm bg-[#FFFFFF] border border-primary/30 rounded-2xl p-8 shadow-2xl flex flex-col gap-5 animate-fade-up">
+            <div className="flex justify-between items-center pb-3 border-b border-[#E5DACB]">
               <span className="font-label-caps text-xs tracking-widest font-bold text-on-surface">ENQUIRE NOW</span>
               <button
                 onClick={() => setIsEnquireOpen(false)}
-                className="w-7 h-7 rounded-full border border-white/10 flex items-center justify-center text-on-surface/75 hover:text-primary cursor-pointer"
+                className="w-7 h-7 rounded-full border border-[#DFD2C0] flex items-center justify-center text-on-surface/75 hover:text-primary cursor-pointer"
               >
                 <span className="material-symbols-outlined text-xs">close</span>
               </button>
@@ -928,7 +928,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                 <input
                   type="text"
                   placeholder="Enter full name"
-                  className="bg-transparent border border-white/15 rounded-lg px-3 py-2.5 outline-none focus:border-primary text-on-surface"
+                  className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-2.5 outline-none focus:border-primary text-on-surface"
                 />
               </div>
 
@@ -937,7 +937,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                 <input
                   type="tel"
                   placeholder="Enter mobile number"
-                  className="bg-transparent border border-white/15 rounded-lg px-3 py-2.5 outline-none focus:border-primary text-on-surface"
+                  className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-2.5 outline-none focus:border-primary text-on-surface"
                 />
               </div>
 
@@ -946,7 +946,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                 <input
                   type="email"
                   placeholder="Enter email address"
-                  className="bg-transparent border border-white/15 rounded-lg px-3 py-2.5 outline-none focus:border-primary text-on-surface"
+                  className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-2.5 outline-none focus:border-primary text-on-surface"
                 />
               </div>
 
@@ -955,7 +955,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                 <textarea
                   placeholder="Ask our luxury concierge specialists a question..."
                   rows={3}
-                  className="bg-transparent border border-white/15 rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface resize-none"
+                  className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface resize-none"
                 />
               </div>
             </div>
@@ -965,7 +965,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                 alert("Enquiry submitted successfully. A luxury car specialist will contact you shortly.");
                 setIsEnquireOpen(false);
               }}
-              className="bg-primary text-black font-label-caps text-[10px] font-bold tracking-widest py-3.5 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase w-full mt-2"
+              className="bg-primary text-[#082622] font-label-caps text-[10px] font-bold tracking-widest py-3.5 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase w-full mt-2"
             >
               SUBMIT ENQUIRY
             </button>
@@ -975,7 +975,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
 
       {/* Sticky Action Footer Bar (Desktop & Mobile) */}
       {showStickyBar && (
-        <div className="fixed bottom-0 left-0 w-full bg-[#0a0a0a]/95 border-t border-primary/20 backdrop-blur-md py-4 px-6 z-30 shadow-[0_-4px_20px_rgba(0,0,0,0.6)] animate-fade-in">
+        <div className="fixed bottom-0 left-0 w-full bg-[#FFFFFF]/95 border-t border-primary/20 backdrop-blur-md py-4 px-6 z-30 shadow-[0_-4px_20px_rgba(0,0,0,0.6)] animate-fade-in">
           <div className="max-w-container-max mx-auto flex items-center justify-between gap-6">
             
             {/* Left title info */}
@@ -994,13 +994,13 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setIsTestDriveOpen(true)}
-                className="bg-primary text-black font-label-caps text-[9px] font-bold tracking-widest px-6 py-2.5 rounded-lg hover:scale-105 transition-transform cursor-pointer uppercase"
+                className="bg-primary text-[#082622] font-label-caps text-[9px] font-bold tracking-widest px-6 py-2.5 rounded-lg hover:scale-105 transition-transform cursor-pointer uppercase"
               >
                 BOOK TEST DRIVE
               </button>
               <button
                 onClick={() => setIsOfferOpen(true)}
-                className="hidden sm:inline-block bg-[#111111] border border-primary/45 text-primary font-label-caps text-[9px] font-bold tracking-widest px-6 py-2.5 rounded-lg hover:bg-primary/10 transition-all cursor-pointer uppercase"
+                className="hidden sm:inline-block bg-[#FAF7F2] border border-primary/45 text-primary font-label-caps text-[9px] font-bold tracking-widest px-6 py-2.5 rounded-lg hover:bg-primary/10 transition-all cursor-pointer uppercase"
               >
                 MAKE AN OFFER
               </button>

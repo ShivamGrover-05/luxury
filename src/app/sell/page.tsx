@@ -67,7 +67,7 @@ const INITIAL_FORM: FormData = {
 function FaqItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border-b border-white/5">
+    <div className="border-b border-[#E5DACB]">
       <button
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between py-5 text-left gap-4 cursor-pointer"
@@ -126,7 +126,7 @@ export default function SellPage() {
           const active = step === stepNum;
           return (
             <div key={s} className="flex flex-col items-center gap-1 flex-1">
-              <div className={`w-7 h-7 rounded-full flex items-center justify-center text-[9px] font-bold font-label-caps transition-all ${done ? "bg-primary text-black" : active ? "bg-primary/20 border border-primary text-primary" : "bg-white/5 border border-white/10 text-on-surface-variant/30"}`}>
+              <div className={`w-7 h-7 rounded-full flex items-center justify-center text-[9px] font-bold font-label-caps transition-all ${done ? "bg-primary text-black" : active ? "bg-primary/20 border border-primary text-primary" : "bg-white/5 border border-[#DFD2C0] text-on-surface-variant/30"}`}>
                 {done ? "✓" : String(stepNum).padStart(2, "0")}
               </div>
               <span className={`font-label-caps text-[7px] tracking-widest font-bold hidden sm:block ${active ? "text-primary" : done ? "text-primary/60" : "text-on-surface-variant/30"}`}>{s.toUpperCase()}</span>
@@ -158,26 +158,26 @@ export default function SellPage() {
               ].map(f => (
                 <div key={f.key} className="flex flex-col gap-2">
                   <span className="font-label-caps text-[9px] tracking-wider font-bold text-primary">{f.label}</span>
-                  <select value={form[f.key]} onChange={e => set(f.key, e.target.value)} className="bg-[#0d0d0d] border border-white/10 rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary cursor-pointer">
+                  <select value={form[f.key]} onChange={e => set(f.key, e.target.value)} className="bg-[#FFFFFF] border border-[#DFD2C0] rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary cursor-pointer">
                     <option value="">Select {f.label.toLowerCase()}</option>
-                    {f.opts.map(o => <option key={o} value={o} className="bg-[#070707]">{o}</option>)}
+                    {f.opts.map(o => <option key={o} value={o} className="bg-[#FBF9F5]">{o}</option>)}
                   </select>
                 </div>
               ))}
               <div className="flex flex-col gap-2">
                 <span className="font-label-caps text-[9px] tracking-wider font-bold text-primary">MODEL</span>
-                <input value={form.model} onChange={e => set("model", e.target.value)} placeholder="e.g. X5, 911, E-Class" className="bg-[#0d0d0d] border border-white/10 rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25" />
+                <input value={form.model} onChange={e => set("model", e.target.value)} placeholder="e.g. X5, 911, E-Class" className="bg-[#FFFFFF] border border-[#DFD2C0] rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25" />
               </div>
               <div className="flex flex-col gap-2">
                 <span className="font-label-caps text-[9px] tracking-wider font-bold text-primary">VARIANT</span>
-                <input value={form.variant} onChange={e => set("variant", e.target.value)} placeholder="e.g. xDrive40i M Sport" className="bg-[#0d0d0d] border border-white/10 rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25" />
+                <input value={form.variant} onChange={e => set("variant", e.target.value)} placeholder="e.g. xDrive40i M Sport" className="bg-[#FFFFFF] border border-[#DFD2C0] rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25" />
               </div>
             </div>
             <div className="space-y-3">
               <span className="font-label-caps text-[9px] tracking-wider font-bold text-primary block">FUEL TYPE</span>
               <div className="flex flex-wrap gap-3">
                 {["Petrol", "Diesel", "Hybrid", "Electric"].map(f => (
-                  <button key={f} onClick={() => set("fuel", f)} className={`px-5 py-2.5 rounded-full border font-label-caps text-[9px] font-bold tracking-widest cursor-pointer transition-all ${form.fuel === f ? "bg-primary text-black border-transparent" : "border-white/10 text-on-surface-variant/60 hover:border-primary/40"}`}>{f}</button>
+                  <button key={f} onClick={() => set("fuel", f)} className={`px-5 py-2.5 rounded-full border font-label-caps text-[9px] font-bold tracking-widest cursor-pointer transition-all ${form.fuel === f ? "bg-primary text-black border-transparent" : "border-[#DFD2C0] text-on-surface-variant/60 hover:border-primary/40"}`}>{f}</button>
                 ))}
               </div>
             </div>
@@ -185,7 +185,7 @@ export default function SellPage() {
               <span className="font-label-caps text-[9px] tracking-wider font-bold text-primary block">TRANSMISSION</span>
               <div className="flex gap-3">
                 {["Automatic", "Manual"].map(t => (
-                  <button key={t} onClick={() => set("transmission", t)} className={`flex-1 py-3 rounded-xl border font-label-caps text-[9px] font-bold tracking-widest cursor-pointer transition-all ${form.transmission === t ? "bg-primary text-black border-transparent" : "border-white/10 text-on-surface-variant/60 hover:border-primary/40"}`}>{t}</button>
+                  <button key={t} onClick={() => set("transmission", t)} className={`flex-1 py-3 rounded-xl border font-label-caps text-[9px] font-bold tracking-widest cursor-pointer transition-all ${form.transmission === t ? "bg-primary text-black border-transparent" : "border-[#DFD2C0] text-on-surface-variant/60 hover:border-primary/40"}`}>{t}</button>
                 ))}
               </div>
             </div>
@@ -209,26 +209,26 @@ export default function SellPage() {
               ].map(f => (
                 <div key={f.key} className="flex flex-col gap-2">
                   <span className="font-label-caps text-[9px] tracking-wider font-bold text-primary">{f.label}</span>
-                  <input type={f.type} value={form[f.key]} onChange={e => set(f.key, e.target.value)} placeholder={f.ph} className="bg-[#0d0d0d] border border-white/10 rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25" />
+                  <input type={f.type} value={form[f.key]} onChange={e => set(f.key, e.target.value)} placeholder={f.ph} className="bg-[#FFFFFF] border border-[#DFD2C0] rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25" />
                 </div>
               ))}
               <div className="flex flex-col gap-2">
                 <span className="font-label-caps text-[9px] tracking-wider font-bold text-primary">REGISTRATION STATE</span>
-                <select value={form.regState} onChange={e => set("regState", e.target.value)} className="bg-[#0d0d0d] border border-white/10 rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary cursor-pointer">
+                <select value={form.regState} onChange={e => set("regState", e.target.value)} className="bg-[#FFFFFF] border border-[#DFD2C0] rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary cursor-pointer">
                   <option value="">Select state</option>
-                  {STATES.map(s => <option key={s} value={s} className="bg-[#070707]">{s}</option>)}
+                  {STATES.map(s => <option key={s} value={s} className="bg-[#FBF9F5]">{s}</option>)}
                 </select>
               </div>
               <div className="flex flex-col gap-2">
                 <span className="font-label-caps text-[9px] tracking-wider font-bold text-primary">REGISTRATION NUMBER</span>
-                <input value={form.regNumber} onChange={e => set("regNumber", e.target.value)} placeholder="e.g. HR26AA0000" className="bg-[#0d0d0d] border border-white/10 rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25" />
+                <input value={form.regNumber} onChange={e => set("regNumber", e.target.value)} placeholder="e.g. HR26AA0000" className="bg-[#FFFFFF] border border-[#DFD2C0] rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25" />
               </div>
             </div>
             <div className="space-y-3">
               <span className="font-label-caps text-[9px] tracking-wider font-bold text-primary block">NUMBER OF OWNERS</span>
               <div className="flex flex-wrap gap-3">
                 {["1st Owner", "2nd Owner", "3rd Owner", "4+"].map(o => (
-                  <button key={o} onClick={() => set("owners", o)} className={`px-5 py-2.5 rounded-full border font-label-caps text-[9px] font-bold tracking-widest cursor-pointer transition-all ${form.owners === o ? "bg-primary text-black border-transparent" : "border-white/10 text-on-surface-variant/60 hover:border-primary/40"}`}>{o}</button>
+                  <button key={o} onClick={() => set("owners", o)} className={`px-5 py-2.5 rounded-full border font-label-caps text-[9px] font-bold tracking-widest cursor-pointer transition-all ${form.owners === o ? "bg-primary text-black border-transparent" : "border-[#DFD2C0] text-on-surface-variant/60 hover:border-primary/40"}`}>{o}</button>
                 ))}
               </div>
             </div>
@@ -236,13 +236,13 @@ export default function SellPage() {
               <span className="font-label-caps text-[9px] tracking-wider font-bold text-primary block">INSURANCE STATUS</span>
               <div className="flex flex-wrap gap-3">
                 {["Comprehensive", "Third Party", "Expired"].map(i => (
-                  <button key={i} onClick={() => set("insuranceStatus", i)} className={`px-5 py-2.5 rounded-full border font-label-caps text-[9px] font-bold tracking-widest cursor-pointer transition-all ${form.insuranceStatus === i ? "bg-primary text-black border-transparent" : "border-white/10 text-on-surface-variant/60 hover:border-primary/40"}`}>{i}</button>
+                  <button key={i} onClick={() => set("insuranceStatus", i)} className={`px-5 py-2.5 rounded-full border font-label-caps text-[9px] font-bold tracking-widest cursor-pointer transition-all ${form.insuranceStatus === i ? "bg-primary text-black border-transparent" : "border-[#DFD2C0] text-on-surface-variant/60 hover:border-primary/40"}`}>{i}</button>
                 ))}
               </div>
             </div>
 
             {/* Pricing widget */}
-            <div className="border border-primary/15 bg-primary/5 rounded-xl p-5 space-y-4">
+            <div className="border border-[#DFD2C0] bg-primary/5 rounded-xl p-5 space-y-4">
               <span className="font-label-caps text-[10px] tracking-widest font-bold text-primary block">WHAT'S YOUR EXPECTED PRICE?</span>
               <div className="flex items-center gap-3">
                 <span className="text-on-surface-variant/50 font-bold text-sm">₹</span>
@@ -251,12 +251,12 @@ export default function SellPage() {
                   value={form.askingPrice}
                   onChange={e => set("askingPrice", e.target.value)}
                   placeholder="Enter amount in Lakhs"
-                  className="flex-1 bg-transparent border border-white/10 rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25"
+                  className="flex-1 bg-transparent border border-[#DFD2C0] rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25"
                 />
                 <span className="text-on-surface-variant/40 text-[10px] font-medium">LAKH</span>
               </div>
               {marketMin && (
-                <div className="bg-[#070707] rounded-lg p-3 space-y-1">
+                <div className="bg-[#FBF9F5] rounded-lg p-3 space-y-1">
                   <span className="text-[9px] font-label-caps tracking-widest text-primary/60 font-bold">INDICATIVE MARKET RANGE</span>
                   <div className="text-sm font-bold text-primary">₹{marketMin}L – ₹{marketMax}L</div>
                   <p className="text-[9px] text-on-surface-variant/40 font-medium">Final asking price remains your decision.</p>
@@ -264,7 +264,7 @@ export default function SellPage() {
               )}
             </div>
 
-            <p className="text-[9px] text-on-surface-variant/35 font-medium leading-relaxed border-t border-white/5 pt-4">
+            <p className="text-[9px] text-on-surface-variant/35 font-medium leading-relaxed border-t border-[#E5DACB] pt-4">
               ✓ Your registration details are securely stored and will not be publicly displayed without your approval.
             </p>
           </div>
@@ -304,7 +304,7 @@ export default function SellPage() {
                 <p className="text-xs text-on-surface/85 font-semibold">{item.q}</p>
                 <div className="flex flex-wrap gap-3">
                   {item.opts.map(o => (
-                    <button key={o} onClick={() => set(item.key, o)} className={`px-5 py-2.5 rounded-full border font-label-caps text-[9px] font-bold tracking-widest cursor-pointer transition-all ${form[item.key] === o ? "bg-primary text-black border-transparent" : "border-white/10 text-on-surface-variant/60 hover:border-primary/40"}`}>{o}</button>
+                    <button key={o} onClick={() => set(item.key, o)} className={`px-5 py-2.5 rounded-full border font-label-caps text-[9px] font-bold tracking-widest cursor-pointer transition-all ${form[item.key] === o ? "bg-primary text-black border-transparent" : "border-[#DFD2C0] text-on-surface-variant/60 hover:border-primary/40"}`}>{o}</button>
                   ))}
                 </div>
               </div>
@@ -317,7 +317,7 @@ export default function SellPage() {
                   onChange={e => set("modDesc", e.target.value)}
                   rows={3}
                   placeholder="Describe any modifications to the vehicle..."
-                  className="bg-[#0d0d0d] border border-white/10 rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25 resize-none"
+                  className="bg-[#FFFFFF] border border-[#DFD2C0] rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25 resize-none"
                 />
               </div>
             )}
@@ -337,7 +337,7 @@ export default function SellPage() {
             {/* Upload Drop Zone */}
             <div
               onClick={() => fileRef.current?.click()}
-              className="border-2 border-dashed border-primary/20 rounded-xl p-10 flex flex-col items-center justify-center gap-3 cursor-pointer hover:border-primary/50 transition-all bg-[#0a0a0a]/40 text-center"
+              className="border-2 border-dashed border-[#DFD2C0] rounded-xl p-10 flex flex-col items-center justify-center gap-3 cursor-pointer hover:border-primary/50 transition-all bg-[#FFFFFF]/40 text-center"
             >
               <span className="material-symbols-outlined text-primary text-3xl">add_photo_alternate</span>
               <span className="font-label-caps text-xs tracking-widest text-primary font-bold">CLICK TO UPLOAD PHOTOS</span>
@@ -357,14 +357,14 @@ export default function SellPage() {
             {photos.length > 0 && (
               <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
                 {photos.map((ph, idx) => (
-                  <div key={idx} className="relative group aspect-square rounded-lg overflow-hidden border border-white/5">
+                  <div key={idx} className="relative group aspect-square rounded-lg overflow-hidden border border-[#E5DACB]">
                     <img src={ph} alt={`Photo ${idx + 1}`} className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <button onClick={() => removePhoto(idx)} className="text-white hover:text-red-400 cursor-pointer">
+                    <div className="absolute inset-0 bg-[#FAF7F2] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <button onClick={() => removePhoto(idx)} className="text-[#082622] hover:text-red-400 cursor-pointer">
                         <span className="material-symbols-outlined text-sm">delete</span>
                       </button>
                     </div>
-                    <div className="absolute bottom-1 right-1 bg-black/60 text-[7px] font-bold text-primary px-1 rounded">{idx + 1}</div>
+                    <div className="absolute bottom-1 right-1 bg-[#FAF7F2] text-[7px] font-bold text-primary px-1 rounded">{idx + 1}</div>
                   </div>
                 ))}
               </div>
@@ -391,7 +391,7 @@ export default function SellPage() {
               ].map(f => (
                 <div key={f.key} className="flex flex-col gap-2">
                   <span className="font-label-caps text-[9px] tracking-wider font-bold text-primary">{f.label}</span>
-                  <input type={f.type} value={form[f.key]} onChange={e => set(f.key, e.target.value)} placeholder={f.ph} className="bg-[#0d0d0d] border border-white/10 rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25" />
+                  <input type={f.type} value={form[f.key]} onChange={e => set(f.key, e.target.value)} placeholder={f.ph} className="bg-[#FFFFFF] border border-[#DFD2C0] rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25" />
                 </div>
               ))}
             </div>
@@ -399,11 +399,11 @@ export default function SellPage() {
               <span className="font-label-caps text-[9px] tracking-wider font-bold text-primary block">PREFERRED CONTACT METHOD</span>
               <div className="flex gap-3">
                 {["Phone", "WhatsApp", "Email"].map(m => (
-                  <button key={m} onClick={() => set("contactMethod", m)} className={`flex-1 py-3 rounded-xl border font-label-caps text-[9px] font-bold tracking-widest cursor-pointer transition-all ${form.contactMethod === m ? "bg-primary text-black border-transparent" : "border-white/10 text-on-surface-variant/60 hover:border-primary/40"}`}>{m}</button>
+                  <button key={m} onClick={() => set("contactMethod", m)} className={`flex-1 py-3 rounded-xl border font-label-caps text-[9px] font-bold tracking-widest cursor-pointer transition-all ${form.contactMethod === m ? "bg-primary text-black border-transparent" : "border-[#DFD2C0] text-on-surface-variant/60 hover:border-primary/40"}`}>{m}</button>
                 ))}
               </div>
             </div>
-            <div className="border border-primary/15 rounded-xl p-4 space-y-1 bg-primary/5">
+            <div className="border border-[#DFD2C0] rounded-xl p-4 space-y-1 bg-primary/5">
               <p className="text-[9px] text-primary/80 font-label-caps font-bold tracking-wider">OTP VERIFICATION</p>
               <p className="text-[10px] text-on-surface-variant/60 font-medium">An OTP will be sent to your mobile number to verify your account before submission.</p>
             </div>
@@ -423,7 +423,7 @@ export default function SellPage() {
             </div>
 
             {photos.length > 0 && (
-              <div className="aspect-[16/7] rounded-xl overflow-hidden border border-white/5">
+              <div className="aspect-[16/7] rounded-xl overflow-hidden border border-[#E5DACB]">
                 <img src={photos[0]} alt="Primary" className="w-full h-full object-cover" />
               </div>
             )}
@@ -453,8 +453,8 @@ export default function SellPage() {
                 ]
               },
             ].map(section => (
-              <div key={section.label} className="border border-white/5 rounded-xl overflow-hidden">
-                <div className="flex justify-between items-center px-5 py-3 bg-[#0a0a0a] border-b border-white/5">
+              <div key={section.label} className="border border-[#E5DACB] rounded-xl overflow-hidden">
+                <div className="flex justify-between items-center px-5 py-3 bg-[#FFFFFF] border-b border-[#E5DACB]">
                   <span className="font-label-caps text-[9px] tracking-widest font-bold text-primary">{section.label}</span>
                   <button onClick={() => setStep(section.editStep)} className="font-label-caps text-[8px] text-on-surface-variant/40 hover:text-primary cursor-pointer tracking-widest font-bold">EDIT</button>
                 </div>
@@ -469,7 +469,7 @@ export default function SellPage() {
               </div>
             ))}
 
-            <div className="border border-primary/20 rounded-xl p-5 bg-primary/5 space-y-2">
+            <div className="border border-[#DFD2C0] rounded-xl p-5 bg-primary/5 space-y-2">
               <span className="font-label-caps text-[9px] tracking-widest font-bold text-primary block">250+ POINT INSPECTION</span>
               <div className="flex items-center gap-2">
                 <span className="bg-on-surface-variant/20 text-on-surface-variant/60 px-3 py-0.5 rounded font-label-caps text-[8px] font-bold tracking-widest">PENDING</span>
@@ -484,7 +484,7 @@ export default function SellPage() {
   // ─── Submission Success ────────────────────────────────────────────────────
   if (submitted) {
     return (
-      <div className="min-h-screen bg-background text-[#E5C453]">
+      <div className="min-h-screen bg-background text-[#082622]">
         <Navbar />
         <main className="pt-40 pb-24 max-w-lg mx-auto px-6 text-center space-y-8">
           <div className="w-20 h-20 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center mx-auto text-3xl text-primary">✓</div>
@@ -493,29 +493,29 @@ export default function SellPage() {
             <h2 className="font-headline-lg text-3xl text-on-surface font-bold leading-tight">YOUR CAR IS ON ITS WAY</h2>
             <p className="text-xs text-on-surface-variant/60 mt-3 font-medium">We've received your vehicle details successfully.</p>
           </div>
-          <div className="border border-white/5 rounded-xl p-5 bg-[#0a0a0a]/60 space-y-2 text-left">
+          <div className="border border-[#E5DACB] rounded-xl p-5 bg-[#FFFFFF]/60 space-y-2 text-left">
             <span className="font-label-caps text-[9px] tracking-widest text-primary/60 font-bold">LISTING ID</span>
             <div className="text-sm font-bold text-primary font-sans tracking-widest">{listingId}</div>
           </div>
-          <div className="border border-white/5 rounded-xl overflow-hidden text-left">
+          <div className="border border-[#E5DACB] rounded-xl overflow-hidden text-left">
             {[
               { step: "01 — Details Submitted", status: "COMPLETED", done: true },
               { step: "02 — Inspection", status: "PENDING", done: false },
               { step: "03 — Verification", status: "PENDING", done: false },
               { step: "04 — Listing Goes Live", status: "PENDING", done: false },
             ].map((s, i) => (
-              <div key={i} className={`flex justify-between items-center px-5 py-4 border-b border-white/5 last:border-0 ${s.done ? "bg-primary/5" : ""}`}>
+              <div key={i} className={`flex justify-between items-center px-5 py-4 border-b border-[#E5DACB] last:border-0 ${s.done ? "bg-primary/5" : ""}`}>
                 <span className="text-xs font-semibold text-on-surface">{s.step}</span>
                 <span className={`font-label-caps text-[8px] font-bold tracking-widest ${s.done ? "text-primary" : "text-on-surface-variant/30"}`}>{s.status}</span>
               </div>
             ))}
           </div>
-          <div className="border border-primary/15 rounded-xl p-5 bg-primary/5 text-left">
+          <div className="border border-[#DFD2C0] rounded-xl p-5 bg-primary/5 text-left">
             <span className="font-label-caps text-[9px] tracking-widest font-bold text-primary block mb-2">WHAT HAPPENS NEXT?</span>
             <p className="text-xs text-on-surface-variant/65 leading-relaxed font-medium">Our team will contact you within 24 hours to schedule your vehicle inspection and verify the submitted details.</p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4">
-            <a href="/" className="flex-1 bg-primary text-black font-label-caps text-xs font-bold tracking-widest py-4 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase text-center">
+            <a href="/" className="flex-1 bg-primary text-[#082622] font-label-caps text-xs font-bold tracking-widest py-4 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase text-center">
               BACK TO LUXURY CAR INDIA
             </a>
             <button className="flex-1 border border-primary/35 text-primary font-label-caps text-xs font-bold tracking-widest py-4 rounded-xl cursor-pointer uppercase hover:bg-primary/10 transition-all">
@@ -530,7 +530,7 @@ export default function SellPage() {
 
   // ─── Main Page ─────────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-background text-[#E5C453]">
+    <div className="min-h-screen bg-background text-[#082622]">
       <Navbar />
 
       <main className="space-y-0">
@@ -556,7 +556,7 @@ export default function SellPage() {
               <div className="flex flex-wrap gap-4">
                 <button
                   onClick={() => { scrollToForm(); setStep(1); }}
-                  className="bg-primary text-black font-label-caps text-xs font-bold tracking-[0.18em] px-10 py-5 rounded-full hover:scale-[1.02] hover:shadow-[0_4px_20px_rgba(212,175,55,0.3)] transition-all cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.2)]"
+                  className="bg-primary text-[#082622] font-label-caps text-xs font-bold tracking-[0.18em] px-10 py-5 rounded-full hover:scale-[1.02] hover:shadow-[0_4px_20px_rgba(212,175,55,0.3)] transition-all cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.2)]"
                 >
                   START SELLING →
                 </button>
@@ -572,7 +572,7 @@ export default function SellPage() {
         </section>
 
         {/* ── VALUE PROPS ───────────────────────────────────────────────────── */}
-        <section className="py-section-gap border-t border-white/5">
+        <section className="py-section-gap border-t border-[#E5DACB]">
           <div className="max-w-container-max mx-auto px-margin-desktop">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
@@ -581,7 +581,7 @@ export default function SellPage() {
                 { icon: "person", title: "OWNER DIRECT", desc: "Connect directly with interested buyers without unnecessary dealer layers." },
                 { icon: "lock", title: "SECURE PROCESS", desc: "Luxury Car India manages enquiries and helps coordinate the selling process." },
               ].map(v => (
-                <div key={v.title} className="bg-[#0a0a0a]/60 border border-white/5 rounded-2xl p-7 space-y-4 hover:border-primary/25 transition-all duration-300">
+                <div key={v.title} className="bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl p-7 space-y-4 hover:border-primary/25 transition-all duration-300">
                   <span className="material-symbols-outlined text-primary text-xl">{v.icon}</span>
                   <h4 className="font-label-caps text-[10px] tracking-[0.18em] font-bold text-on-surface">{v.title}</h4>
                   <p className="text-[11px] text-on-surface-variant/60 font-medium leading-relaxed">{v.desc}</p>
@@ -592,7 +592,7 @@ export default function SellPage() {
         </section>
 
         {/* ── HOW IT WORKS ──────────────────────────────────────────────────── */}
-        <section id="how-it-works" className="py-section-gap border-t border-white/5 bg-[#0a0a0a]/30">
+        <section id="how-it-works" className="py-section-gap border-t border-[#E5DACB] bg-[#FFFFFF]/30">
           <div className="max-w-container-max mx-auto px-margin-desktop space-y-16">
             <div className="text-center space-y-3">
               <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">THE PROCESS</span>
@@ -616,7 +616,7 @@ export default function SellPage() {
               ))}
             </div>
             <div className="text-center">
-              <button onClick={() => { scrollToForm(); setStep(1); }} className="bg-primary text-black font-label-caps text-xs font-bold tracking-[0.18em] px-10 py-4 rounded-full hover:scale-[1.02] transition-all cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.15)]">
+              <button onClick={() => { scrollToForm(); setStep(1); }} className="bg-primary text-[#082622] font-label-caps text-xs font-bold tracking-[0.18em] px-10 py-4 rounded-full hover:scale-[1.02] transition-all cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.15)]">
                 START YOUR LISTING →
               </button>
             </div>
@@ -624,7 +624,7 @@ export default function SellPage() {
         </section>
 
         {/* ── MULTI-STEP FORM ───────────────────────────────────────────────── */}
-        <section ref={formRef} className="py-section-gap border-t border-white/5" id="sell-form">
+        <section ref={formRef} className="py-section-gap border-t border-[#E5DACB]" id="sell-form">
           <div className="max-w-container-max mx-auto px-margin-desktop">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
@@ -633,7 +633,7 @@ export default function SellPage() {
                 <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">START LISTING</span>
                 <h2 className="font-headline-lg text-3xl text-on-surface font-bold leading-tight">LET'S GET YOUR CAR LISTED</h2>
                 <p className="text-xs text-on-surface-variant/60 leading-relaxed font-medium">Tell us a few details about your vehicle to get started. Our concierge team will guide you from there.</p>
-                <div className="space-y-4 pt-4 border-t border-white/5">
+                <div className="space-y-4 pt-4 border-t border-[#E5DACB]">
                   {["Professional 250+ point inspection", "Reach verified luxury buyers", "Secure enquiry management", "Owner remains in full control"].map(b => (
                     <div key={b} className="flex items-center gap-2.5 text-[10px] font-medium text-on-surface-variant/70">
                       <span className="text-primary font-bold text-xs">✓</span>
@@ -644,12 +644,12 @@ export default function SellPage() {
               </div>
 
               {/* Right form panel */}
-              <div className="lg:col-span-8 bg-[#0a0a0a]/60 border border-white/5 rounded-2xl p-8 shadow-2xl">
+              <div className="lg:col-span-8 bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl p-8 shadow-2xl">
                 <ProgressBar />
                 {renderStep()}
 
                 {/* Navigation Buttons */}
-                <div className="flex items-center justify-between mt-8 pt-6 border-t border-white/5">
+                <div className="flex items-center justify-between mt-8 pt-6 border-t border-[#E5DACB]">
                   {step > 1 ? (
                     <button onClick={prevStep} className="font-label-caps text-[10px] tracking-widest text-on-surface-variant/50 hover:text-primary cursor-pointer uppercase font-bold">
                       ← BACK
@@ -657,13 +657,13 @@ export default function SellPage() {
                   ) : <div />}
 
                   {step < 6 ? (
-                    <button onClick={nextStep} className="bg-primary text-black font-label-caps text-xs font-bold tracking-[0.18em] px-8 py-3.5 rounded-xl hover:scale-[1.02] transition-transform cursor-pointer uppercase shadow-[0_2px_10px_rgba(212,175,55,0.2)]">
+                    <button onClick={nextStep} className="bg-primary text-[#082622] font-label-caps text-xs font-bold tracking-[0.18em] px-8 py-3.5 rounded-xl hover:scale-[1.02] transition-transform cursor-pointer uppercase shadow-[0_2px_10px_rgba(212,175,55,0.2)]">
                       CONTINUE →
                     </button>
                   ) : (
                     <button
                       onClick={() => setSubmitted(true)}
-                      className="bg-primary text-black font-label-caps text-xs font-bold tracking-[0.18em] px-10 py-4 rounded-xl hover:scale-[1.02] transition-transform cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.25)]"
+                      className="bg-primary text-[#082622] font-label-caps text-xs font-bold tracking-[0.18em] px-10 py-4 rounded-xl hover:scale-[1.02] transition-transform cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.25)]"
                     >
                       SUBMIT YOUR CAR →
                     </button>
@@ -675,7 +675,7 @@ export default function SellPage() {
         </section>
 
         {/* ── INSPECTION TRUST ──────────────────────────────────────────────── */}
-        <section className="py-section-gap border-t border-white/5 bg-[#0a0a0a]/30">
+        <section className="py-section-gap border-t border-[#E5DACB] bg-[#FFFFFF]/30">
           <div className="max-w-container-max mx-auto px-margin-desktop space-y-12 text-center">
             <div className="space-y-3 max-w-2xl mx-auto">
               <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">INSPECTION</span>
@@ -684,7 +684,7 @@ export default function SellPage() {
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
               {["Exterior", "Interior", "Engine", "Transmission", "Suspension", "Brakes", "Tyres", "Electrical"].map(cat => (
-                <div key={cat} className="bg-[#0a0a0a]/60 border border-white/5 rounded-xl py-5 px-3 hover:border-primary/25 transition-all text-center space-y-2">
+                <div key={cat} className="bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-xl py-5 px-3 hover:border-primary/25 transition-all text-center space-y-2">
                   <span className="material-symbols-outlined text-primary text-base">verified</span>
                   <span className="font-label-caps text-[8px] tracking-widest font-bold text-on-surface block">{cat.toUpperCase()}</span>
                 </div>
@@ -697,7 +697,7 @@ export default function SellPage() {
         </section>
 
         {/* ── WHY SELL WITH US ──────────────────────────────────────────────── */}
-        <section className="py-section-gap border-t border-white/5">
+        <section className="py-section-gap border-t border-[#E5DACB]">
           <div className="max-w-container-max mx-auto px-margin-desktop space-y-12">
             <div className="space-y-3">
               <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">ADVANTAGES</span>
@@ -712,7 +712,7 @@ export default function SellPage() {
                 { icon: "admin_panel_settings", title: "OWNER CONTROL", desc: "You remain in full control of your asking price and selling decision." },
                 { icon: "lock", title: "SECURE ENQUIRIES", desc: "Buyer communication is managed through our secure platform." },
               ].map(b => (
-                <div key={b.title} className="flex gap-5 p-6 bg-[#0a0a0a]/50 border border-white/5 rounded-xl hover:border-primary/20 transition-all duration-300">
+                <div key={b.title} className="flex gap-5 p-6 bg-[#FFFFFF]/50 border border-[#E5DACB] rounded-xl hover:border-[#DFD2C0] transition-all duration-300">
                   <span className="material-symbols-outlined text-primary shrink-0 text-lg mt-0.5">{b.icon}</span>
                   <div className="space-y-2">
                     <h4 className="font-label-caps text-[10px] tracking-[0.15em] font-bold text-on-surface">{b.title}</h4>
@@ -725,7 +725,7 @@ export default function SellPage() {
         </section>
 
         {/* ── SELLER DASHBOARD PREVIEW ──────────────────────────────────────── */}
-        <section className="py-section-gap border-t border-white/5 bg-[#0a0a0a]/30">
+        <section className="py-section-gap border-t border-[#E5DACB] bg-[#FFFFFF]/30">
           <div className="max-w-container-max mx-auto px-margin-desktop space-y-12">
             <div className="text-center space-y-3">
               <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">SELLER DASHBOARD</span>
@@ -740,7 +740,7 @@ export default function SellPage() {
                 { label: "Inspection", val: "Scheduled", icon: "fact_check" },
                 { label: "Performance", val: "↑ 18%", icon: "trending_up" },
               ].map(d => (
-                <div key={d.label} className="bg-[#0a0a0a]/60 border border-white/5 rounded-xl p-5 text-center space-y-3 hover:border-primary/20 transition-all">
+                <div key={d.label} className="bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-xl p-5 text-center space-y-3 hover:border-[#DFD2C0] transition-all">
                   <span className="material-symbols-outlined text-primary text-lg">{d.icon}</span>
                   <div className="text-lg font-bold text-on-surface">{d.val}</div>
                   <span className="font-label-caps text-[8px] tracking-widest text-on-surface-variant/40 font-bold block">{d.label.toUpperCase()}</span>
@@ -756,7 +756,7 @@ export default function SellPage() {
         </section>
 
         {/* ── FAQ ───────────────────────────────────────────────────────────── */}
-        <section className="py-section-gap border-t border-white/5">
+        <section className="py-section-gap border-t border-[#E5DACB]">
           <div className="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-4 space-y-4">
               <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">FAQ</span>
@@ -770,7 +770,7 @@ export default function SellPage() {
         </section>
 
         {/* ── FINAL CTA ─────────────────────────────────────────────────────── */}
-        <section className="py-section-gap border-t border-primary/15 bg-[#0b0c0c]/85">
+        <section className="py-section-gap border-t border-[#DFD2C0] bg-[#FFFFFF]">
           <div className="max-w-container-max mx-auto px-margin-desktop text-center space-y-8">
             <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">READY TO BEGIN?</span>
             <h2 className="font-headline-lg text-headline-lg text-on-surface">READY TO SELL YOUR CAR?</h2>
@@ -778,7 +778,7 @@ export default function SellPage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-5 pt-4">
               <button
                 onClick={() => { scrollToForm(); setStep(1); }}
-                className="bg-primary text-black font-label-caps text-xs font-bold tracking-[0.18em] px-12 py-5 rounded-full hover:scale-[1.02] hover:shadow-[0_4px_20px_rgba(212,175,55,0.3)] transition-all cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.2)]"
+                className="bg-primary text-[#082622] font-label-caps text-xs font-bold tracking-[0.18em] px-12 py-5 rounded-full hover:scale-[1.02] hover:shadow-[0_4px_20px_rgba(212,175,55,0.3)] transition-all cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.2)]"
               >
                 START SELLING →
               </button>
@@ -790,14 +790,14 @@ export default function SellPage() {
       </main>
 
       {/* Mobile sticky CONTINUE */}
-      <div className="fixed bottom-0 left-0 w-full bg-[#070707]/95 border-t border-primary/15 backdrop-blur-md py-3 px-5 z-30 flex items-center justify-between gap-4 lg:hidden shadow-lg">
+      <div className="fixed bottom-0 left-0 w-full bg-[#FBF9F5]/95 border-t border-[#DFD2C0] backdrop-blur-md py-3 px-5 z-30 flex items-center justify-between gap-4 lg:hidden shadow-lg">
         <div>
           <span className="font-label-caps text-[8px] tracking-widest text-primary/60 font-bold block">STEP {step} OF 6</span>
           <span className="text-[10px] font-bold text-on-surface">{STEPS[step - 1]}</span>
         </div>
         <button
           onClick={step < 6 ? nextStep : () => setSubmitted(true)}
-          className="bg-primary text-black font-label-caps text-[10px] font-bold tracking-widest px-6 py-2.5 rounded-lg cursor-pointer uppercase"
+          className="bg-primary text-[#082622] font-label-caps text-[10px] font-bold tracking-widest px-6 py-2.5 rounded-lg cursor-pointer uppercase"
         >
           {step < 6 ? "CONTINUE →" : "SUBMIT →"}
         </button>

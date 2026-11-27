@@ -474,7 +474,7 @@ export default function ScrollFrameHero({ className = "" }: ScrollFrameHeroProps
   return (
     <div
       ref={containerRef}
-      className={`relative w-full h-[320vh] bg-[#070707] ${className}`}
+      className={`relative w-full h-[320vh] bg-[#FBF9F5] ${className}`}
       id="hero-scroll-container"
     >
       {/* Pinned Sticky Stage */}
@@ -533,12 +533,12 @@ export default function ScrollFrameHero({ className = "" }: ScrollFrameHeroProps
         )}
 
         {/* Lighter, softer ambient gradient overlays: allows the car to shine brightly */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/15 to-transparent pointer-events-none z-[2]" />
-        <div className="absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-black/40 to-transparent pointer-events-none z-[2]" />
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#070707] via-[#070707]/30 to-transparent pointer-events-none z-[2]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/10 to-transparent pointer-events-none z-[2]" />
+        <div className="absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-[#FBF9F5]/50 to-transparent pointer-events-none z-[2]" />
+        <div className="absolute bottom-0 left-0 right-0 h-36 bg-gradient-to-t from-[#FBF9F5] via-[#FBF9F5]/40 to-transparent pointer-events-none z-[2]" />
 
         {/* Ambient warm golden glow highlighting the car body */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_35%_45%,rgba(212,175,55,0.12)_0%,transparent_65%)] pointer-events-none z-[2]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_35%_45%,rgba(197,160,89,0.12)_0%,transparent_65%)] pointer-events-none z-[2]" />
 
         {/* Foreground Content Container with Fluid Responsive Padding & Layout */}
         <div
@@ -548,14 +548,14 @@ export default function ScrollFrameHero({ className = "" }: ScrollFrameHeroProps
         >
           <div className="max-w-4xl flex flex-col items-start text-left z-10">
             {/* Main Gold Metallic Heading with Fully Responsive Text */}
-            <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[68px] leading-[1.12] mb-4 sm:mb-6 font-extrabold tracking-[0.02em] select-none uppercase bg-gradient-to-r from-[#DFBA73] via-[#FFF3B0] to-[#C29339] bg-clip-text text-transparent drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)] animate-fade-up">
+            <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[68px] leading-[1.12] mb-4 sm:mb-6 font-extrabold tracking-[0.02em] select-none uppercase bg-gradient-to-r from-[#DFBA73] via-[#FFF3B0] to-[#C29339] bg-clip-text text-transparent drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] animate-fade-up">
               BUY VERIFIED <br className="hidden xs:inline" />
               LUXURY CARS <br className="hidden xs:inline" />
               DIRECTLY FROM OWNERS
             </h1>
 
             {/* Subtitles in Gold Small Caps */}
-            <div className="font-label-caps tracking-[0.16em] mb-8 sm:mb-10 flex flex-col gap-1.5 sm:gap-2 select-none uppercase text-[#DFBA73] drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)] animate-fade-up">
+            <div className="font-label-caps tracking-[0.16em] mb-8 sm:mb-10 flex flex-col gap-1.5 sm:gap-2 select-none uppercase text-[#FFF3B0] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] animate-fade-up">
               <p className="text-[11px] sm:text-xs md:text-sm font-bold tracking-[0.16em]">
                 SAVE LAKHS. NO DEALER MARGINS.
               </p>
@@ -567,40 +567,40 @@ export default function ScrollFrameHero({ className = "" }: ScrollFrameHeroProps
             {/* Two Action Buttons (Clean stack on mobile, horizontal on sm+) */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-5 mb-10 sm:mb-14 w-full sm:w-auto animate-fade-up">
               <a href="/browse" className="w-full sm:w-auto">
-                <button className="w-full sm:w-auto bg-gradient-to-r from-[#C99C42] via-[#F4E396] to-[#B3832E] text-black font-label-caps text-xs font-black tracking-[0.18em] px-8 sm:px-10 py-3.5 sm:py-4.5 rounded-full hover:brightness-110 hover:shadow-[0_0_28px_rgba(212,175,55,0.45)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer uppercase shadow-xl whitespace-nowrap text-center">
+                <button className="w-full sm:w-auto bg-gradient-to-r from-[#DFBA73] via-[#FFF3B0] to-[#C29339] text-[#082622] font-label-caps text-xs font-black tracking-[0.18em] px-8 sm:px-10 py-3.5 sm:py-4.5 rounded-full hover:brightness-105 hover:shadow-[0_0_28px_rgba(197,160,89,0.45)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer uppercase shadow-xl whitespace-nowrap text-center">
                   EXPLORE COLLECTION
                 </button>
               </a>
               <a href="/sell" className="w-full sm:w-auto">
-                <button className="w-full sm:w-auto bg-black/60 backdrop-blur-md border border-[#C99C42]/70 text-[#F4E396] hover:bg-[#C99C42]/15 hover:border-[#F4E396] hover:-translate-y-0.5 font-label-caps text-xs font-bold tracking-[0.18em] px-8 sm:px-10 py-3.5 sm:py-4.5 rounded-full transition-all duration-300 cursor-pointer uppercase shadow-lg whitespace-nowrap text-center">
+                <button className="w-full sm:w-auto bg-[#FFFFFF]/90 backdrop-blur-md border border-[#C5A059] text-[#082622] hover:bg-[#F5EFEB] hover:-translate-y-0.5 font-label-caps text-xs font-bold tracking-[0.18em] px-8 sm:px-10 py-3.5 sm:py-4.5 rounded-full transition-all duration-300 cursor-pointer uppercase shadow-lg whitespace-nowrap text-center">
                   SELL YOUR CAR
                 </button>
               </a>
             </div>
 
             {/* Trust Statistics Bar (2x2 grid on mobile, 4 columns on md+) */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:gap-10 pt-6 sm:pt-10 border-t border-white/10 w-full animate-fade-in">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:gap-10 pt-6 sm:pt-10 border-t border-[#DFD2C0]/50 w-full animate-fade-in">
               <div className="flex flex-col">
-                <span className="font-light text-[#E8C574] text-2xl sm:text-4xl lg:text-5xl tracking-tight">100+</span>
-                <span className="font-label-caps text-[8px] sm:text-[9px] md:text-[10px] text-[#C99C42] mt-1 sm:mt-2 tracking-widest font-bold uppercase">
+                <span className="font-light text-[#8A631E] text-2xl sm:text-4xl lg:text-5xl tracking-tight drop-shadow-sm font-semibold">100+</span>
+                <span className="font-label-caps text-[8px] sm:text-[9px] md:text-[10px] text-[#082622] mt-1 sm:mt-2 tracking-widest font-bold uppercase">
                   VERIFIED CARS
                 </span>
               </div>
-              <div className="flex flex-col md:border-l md:border-white/10 md:pl-8 lg:pl-10">
-                <span className="font-light text-[#E8C574] text-2xl sm:text-4xl lg:text-5xl tracking-tight">100+</span>
-                <span className="font-label-caps text-[8px] sm:text-[9px] md:text-[10px] text-[#C99C42] mt-1 sm:mt-2 tracking-widest font-bold uppercase">
+              <div className="flex flex-col md:border-l md:border-[#DFD2C0]/50 md:pl-8 lg:pl-10">
+                <span className="font-light text-[#8A631E] text-2xl sm:text-4xl lg:text-5xl tracking-tight drop-shadow-sm font-semibold">100+</span>
+                <span className="font-label-caps text-[8px] sm:text-[9px] md:text-[10px] text-[#082622] mt-1 sm:mt-2 tracking-widest font-bold uppercase">
                   CARS SOLD
                 </span>
               </div>
-              <div className="flex flex-col md:border-l md:border-white/10 md:pl-8 lg:pl-10">
-                <span className="font-light text-[#E8C574] text-2xl sm:text-4xl lg:text-5xl tracking-tight">500+</span>
-                <span className="font-label-caps text-[8px] sm:text-[9px] md:text-[10px] text-[#C99C42] mt-1 sm:mt-2 tracking-widest font-bold uppercase">
+              <div className="flex flex-col md:border-l md:border-[#DFD2C0]/50 md:pl-8 lg:pl-10">
+                <span className="font-light text-[#8A631E] text-2xl sm:text-4xl lg:text-5xl tracking-tight drop-shadow-sm font-semibold">500+</span>
+                <span className="font-label-caps text-[8px] sm:text-[9px] md:text-[10px] text-[#082622] mt-1 sm:mt-2 tracking-widest font-bold uppercase">
                   RELATIONSHIPS
                 </span>
               </div>
-              <div className="flex flex-col md:border-l md:border-white/10 md:pl-8 lg:pl-10">
-                <span className="font-light text-[#E8C574] text-2xl sm:text-4xl lg:text-5xl tracking-tight">50+</span>
-                <span className="font-label-caps text-[8px] sm:text-[9px] md:text-[10px] text-[#C99C42] mt-1 sm:mt-2 tracking-widest font-bold uppercase">
+              <div className="flex flex-col md:border-l md:border-[#DFD2C0]/50 md:pl-8 lg:pl-10">
+                <span className="font-light text-[#8A631E] text-2xl sm:text-4xl lg:text-5xl tracking-tight drop-shadow-sm font-semibold">50+</span>
+                <span className="font-label-caps text-[8px] sm:text-[9px] md:text-[10px] text-[#082622] mt-1 sm:mt-2 tracking-widest font-bold uppercase">
                   LUXURY BRANDS
                 </span>
               </div>
@@ -614,20 +614,20 @@ export default function ScrollFrameHero({ className = "" }: ScrollFrameHeroProps
           className="hidden sm:flex absolute bottom-8 right-6 sm:right-8 lg:bottom-12 lg:right-12 z-10 items-center gap-3 select-none pointer-events-none transition-opacity duration-300"
         >
           <div className="flex flex-col items-end">
-            <span className="font-label-caps text-[10px] tracking-[0.25em] text-[#E8C574] uppercase font-semibold">
+            <span className="font-label-caps text-[10px] tracking-[0.25em] text-[#8A631E] uppercase font-bold">
               {heroMode === "video" ? "SCROLL TO EXPLORE" : "SCROLL TO ANIMATE"}
             </span>
-            <span className="text-[9px] text-[#A68748] tracking-widest uppercase">
+            <span className="text-[9px] text-[#5C534E] tracking-widest uppercase font-semibold">
               {heroMode === "video" ? "LUXURY MARKETPLACE" : "FRAME SEQUENCE"}
             </span>
           </div>
-          <div className="w-5 h-8 border border-[#DFBA73]/40 rounded-full flex justify-center p-1">
-            <div className="w-1 h-2 bg-[#DFBA73] rounded-full animate-bounce" />
+          <div className="w-5 h-8 border border-[#C5A059]/50 rounded-full flex justify-center p-1 bg-[#FFFFFF]/80 shadow-sm">
+            <div className="w-1 h-2 bg-[#C5A059] rounded-full animate-bounce" />
           </div>
         </div>
 
         {/* Cinematic Scroll Progress Bar at very bottom */}
-        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-white/10 z-[3]">
+        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#E5DACB] z-[3]">
           <div
             ref={progressBarRef}
             className="h-full bg-gradient-to-r from-[#DFBA73] via-[#FFF3B0] to-[#C29339] origin-left will-change-transform"

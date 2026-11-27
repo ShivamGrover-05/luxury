@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 function FaqItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border-b border-white/5">
+    <div className="border-b border-[#E5DACB]">
       <button
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between py-5 text-left gap-4 cursor-pointer group"
@@ -28,8 +28,8 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 // ─── Inspection Category Card ─────────────────────────────────────────────────
 function CategoryCard({ icon, title, desc }: { icon: string; title: string; desc: string }) {
   return (
-    <div className="group bg-[#0a0a0a]/60 border border-white/5 rounded-2xl p-7 hover:border-primary/30 transition-all duration-300 space-y-4">
-      <div className="w-10 h-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/15 transition-colors">
+    <div className="group bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl p-7 hover:border-primary/30 transition-all duration-300 space-y-4">
+      <div className="w-10 h-10 rounded-full bg-primary/10 border border-[#DFD2C0] flex items-center justify-center group-hover:bg-primary/15 transition-colors">
         <span className="material-symbols-outlined text-primary text-base">{icon}</span>
       </div>
       <h4 className="font-label-caps text-[10px] tracking-[0.2em] font-bold text-on-surface">{title}</h4>
@@ -46,7 +46,7 @@ function ScoreBar({ label, val, best }: { label: string; val: number; best?: boo
         <span className="text-on-surface-variant/50">{label.toUpperCase()}</span>
         <span className={best ? "text-primary" : "text-on-surface/70"}>{val}%{best ? " ★" : ""}</span>
       </div>
-      <div className="w-full h-1.5 bg-[#141414] rounded overflow-hidden">
+      <div className="w-full h-1.5 bg-[#FAF7F2] rounded overflow-hidden">
         <div
           className={`h-full rounded transition-all duration-700 ${best ? "bg-primary" : "bg-primary/50"}`}
           style={{ width: `${val}%` }}
@@ -111,7 +111,7 @@ export default function InspectionPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-[#E5C453] relative">
+    <div className="min-h-screen bg-background text-[#082622] relative">
       <Navbar />
 
       {/* ── HERO ──────────────────────────────────────────────────────────── */}
@@ -145,7 +145,7 @@ export default function InspectionPage() {
             <div className="flex flex-wrap gap-4 pt-2">
               <button
                 onClick={() => setBookingOpen(true)}
-                className="bg-primary text-black font-label-caps text-xs font-bold tracking-[0.18em] px-10 py-5 rounded-full hover:scale-[1.02] hover:shadow-[0_4px_20px_rgba(212,175,55,0.3)] transition-all cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.2)]"
+                className="bg-primary text-[#082622] font-label-caps text-xs font-bold tracking-[0.18em] px-10 py-5 rounded-full hover:scale-[1.02] hover:shadow-[0_4px_20px_rgba(212,175,55,0.3)] transition-all cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.2)]"
               >
                 BOOK AN INSPECTION →
               </button>
@@ -161,7 +161,7 @@ export default function InspectionPage() {
       </section>
 
       {/* ── SCORE SUMMARY ─────────────────────────────────────────────────── */}
-      <section className="py-section-gap border-t border-white/5 bg-[#0a0a0a]/30">
+      <section className="py-section-gap border-t border-[#E5DACB] bg-[#FFFFFF]/30">
         <div className="max-w-container-max mx-auto px-margin-desktop">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
@@ -180,7 +180,7 @@ export default function InspectionPage() {
                   { val: "8", label: "Categories" },
                   { val: "100%", label: "Digital Report" },
                 ].map(s => (
-                  <div key={s.label} className="text-center p-4 bg-[#0a0a0a]/60 border border-white/5 rounded-xl">
+                  <div key={s.label} className="text-center p-4 bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-xl">
                     <div className="text-xl font-bold text-primary">{s.val}</div>
                     <div className="font-label-caps text-[8px] tracking-widest text-on-surface-variant/40 font-bold mt-1">{s.label.toUpperCase()}</div>
                   </div>
@@ -189,7 +189,7 @@ export default function InspectionPage() {
             </div>
 
             {/* Right: circular gauge + bars */}
-            <div className="lg:col-span-7 bg-[#0b0c0c]/85 border border-primary/20 rounded-2xl p-8 lg:p-10 shadow-2xl space-y-8">
+            <div className="lg:col-span-7 bg-[#FFFFFF] border border-[#DFD2C0] rounded-2xl p-8 lg:p-10 shadow-2xl space-y-8">
               <div className="flex flex-col sm:flex-row items-center gap-8">
                 {/* Circular Score */}
                 <div className="relative w-36 h-36 shrink-0">
@@ -217,13 +217,13 @@ export default function InspectionPage() {
               </div>
 
               {/* Category bars */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 border-t border-white/5 pt-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 border-t border-[#E5DACB] pt-8">
                 {categoryScores.map(s => (
                   <ScoreBar key={s.label} label={s.label} val={s.val} best={s.best} />
                 ))}
               </div>
 
-              <div className="flex flex-wrap gap-4 text-[9px] font-bold font-label-caps tracking-widest select-none pt-2 border-t border-white/5">
+              <div className="flex flex-wrap gap-4 text-[9px] font-bold font-label-caps tracking-widest select-none pt-2 border-t border-[#E5DACB]">
                 <span className="flex items-center gap-1.5"><span className="text-green-500">✓</span> PASSED</span>
                 <span className="flex items-center gap-1.5"><span className="text-amber-500">⚠</span> ATTENTION REQUIRED</span>
                 <span className="flex items-center gap-1.5"><span className="text-on-surface-variant/30">✕</span> FAILED</span>
@@ -234,7 +234,7 @@ export default function InspectionPage() {
       </section>
 
       {/* ── WHAT WE INSPECT ───────────────────────────────────────────────── */}
-      <section className="py-section-gap border-t border-white/5">
+      <section className="py-section-gap border-t border-[#E5DACB]">
         <div className="max-w-container-max mx-auto px-margin-desktop space-y-14">
           <div className="space-y-3">
             <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">INSPECTION CATEGORIES</span>
@@ -256,7 +256,7 @@ export default function InspectionPage() {
       </section>
 
       {/* ── HOW IT WORKS ──────────────────────────────────────────────────── */}
-      <section className="py-section-gap border-t border-white/5 bg-[#0a0a0a]/30">
+      <section className="py-section-gap border-t border-[#E5DACB] bg-[#FFFFFF]/30">
         <div className="max-w-container-max mx-auto px-margin-desktop space-y-16">
           <div className="text-center space-y-3">
             <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">THE PROCESS</span>
@@ -289,7 +289,7 @@ export default function InspectionPage() {
           <div className="text-center">
             <button
               onClick={() => setBookingOpen(true)}
-              className="bg-primary text-black font-label-caps text-xs font-bold tracking-[0.18em] px-10 py-4 rounded-full hover:scale-[1.02] transition-all cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.15)]"
+              className="bg-primary text-[#082622] font-label-caps text-xs font-bold tracking-[0.18em] px-10 py-4 rounded-full hover:scale-[1.02] transition-all cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.15)]"
             >
               BOOK AN INSPECTION →
             </button>
@@ -298,7 +298,7 @@ export default function InspectionPage() {
       </section>
 
       {/* ── REPORT PREVIEW ────────────────────────────────────────────────── */}
-      <section className="py-section-gap border-t border-white/5">
+      <section className="py-section-gap border-t border-[#E5DACB]">
         <div className="max-w-container-max mx-auto px-margin-desktop space-y-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
@@ -325,7 +325,7 @@ export default function InspectionPage() {
             {/* Right: report card mock */}
             <div className="lg:col-span-8 space-y-5">
               {/* Score header */}
-              <div className="bg-[#0b0c0c]/85 border border-primary/20 rounded-2xl p-8 shadow-2xl flex flex-col sm:flex-row items-center gap-8">
+              <div className="bg-[#FFFFFF] border border-[#DFD2C0] rounded-2xl p-8 shadow-2xl flex flex-col sm:flex-row items-center gap-8">
                 <div className="relative w-28 h-28 shrink-0">
                   <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
                     <circle cx="50" cy="50" r="40" fill="none" stroke="#1a1a1a" strokeWidth="7" />
@@ -346,7 +346,7 @@ export default function InspectionPage() {
               </div>
 
               {/* Category scores */}
-              <div className="bg-[#0a0a0a]/60 border border-white/5 rounded-2xl p-7 space-y-5">
+              <div className="bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl p-7 space-y-5">
                 <span className="font-label-caps text-[9px] tracking-widest text-primary/60 font-bold block">CATEGORY BREAKDOWN</span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
                   {categoryScores.map(s => (
@@ -356,7 +356,7 @@ export default function InspectionPage() {
               </div>
 
               {/* Detailed Findings — Brakes */}
-              <div className="bg-[#0a0a0a]/60 border border-white/5 rounded-2xl p-7 space-y-5">
+              <div className="bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl p-7 space-y-5">
                 <div className="flex items-center justify-between">
                   <span className="font-label-caps text-[10px] tracking-[0.18em] font-bold text-on-surface">BRAKES</span>
                   <span className="text-amber-500 font-label-caps text-[8px] font-bold tracking-widest">⚠ ATTENTION REQUIRED</span>
@@ -364,27 +364,27 @@ export default function InspectionPage() {
                 <div className="grid grid-cols-2 gap-6 text-xs font-semibold">
                   <div className="space-y-1.5">
                     <span className="text-on-surface-variant/40 text-[10px] block font-medium">FRONT BRAKE PADS</span>
-                    <div className="w-full h-1.5 bg-[#141414] rounded overflow-hidden">
+                    <div className="w-full h-1.5 bg-[#FAF7F2] rounded overflow-hidden">
                       <div className="h-full bg-amber-500/70 rounded" style={{ width: "65%" }} />
                     </div>
                     <span className="text-amber-400 text-[10px] font-bold">65% REMAINING</span>
                   </div>
                   <div className="space-y-1.5">
                     <span className="text-on-surface-variant/40 text-[10px] block font-medium">REAR BRAKE PADS</span>
-                    <div className="w-full h-1.5 bg-[#141414] rounded overflow-hidden">
+                    <div className="w-full h-1.5 bg-[#FAF7F2] rounded overflow-hidden">
                       <div className="h-full bg-primary/70 rounded" style={{ width: "72%" }} />
                     </div>
                     <span className="text-on-surface/80 text-[10px] font-bold">72% REMAINING</span>
                   </div>
                 </div>
-                <div className="text-[10px] border-t border-white/5 pt-4 text-on-surface-variant/60 font-medium leading-relaxed">
+                <div className="text-[10px] border-t border-[#E5DACB] pt-4 text-on-surface-variant/60 font-medium leading-relaxed">
                   <span className="text-primary font-bold font-label-caps tracking-wider block mb-1">RECOMMENDATION</span>
                   Monitor brake pad wear during the next scheduled service interval.
                 </div>
               </div>
 
               {/* Detailed Findings — Tyres */}
-              <div className="bg-[#0a0a0a]/60 border border-white/5 rounded-2xl p-7 space-y-5">
+              <div className="bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl p-7 space-y-5">
                 <div className="flex items-center justify-between">
                   <span className="font-label-caps text-[10px] tracking-[0.18em] font-bold text-on-surface">TYRES & WHEELS</span>
                   <span className="text-green-500 font-label-caps text-[8px] font-bold tracking-widest">✓ GOOD CONDITION</span>
@@ -396,16 +396,16 @@ export default function InspectionPage() {
                     { pos: "REAR LEFT", val: 90 },
                     { pos: "REAR RIGHT", val: 90 },
                   ].map(t => (
-                    <div key={t.pos} className="bg-[#070707] border border-white/5 rounded-lg p-3 space-y-2">
+                    <div key={t.pos} className="bg-[#FBF9F5] border border-[#E5DACB] rounded-lg p-3 space-y-2">
                       <span className="text-on-surface-variant/35 block text-[7.5px]">{t.pos}</span>
-                      <div className="w-full h-1 bg-[#141414] rounded overflow-hidden">
+                      <div className="w-full h-1 bg-[#FAF7F2] rounded overflow-hidden">
                         <div className="h-full bg-primary/70 rounded" style={{ width: `${t.val}%` }} />
                       </div>
                       <span className="text-primary font-bold">{t.val}%</span>
                     </div>
                   ))}
                 </div>
-                <div className="text-[10px] border-t border-white/5 pt-4 text-on-surface-variant/60 font-medium leading-relaxed">
+                <div className="text-[10px] border-t border-[#E5DACB] pt-4 text-on-surface-variant/60 font-medium leading-relaxed">
                   Average tread depth approximately 87.5% across all four tyres. No sidewall damage or abnormal wear patterns observed.
                 </div>
               </div>
@@ -415,7 +415,7 @@ export default function InspectionPage() {
       </section>
 
       {/* ── DOCUMENT VERIFICATION ─────────────────────────────────────────── */}
-      <section className="py-section-gap border-t border-white/5 bg-[#0a0a0a]/30">
+      <section className="py-section-gap border-t border-[#E5DACB] bg-[#FFFFFF]/30">
         <div className="max-w-container-max mx-auto px-margin-desktop space-y-14">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
             <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">BEYOND THE CAR</span>
@@ -427,7 +427,7 @@ export default function InspectionPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
             {/* Physical Inspection */}
-            <div className="bg-[#0a0a0a]/60 border border-white/5 rounded-2xl p-8 space-y-5">
+            <div className="bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl p-8 space-y-5">
               <div className="flex items-center gap-3">
                 <span className="material-symbols-outlined text-primary text-xl">directions_car</span>
                 <h4 className="font-label-caps text-[10px] tracking-[0.18em] font-bold text-on-surface">PHYSICAL INSPECTION</h4>
@@ -441,7 +441,7 @@ export default function InspectionPage() {
             </div>
 
             {/* Document Verification */}
-            <div className="bg-[#0a0a0a]/60 border border-primary/15 rounded-2xl p-8 space-y-5">
+            <div className="bg-[#FFFFFF]/60 border border-[#DFD2C0] rounded-2xl p-8 space-y-5">
               <div className="flex items-center gap-3">
                 <span className="material-symbols-outlined text-primary text-xl">description</span>
                 <h4 className="font-label-caps text-[10px] tracking-[0.18em] font-bold text-on-surface">DOCUMENT VERIFICATION</h4>
@@ -458,7 +458,7 @@ export default function InspectionPage() {
       </section>
 
       {/* ── WHY IT MATTERS ────────────────────────────────────────────────── */}
-      <section className="py-section-gap border-t border-white/5">
+      <section className="py-section-gap border-t border-[#E5DACB]">
         <div className="max-w-container-max mx-auto px-margin-desktop space-y-14">
           <div className="text-center space-y-3">
             <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">BUYER CONFIDENCE</span>
@@ -482,8 +482,8 @@ export default function InspectionPage() {
                 desc: "Compare condition, price and service history together for a more complete picture."
               },
             ].map(b => (
-              <div key={b.title} className="bg-[#0a0a0a]/60 border border-white/5 rounded-2xl p-8 space-y-5 hover:border-primary/25 transition-all duration-300 text-center">
-                <div className="w-12 h-12 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto">
+              <div key={b.title} className="bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl p-8 space-y-5 hover:border-primary/25 transition-all duration-300 text-center">
+                <div className="w-12 h-12 rounded-full bg-primary/10 border border-[#DFD2C0] flex items-center justify-center mx-auto">
                   <span className="material-symbols-outlined text-primary text-xl">{b.icon}</span>
                 </div>
                 <h4 className="font-label-caps text-[10px] tracking-[0.2em] font-bold text-on-surface">{b.title}</h4>
@@ -495,7 +495,7 @@ export default function InspectionPage() {
       </section>
 
       {/* ── BUYER CTA ─────────────────────────────────────────────────────── */}
-      <section className="py-section-gap border-t border-primary/15 bg-[#0b0c0c]/85">
+      <section className="py-section-gap border-t border-[#DFD2C0] bg-[#FFFFFF]">
         <div className="max-w-container-max mx-auto px-margin-desktop text-center space-y-8">
           <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">GET STARTED</span>
           <h2 className="font-headline-lg text-headline-lg text-on-surface">FOUND A CAR YOU LIKE?</h2>
@@ -503,7 +503,7 @@ export default function InspectionPage() {
           <div className="flex flex-wrap items-center justify-center gap-5 pt-4">
             <button
               onClick={() => setBookingOpen(true)}
-              className="bg-primary text-black font-label-caps text-xs font-bold tracking-[0.18em] px-12 py-5 rounded-full hover:scale-[1.02] hover:shadow-[0_4px_20px_rgba(212,175,55,0.3)] transition-all cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.2)]"
+              className="bg-primary text-[#082622] font-label-caps text-xs font-bold tracking-[0.18em] px-12 py-5 rounded-full hover:scale-[1.02] hover:shadow-[0_4px_20px_rgba(212,175,55,0.3)] transition-all cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.2)]"
             >
               BOOK INSPECTION →
             </button>
@@ -518,7 +518,7 @@ export default function InspectionPage() {
       </section>
 
       {/* ── FAQ ───────────────────────────────────────────────────────────── */}
-      <section className="py-section-gap border-t border-white/5">
+      <section className="py-section-gap border-t border-[#E5DACB]">
         <div className="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4 space-y-4">
             <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">FAQ</span>
@@ -533,11 +533,11 @@ export default function InspectionPage() {
 
       {/* ── BOOKING MODAL ─────────────────────────────────────────────────── */}
       {bookingOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-6 animate-fade-in">
-          <div className="w-full max-w-md bg-[#0a0a0a] border border-primary/30 rounded-2xl p-8 shadow-2xl space-y-6">
-            <div className="flex justify-between items-center pb-4 border-b border-white/5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#FFFFFF]/90 backdrop-blur-sm p-6 animate-fade-in">
+          <div className="w-full max-w-md bg-[#FFFFFF] border border-primary/30 rounded-2xl p-8 shadow-2xl space-y-6">
+            <div className="flex justify-between items-center pb-4 border-b border-[#E5DACB]">
               <span className="font-label-caps text-xs tracking-widest font-bold text-on-surface">BOOK AN INSPECTION</span>
-              <button onClick={() => { setBookingOpen(false); setBookingSubmitted(false); }} className="w-7 h-7 rounded-full border border-white/10 flex items-center justify-center text-on-surface/70 hover:text-primary cursor-pointer">
+              <button onClick={() => { setBookingOpen(false); setBookingSubmitted(false); }} className="w-7 h-7 rounded-full border border-[#DFD2C0] flex items-center justify-center text-on-surface/70 hover:text-primary cursor-pointer">
                 <span className="material-symbols-outlined text-xs">close</span>
               </button>
             </div>
@@ -547,7 +547,7 @@ export default function InspectionPage() {
                 <div className="w-16 h-16 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center mx-auto text-2xl text-primary">✓</div>
                 <h4 className="font-headline-md text-lg text-on-surface font-bold">INSPECTION REQUESTED</h4>
                 <p className="text-xs text-on-surface-variant/60 font-medium leading-relaxed">Our team will contact you within 24 hours to confirm your inspection slot.</p>
-                <button onClick={() => { setBookingOpen(false); setBookingSubmitted(false); }} className="bg-primary text-black font-label-caps text-[10px] font-bold tracking-widest px-8 py-3 rounded-xl cursor-pointer uppercase">
+                <button onClick={() => { setBookingOpen(false); setBookingSubmitted(false); }} className="bg-primary text-[#082622] font-label-caps text-[10px] font-bold tracking-widest px-8 py-3 rounded-xl cursor-pointer uppercase">
                   CLOSE
                 </button>
               </div>
@@ -562,7 +562,7 @@ export default function InspectionPage() {
                   ].map(f => (
                     <div key={f.label} className="flex flex-col gap-2">
                       <span className="font-label-caps text-[9px] tracking-wider font-bold text-primary">{f.label}</span>
-                      <input type={f.type} value={f.val} onChange={e => f.set(e.target.value)} placeholder={f.ph} className="bg-transparent border border-white/15 rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25" />
+                      <input type={f.type} value={f.val} onChange={e => f.set(e.target.value)} placeholder={f.ph} className="bg-transparent border border-[#DFD2C0] rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25" />
                     </div>
                   ))}
                 </div>
@@ -570,7 +570,7 @@ export default function InspectionPage() {
                   onClick={() => {
                     if (bookingName && bookingPhone) setBookingSubmitted(true);
                   }}
-                  className="w-full bg-primary text-black font-label-caps text-[10px] font-bold tracking-widest py-4 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase shadow-[0_2px_10px_rgba(212,175,55,0.2)]"
+                  className="w-full bg-primary text-[#082622] font-label-caps text-[10px] font-bold tracking-widest py-4 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase shadow-[0_2px_10px_rgba(212,175,55,0.2)]"
                 >
                   REQUEST INSPECTION →
                 </button>

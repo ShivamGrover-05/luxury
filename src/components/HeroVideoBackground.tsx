@@ -133,7 +133,7 @@ export default function HeroVideoBackground() {
   }, [desktopSrc, mobileSrc]);
 
   return (
-    <div className="absolute inset-0 z-0 bg-[#070707] overflow-hidden">
+    <div className="absolute inset-0 z-0 bg-[#FBF9F5] overflow-hidden">
       {/* Desktop Video (Screen width >= 768px) */}
       <video
         ref={desktopVideoRef}

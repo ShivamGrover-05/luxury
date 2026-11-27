@@ -123,13 +123,13 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
   ];
 
   return (
-    <div className="min-h-screen bg-background text-[#E5C453] relative">
+    <div className="min-h-screen bg-background text-[#082622] relative">
       <Navbar />
 
       <main className="pt-32 pb-24 max-w-container-max mx-auto px-margin-desktop">
         
         {/* Header Block */}
-        <div className="border-b border-white/5 pb-8 mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div className="border-b border-[#E5DACB] pb-8 mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
             <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block mb-3 uppercase">
               LUXURY CAR INDIA CERTIFICATION
@@ -145,7 +145,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
               <span>DATE: <strong className="text-on-surface">19 August 2026</strong></span>
             </div>
           </div>
-          <div className="bg-primary text-black font-label-caps text-[9px] font-bold tracking-[0.18em] px-5 py-2.5 rounded shadow whitespace-nowrap self-start md:self-end">
+          <div className="bg-primary text-[#082622] font-label-caps text-[9px] font-bold tracking-[0.18em] px-5 py-2.5 rounded shadow whitespace-nowrap self-start md:self-end">
             ✓ VERIFIED INSPECTION
           </div>
         </div>
@@ -154,7 +154,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
           {/* LEFT: Sticky Navigation Sidebar */}
-          <aside className="hidden lg:block lg:col-span-3 sticky top-28 border border-white/5 bg-[#0a0a0a]/50 rounded-xl p-5 select-none font-label-caps text-[10px] font-bold tracking-widest text-on-surface-variant/60">
+          <aside className="hidden lg:block lg:col-span-3 sticky top-28 border border-[#E5DACB] bg-[#FFFFFF]/50 rounded-xl p-5 select-none font-label-caps text-[10px] font-bold tracking-widest text-on-surface-variant/60">
             <span className="block text-[9px] text-primary/45 tracking-[0.2em] mb-4 uppercase">REPORT INDEX</span>
             <div className="flex flex-col gap-3.5">
               {[
@@ -189,9 +189,9 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
           <div className="col-span-12 lg:col-span-9 space-y-12">
             
             {/* Section 1: Health Summary overview */}
-            <div id="overview" className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center bg-[#0b0c0c]/85 border border-primary/20 rounded-2xl p-8 shadow-2xl relative">
+            <div id="overview" className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center bg-[#FFFFFF] border border-[#DFD2C0] rounded-2xl p-8 shadow-2xl relative">
               <div className="md:col-span-4 flex flex-col items-center text-center">
-                <div className="relative w-36 h-36 rounded-full border-4 border-[#1a1a1a] flex items-center justify-center flex-col select-none">
+                <div className="relative w-36 h-36 rounded-full border-4 border-[#E5DACB] flex items-center justify-center flex-col select-none">
                   <div className="absolute inset-0 rounded-full border-4 border-t-primary border-r-primary border-l-primary animate-pulse opacity-45"></div>
                   <span className="text-4xl font-light text-primary tracking-tighter">92 <span className="text-sm text-on-surface-variant/40">/100</span></span>
                   <span className="text-[7.5px] font-label-caps tracking-[0.18em] text-primary/70 font-bold mt-1">EXCELLENT</span>
@@ -211,7 +211,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
             </div>
 
             {/* Category Progress Bars */}
-            <section className="bg-[#0a0a0a]/50 border border-white/5 rounded-2xl p-8">
+            <section className="bg-[#FFFFFF]/50 border border-[#E5DACB] rounded-2xl p-8">
               <h3 className="font-label-caps text-[11px] tracking-[0.2em] font-bold text-primary mb-8 uppercase">
                 CATEGORY GRADES
               </h3>
@@ -231,7 +231,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                       <span>{item.cat.toUpperCase()}</span>
                       <span className="text-primary">{item.val}% • {item.state.toUpperCase()}</span>
                     </div>
-                    <div className="w-full h-1.5 bg-[#141414] rounded overflow-hidden">
+                    <div className="w-full h-1.5 bg-[#FAF7F2] rounded overflow-hidden">
                       <div className="h-full bg-primary" style={{ width: `${item.val}%` }}></div>
                     </div>
                   </div>
@@ -246,7 +246,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
               </h3>
 
               {/* EXTERIOR CHECKPOINTS */}
-              <div id="exterior-checks" className="border border-white/5 rounded-xl overflow-hidden bg-[#090909]/60">
+              <div id="exterior-checks" className="border border-[#E5DACB] rounded-xl overflow-hidden bg-[#FFFFFF]">
                 <button
                   onClick={() => toggleAccordion("exterior")}
                   className="w-full p-5 flex justify-between items-center text-left font-label-caps text-xs font-bold tracking-wider text-on-surface cursor-pointer"
@@ -255,7 +255,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                   <span className="material-symbols-outlined text-sm">{accordions.exterior ? "expand_less" : "expand_more"}</span>
                 </button>
                 {accordions.exterior && (
-                  <div className="p-5 pt-0 border-t border-white/5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 text-[10px] font-bold text-on-surface/85 font-label-caps select-none">
+                  <div className="p-5 pt-0 border-t border-[#E5DACB] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 text-[10px] font-bold text-on-surface/85 font-label-caps select-none">
                     {[
                       { item: "Paint Condition", status: "PASS" },
                       { item: "Panel Alignment", status: "PASS" },
@@ -274,7 +274,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                       { item: "Signs of Repainting", status: "PASS" },
                       { item: "Rust / Corrosion Check", status: "PASS" }
                     ].map(chk => (
-                      <div key={chk.item} className="flex justify-between items-center bg-[#070707] p-2.5 rounded border border-white/5">
+                      <div key={chk.item} className="flex justify-between items-center bg-[#FBF9F5] p-2.5 rounded border border-[#E5DACB]">
                         <span className="truncate pr-2">{chk.item}</span>
                         <span className="text-green-500 font-bold text-[8.5px] tracking-widest">{chk.status}</span>
                       </div>
@@ -284,7 +284,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
               </div>
 
               {/* INTERIOR CHECKPOINTS */}
-              <div id="interior-checks" className="border border-white/5 rounded-xl overflow-hidden bg-[#090909]/60">
+              <div id="interior-checks" className="border border-[#E5DACB] rounded-xl overflow-hidden bg-[#FFFFFF]">
                 <button
                   onClick={() => toggleAccordion("interior")}
                   className="w-full p-5 flex justify-between items-center text-left font-label-caps text-xs font-bold tracking-wider text-on-surface cursor-pointer"
@@ -293,7 +293,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                   <span className="material-symbols-outlined text-sm">{accordions.interior ? "expand_less" : "expand_more"}</span>
                 </button>
                 {accordions.interior && (
-                  <div className="p-5 pt-0 border-t border-white/5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 text-[10px] font-bold text-on-surface/85 font-label-caps select-none">
+                  <div className="p-5 pt-0 border-t border-[#E5DACB] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 text-[10px] font-bold text-on-surface/85 font-label-caps select-none">
                     {[
                       { item: "Dashboard Controls", status: "PASS" },
                       { item: "Leather Seats Condition", status: "PASS" },
@@ -310,7 +310,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                       { item: "Carpets & Floor Mats", status: "PASS" },
                       { item: "Sunroof Operation", status: "PASS" }
                     ].map(chk => (
-                      <div key={chk.item} className="flex justify-between items-center bg-[#070707] p-2.5 rounded border border-white/5">
+                      <div key={chk.item} className="flex justify-between items-center bg-[#FBF9F5] p-2.5 rounded border border-[#E5DACB]">
                         <span className="truncate pr-2">{chk.item}</span>
                         <span className="text-green-500 font-bold text-[8.5px] tracking-widest">{chk.status}</span>
                       </div>
@@ -320,7 +320,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
               </div>
 
               {/* ENGINE CHECKPOINTS */}
-              <div id="engine-checks" className="border border-white/5 rounded-xl overflow-hidden bg-[#090909]/60">
+              <div id="engine-checks" className="border border-[#E5DACB] rounded-xl overflow-hidden bg-[#FFFFFF]">
                 <button
                   onClick={() => toggleAccordion("engine")}
                   className="w-full p-5 flex justify-between items-center text-left font-label-caps text-xs font-bold tracking-wider text-on-surface cursor-pointer"
@@ -329,7 +329,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                   <span className="material-symbols-outlined text-sm">{accordions.engine ? "expand_less" : "expand_more"}</span>
                 </button>
                 {accordions.engine && (
-                  <div className="p-5 pt-0 border-t border-white/5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 text-[10px] font-bold text-on-surface/85 font-label-caps select-none">
+                  <div className="p-5 pt-0 border-t border-[#E5DACB] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 text-[10px] font-bold text-on-surface/85 font-label-caps select-none">
                     {[
                       { item: "Engine Idle Start", status: "PASS" },
                       { item: "Piston Valve Noise", status: "PASS" },
@@ -344,7 +344,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                       { item: "Fuel Line Rail Inspect", status: "PASS" },
                       { item: "ECU Diagnostics Scan", status: "PASS" }
                     ].map(chk => (
-                      <div key={chk.item} className="flex justify-between items-center bg-[#070707] p-2.5 rounded border border-white/5">
+                      <div key={chk.item} className="flex justify-between items-center bg-[#FBF9F5] p-2.5 rounded border border-[#E5DACB]">
                         <span className="truncate pr-2">{chk.item}</span>
                         <span className="text-green-500 font-bold text-[8.5px] tracking-widest">{chk.status}</span>
                       </div>
@@ -354,7 +354,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
               </div>
 
               {/* TRANSMISSION CHECKPOINTS */}
-              <div id="transmission-checks" className="border border-white/5 rounded-xl overflow-hidden bg-[#090909]/60">
+              <div id="transmission-checks" className="border border-[#E5DACB] rounded-xl overflow-hidden bg-[#FFFFFF]">
                 <button
                   onClick={() => toggleAccordion("transmission")}
                   className="w-full p-5 flex justify-between items-center text-left font-label-caps text-xs font-bold tracking-wider text-on-surface cursor-pointer"
@@ -363,7 +363,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                   <span className="material-symbols-outlined text-sm">{accordions.transmission ? "expand_less" : "expand_more"}</span>
                 </button>
                 {accordions.transmission && (
-                  <div className="p-5 pt-0 border-t border-white/5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 text-[10px] font-bold text-on-surface/85 font-label-caps select-none">
+                  <div className="p-5 pt-0 border-t border-[#E5DACB] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 text-[10px] font-bold text-on-surface/85 font-label-caps select-none">
                     {[
                       { item: "Torque Converter Engagement", status: "PASS" },
                       { item: "Gear Shifting Smoothness", status: "PASS" },
@@ -373,7 +373,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                       { item: "Gear Fluid Leaks", status: "PASS" },
                       { item: "Transmission Diagnostics", status: "PASS" }
                     ].map(chk => (
-                      <div key={chk.item} className="flex justify-between items-center bg-[#070707] p-2.5 rounded border border-white/5">
+                      <div key={chk.item} className="flex justify-between items-center bg-[#FBF9F5] p-2.5 rounded border border-[#E5DACB]">
                         <span className="truncate pr-2">{chk.item}</span>
                         <span className="text-green-500 font-bold text-[8.5px] tracking-widest">{chk.status}</span>
                       </div>
@@ -383,7 +383,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
               </div>
 
               {/* SUSPENSION CHECKPOINTS */}
-              <div id="suspension-checks" className="border border-white/5 rounded-xl overflow-hidden bg-[#090909]/60">
+              <div id="suspension-checks" className="border border-[#E5DACB] rounded-xl overflow-hidden bg-[#FFFFFF]">
                 <button
                   onClick={() => toggleAccordion("suspension")}
                   className="w-full p-5 flex justify-between items-center text-left font-label-caps text-xs font-bold tracking-wider text-on-surface cursor-pointer"
@@ -392,7 +392,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                   <span className="material-symbols-outlined text-sm">{accordions.suspension ? "expand_less" : "expand_more"}</span>
                 </button>
                 {accordions.suspension && (
-                  <div className="p-5 pt-0 border-t border-white/5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 text-[10px] font-bold text-on-surface/85 font-label-caps select-none">
+                  <div className="p-5 pt-0 border-t border-[#E5DACB] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 text-[10px] font-bold text-on-surface/85 font-label-caps select-none">
                     {[
                       { item: "Shock Absorber Struts", status: "PASS" },
                       { item: "Air Suspension Leak", status: "PASS" },
@@ -403,7 +403,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                       { item: "Power Steering Pump", status: "PASS" },
                       { item: "Suspension Link Noise", status: "PASS" }
                     ].map(chk => (
-                      <div key={chk.item} className="flex justify-between items-center bg-[#070707] p-2.5 rounded border border-white/5">
+                      <div key={chk.item} className="flex justify-between items-center bg-[#FBF9F5] p-2.5 rounded border border-[#E5DACB]">
                         <span className="truncate pr-2">{chk.item}</span>
                         <span className="text-green-500 font-bold text-[8.5px] tracking-widest">{chk.status}</span>
                       </div>
@@ -413,7 +413,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
               </div>
 
               {/* BRAKES CHECKPOINTS */}
-              <div id="brakes-checks" className="border border-white/5 rounded-xl overflow-hidden bg-[#090909]/60">
+              <div id="brakes-checks" className="border border-[#E5DACB] rounded-xl overflow-hidden bg-[#FFFFFF]">
                 <button
                   onClick={() => toggleAccordion("brakes")}
                   className="w-full p-5 flex justify-between items-center text-left font-label-caps text-xs font-bold tracking-wider text-on-surface cursor-pointer"
@@ -422,7 +422,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                   <span className="material-symbols-outlined text-sm">{accordions.brakes ? "expand_less" : "expand_more"}</span>
                 </button>
                 {accordions.brakes && (
-                  <div className="p-5 pt-0 border-t border-white/5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 text-[10px] font-bold text-on-surface/85 font-label-caps select-none">
+                  <div className="p-5 pt-0 border-t border-[#E5DACB] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 text-[10px] font-bold text-on-surface/85 font-label-caps select-none">
                     {[
                       { item: "Front Brake Pads", status: "ATTENTION" },
                       { item: "Rear Brake Pads", status: "PASS" },
@@ -433,7 +433,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                       { item: "Braking Caliper Response", status: "PASS" },
                       { item: "Brake Line Piping Leak", status: "PASS" }
                     ].map(chk => (
-                      <div key={chk.item} className="flex justify-between items-center bg-[#070707] p-2.5 rounded border border-white/5">
+                      <div key={chk.item} className="flex justify-between items-center bg-[#FBF9F5] p-2.5 rounded border border-[#E5DACB]">
                         <span className="truncate pr-2">{chk.item}</span>
                         <span className={`font-bold text-[8.5px] tracking-widest ${chk.status === "ATTENTION" ? "text-amber-500 animate-pulse" : "text-green-500"}`}>{chk.status}</span>
                       </div>
@@ -443,7 +443,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
               </div>
 
               {/* TYRES CHECKPOINTS */}
-              <div id="tyres-checks" className="border border-white/5 rounded-xl overflow-hidden bg-[#090909]/60">
+              <div id="tyres-checks" className="border border-[#E5DACB] rounded-xl overflow-hidden bg-[#FFFFFF]">
                 <button
                   onClick={() => toggleAccordion("tyres")}
                   className="w-full p-5 flex justify-between items-center text-left font-label-caps text-xs font-bold tracking-wider text-on-surface cursor-pointer"
@@ -452,21 +452,21 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                   <span className="material-symbols-outlined text-sm">{accordions.tyres ? "expand_less" : "expand_more"}</span>
                 </button>
                 {accordions.tyres && (
-                  <div className="p-5 pt-0 border-t border-white/5 space-y-4 text-xs font-bold font-label-caps select-none">
+                  <div className="p-5 pt-0 border-t border-[#E5DACB] space-y-4 text-xs font-bold font-label-caps select-none">
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-                      <div className="bg-[#070707] p-3 rounded border border-white/5">
+                      <div className="bg-[#FBF9F5] p-3 rounded border border-[#E5DACB]">
                         <span className="text-[8px] text-on-surface-variant/40 block mb-1">FRONT LEFT</span>
                         <span className="text-primary font-price-display">85% LIFE</span>
                       </div>
-                      <div className="bg-[#070707] p-3 rounded border border-white/5">
+                      <div className="bg-[#FBF9F5] p-3 rounded border border-[#E5DACB]">
                         <span className="text-[8px] text-on-surface-variant/40 block mb-1">FRONT RIGHT</span>
                         <span className="text-primary font-price-display">85% LIFE</span>
                       </div>
-                      <div className="bg-[#070707] p-3 rounded border border-white/5">
+                      <div className="bg-[#FBF9F5] p-3 rounded border border-[#E5DACB]">
                         <span className="text-[8px] text-on-surface-variant/40 block mb-1">REAR LEFT</span>
                         <span className="text-primary font-price-display">90% LIFE</span>
                       </div>
-                      <div className="bg-[#070707] p-3 rounded border border-white/5">
+                      <div className="bg-[#FBF9F5] p-3 rounded border border-[#E5DACB]">
                         <span className="text-[8px] text-on-surface-variant/40 block mb-1">REAR RIGHT</span>
                         <span className="text-primary font-price-display">90% LIFE</span>
                       </div>
@@ -477,7 +477,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                         { item: "Alloy Wheel Rims Bend", status: "PASS" },
                         { item: "Spare Alloy & Tyre", status: "PASS" }
                       ].map(chk => (
-                        <div key={chk.item} className="flex justify-between items-center bg-[#070707] p-2.5 rounded border border-white/5">
+                        <div key={chk.item} className="flex justify-between items-center bg-[#FBF9F5] p-2.5 rounded border border-[#E5DACB]">
                           <span className="truncate pr-2">{chk.item}</span>
                           <span className="text-green-500 font-bold text-[8.5px] tracking-widest">{chk.status}</span>
                         </div>
@@ -488,7 +488,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
               </div>
 
               {/* ELECTRICALS CHECKPOINTS */}
-              <div id="electrical-checks" className="border border-white/5 rounded-xl overflow-hidden bg-[#090909]/60">
+              <div id="electrical-checks" className="border border-[#E5DACB] rounded-xl overflow-hidden bg-[#FFFFFF]">
                 <button
                   onClick={() => toggleAccordion("electrical")}
                   className="w-full p-5 flex justify-between items-center text-left font-label-caps text-xs font-bold tracking-wider text-on-surface cursor-pointer"
@@ -497,7 +497,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                   <span className="material-symbols-outlined text-sm">{accordions.electrical ? "expand_less" : "expand_more"}</span>
                 </button>
                 {accordions.electrical && (
-                  <div className="p-5 pt-0 border-t border-white/5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 text-[10px] font-bold text-on-surface/85 font-label-caps select-none">
+                  <div className="p-5 pt-0 border-t border-[#E5DACB] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 text-[10px] font-bold text-on-surface/85 font-label-caps select-none">
                     {[
                       { item: "ECU System Scan", status: "PASS" },
                       { item: "Odometer Cable Seal", status: "PASS" },
@@ -507,7 +507,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                       { item: "Adaptive Cruise Radar", status: "PASS" },
                       { item: "Dynamic LED matrix Beam", status: "PASS" }
                     ].map(chk => (
-                      <div key={chk.item} className="flex justify-between items-center bg-[#070707] p-2.5 rounded border border-white/5">
+                      <div key={chk.item} className="flex justify-between items-center bg-[#FBF9F5] p-2.5 rounded border border-[#E5DACB]">
                         <span className="truncate pr-2">{chk.item}</span>
                         <span className="text-green-500 font-bold text-[8.5px] tracking-widest">{chk.status}</span>
                       </div>
@@ -518,7 +518,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
             </section>
 
             {/* Section 2: Inspection Findings */}
-            <section id="diagnostics" className="bg-[#0a0a0a]/50 border border-white/5 rounded-2xl p-8 space-y-6">
+            <section id="diagnostics" className="bg-[#FFFFFF]/50 border border-[#E5DACB] rounded-2xl p-8 space-y-6">
               <h3 className="font-label-caps text-[11px] tracking-[0.2em] font-bold text-primary uppercase">
                 INSPECTION FINDINGS LOG
               </h3>
@@ -526,7 +526,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs font-medium">
                 
                 {/* Passed */}
-                <div className="bg-[#050505] p-5 rounded-xl border border-green-500/10 space-y-2">
+                <div className="bg-[#FAF7F2] p-5 rounded-xl border border-green-500/10 space-y-2">
                   <span className="text-green-500 font-bold text-[10px] font-label-caps tracking-widest block">✓ PASSED</span>
                   <p className="text-on-surface-variant/75 text-[11px] leading-relaxed">
                     238 of 250 checkpoints successfully certified under manufacturer tolerances.
@@ -534,7 +534,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                 </div>
 
                 {/* Attention */}
-                <div className="bg-[#050505] p-5 rounded-xl border border-amber-500/15 space-y-2.5">
+                <div className="bg-[#FAF7F2] p-5 rounded-xl border border-amber-500/15 space-y-2.5">
                   <span className="text-amber-500 font-bold text-[10px] font-label-caps tracking-widest block">⚠ ATTENTION REQUIRED</span>
                   <ul className="space-y-1.5 text-on-surface text-[10.5px]">
                     <li>• Front brake pads - ~65% life remaining</li>
@@ -543,7 +543,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                 </div>
 
                 {/* Failed */}
-                <div className="bg-[#050505] p-5 rounded-xl border border-white/5 space-y-2">
+                <div className="bg-[#FAF7F2] p-5 rounded-xl border border-[#E5DACB] space-y-2">
                   <span className="text-on-surface-variant/40 font-bold text-[10px] font-label-caps tracking-widest block">✕ FAILED</span>
                   <p className="text-on-surface-variant/75 text-[11px] leading-relaxed">
                     No critical engine, structural, or chassis faults detected.
@@ -554,29 +554,29 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
             </section>
 
             {/* Observations & Recommendations */}
-            <section className="bg-[#0a0a0a]/50 border border-white/5 rounded-2xl p-8 space-y-6">
+            <section className="bg-[#FFFFFF]/50 border border-[#E5DACB] rounded-2xl p-8 space-y-6">
               <h3 className="font-label-caps text-[11px] tracking-[0.2em] font-bold text-primary uppercase">
                 OBSERVATIONS & RECOMMENDATIONS
               </h3>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs font-semibold">
-                <div className="p-6 bg-white/[0.01] border border-white/5 rounded-xl space-y-3">
+                <div className="p-6 bg-white/[0.01] border border-[#E5DACB] rounded-xl space-y-3">
                   <span className="text-primary font-bold text-[10px] font-label-caps tracking-wider block">1. BRAKE PADS DEGRADATION</span>
                   <p className="text-on-surface-variant/70 text-[11px] leading-relaxed font-medium">
                     Front brake pad thickness tested at 6.2mm (~65% life). Caliper slide pins are clean.
                   </p>
-                  <div className="text-[10px] border-t border-white/5 pt-3">
+                  <div className="text-[10px] border-t border-[#E5DACB] pt-3">
                     <span className="text-primary block font-bold">RECOMMENDATION:</span>
                     <span className="text-on-surface-variant/80 font-medium mt-1 block">Monitor wear limits during next regular service (around 25,000 KM).</span>
                   </div>
                 </div>
 
-                <div className="p-6 bg-white/[0.01] border border-white/5 rounded-xl space-y-3">
+                <div className="p-6 bg-white/[0.01] border border-[#E5DACB] rounded-xl space-y-3">
                   <span className="text-primary font-bold text-[10px] font-label-caps tracking-wider block">2. TYRES WEAR DEPTH</span>
                   <p className="text-on-surface-variant/70 text-[11px] leading-relaxed font-medium">
                     Rear tyre tread depth average measured at 5.5mm (~70% life). Alloy rims have no radial runout.
                   </p>
-                  <div className="text-[10px] border-t border-white/5 pt-3">
+                  <div className="text-[10px] border-t border-[#E5DACB] pt-3">
                     <span className="text-primary block font-bold">RECOMMENDATION:</span>
                     <span className="text-on-surface-variant/80 font-medium mt-1 block">Tire rotation advised at next service interval. Monitor pressure bounds.</span>
                   </div>
@@ -585,8 +585,8 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
             </section>
 
             {/* Computer Diagnostic Scan */}
-            <section className="border border-white/5 bg-[#0a0a0a]/50 rounded-2xl p-8 space-y-6 select-none">
-              <div className="flex items-center justify-between pb-4 border-b border-white/5">
+            <section className="border border-[#E5DACB] bg-[#FFFFFF]/50 rounded-2xl p-8 space-y-6 select-none">
+              <div className="flex items-center justify-between pb-4 border-b border-[#E5DACB]">
                 <h3 className="font-label-caps text-[11px] tracking-[0.2em] font-bold text-primary uppercase">
                   COMPUTER DIAGNOSTICS
                 </h3>
@@ -621,7 +621,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
             </section>
 
             {/* Road Test Section */}
-            <section id="road-test" className="bg-[#0a0a0a]/50 border border-white/5 rounded-2xl p-8 space-y-6">
+            <section id="road-test" className="bg-[#FFFFFF]/50 border border-[#E5DACB] rounded-2xl p-8 space-y-6">
               <h3 className="font-label-caps text-[11px] tracking-[0.2em] font-bold text-primary uppercase">
                 ROAD TEST METRICS
               </h3>
@@ -645,7 +645,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/5 text-[9.5px] font-bold text-on-surface-variant/85 select-none">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-[#E5DACB] text-[9.5px] font-bold text-on-surface-variant/85 select-none">
                 <span>Gear Shifting: Excellent</span>
                 <span>Braking Response: Excellent</span>
                 <span>Steering Alignment: Excellent</span>
@@ -657,7 +657,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
             <section id="documents" className="grid grid-cols-1 md:grid-cols-12 gap-8">
               
               {/* Document verification checklist */}
-              <div className="md:col-span-7 border border-white/5 bg-[#0a0a0a]/50 rounded-2xl p-8 space-y-6">
+              <div className="md:col-span-7 border border-[#E5DACB] bg-[#FFFFFF]/50 rounded-2xl p-8 space-y-6">
                 <h3 className="font-label-caps text-[11px] tracking-[0.2em] font-bold text-primary uppercase">
                   DOCUMENT VERIFICATION
                 </h3>
@@ -675,7 +675,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
               </div>
 
               {/* Vehicle Masked Info */}
-              <div className="md:col-span-5 border border-white/5 bg-[#0a0a0a]/50 rounded-2xl p-8 space-y-6">
+              <div className="md:col-span-5 border border-[#E5DACB] bg-[#FFFFFF]/50 rounded-2xl p-8 space-y-6">
                 <h3 className="font-label-caps text-[11px] tracking-[0.2em] font-bold text-primary uppercase">
                   VEHICLE IDENTITY
                 </h3>
@@ -702,7 +702,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
             </section>
 
             {/* Inspection Photos Grid */}
-            <section id="photos" className="bg-[#0a0a0a]/50 border border-white/5 rounded-2xl p-8 space-y-6">
+            <section id="photos" className="bg-[#FFFFFF]/50 border border-[#E5DACB] rounded-2xl p-8 space-y-6">
               <h3 className="font-label-caps text-[11px] tracking-[0.2em] font-bold text-primary uppercase">
                 INSPECTION PHOTOS
               </h3>
@@ -712,13 +712,13 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
                   <div
                     key={idx}
                     onClick={() => setActivePhoto(photo)}
-                    className="relative aspect-[16/10] bg-[#0c0c0c] border border-white/5 hover:border-primary/45 rounded-xl overflow-hidden cursor-pointer group transition-all duration-300 shadow-md"
+                    className="relative aspect-[16/10] bg-[#FAF7F2] border border-[#E5DACB] hover:border-primary/45 rounded-xl overflow-hidden cursor-pointer group transition-all duration-300 shadow-md"
                   >
                     <div
                       className="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
                       style={{ backgroundImage: `url('${photo}')` }}
                     />
-                    <div className="absolute bottom-2.5 left-2.5 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded text-[8px] font-bold tracking-wider text-primary">
+                    <div className="absolute bottom-2.5 left-2.5 bg-[#FAF7F2] backdrop-blur-sm px-2 py-0.5 rounded text-[8px] font-bold tracking-wider text-primary">
                       {idx === 0 ? "FRONT" : idx === 1 ? "REAR" : idx === 2 ? "INTERIOR" : idx === 3 ? "TYRES" : idx === 4 ? "DASHBOARD" : "ENGINE"}
                     </div>
                   </div>
@@ -727,7 +727,7 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
             </section>
 
             {/* Section 3: Final Verdict Certification Seal */}
-            <section className="bg-[#0b0c0c]/85 border border-primary/20 rounded-2xl p-8 lg:p-12 shadow-2xl relative overflow-hidden text-center flex flex-col items-center gap-6">
+            <section className="bg-[#FFFFFF] border border-[#DFD2C0] rounded-2xl p-8 lg:p-12 shadow-2xl relative overflow-hidden text-center flex flex-col items-center gap-6">
               <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary uppercase">
                 INSPECTION VERDICT
               </span>
@@ -748,14 +748,14 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
 
               <button
                 onClick={() => alert("Generating certification PDF download...")}
-                className="bg-primary text-black font-label-caps text-[10px] font-bold tracking-widest px-8 py-3.5 rounded-xl hover:scale-105 transition-transform cursor-pointer uppercase shadow-[0_2px_12px_rgba(212,175,55,0.25)]"
+                className="bg-primary text-[#082622] font-label-caps text-[10px] font-bold tracking-widest px-8 py-3.5 rounded-xl hover:scale-105 transition-transform cursor-pointer uppercase shadow-[0_2px_12px_rgba(212,175,55,0.25)]"
               >
                 DOWNLOAD INSPECTION REPORT
               </button>
             </section>
 
             {/* Buyer CTA Bottom Panel */}
-            <section className="border border-white/5 bg-[#0a0a0a]/50 rounded-2xl p-8 text-center space-y-6">
+            <section className="border border-[#E5DACB] bg-[#FFFFFF]/50 rounded-2xl p-8 text-center space-y-6">
               <span className="font-label-caps text-xs tracking-widest font-bold text-primary block">CONFIDENT ABOUT THE CAR?</span>
               <h3 className="font-headline-lg text-2xl text-on-surface leading-tight uppercase font-bold">
                 EXPERIENCE THE CAR IN PERSON
@@ -767,13 +767,13 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
               <div className="flex flex-wrap gap-4 justify-center pt-4 select-none">
                 <button
                   onClick={() => alert("Test drive booking console redirected from report...")}
-                  className="bg-primary text-black font-label-caps text-[10px] font-bold tracking-widest px-8 py-3 rounded-full hover:scale-105 transition-transform cursor-pointer uppercase font-bold shadow-[0_2px_8px_rgba(212,175,55,0.2)]"
+                  className="bg-primary text-[#082622] font-label-caps text-[10px] font-bold tracking-widest px-8 py-3 rounded-full hover:scale-105 transition-transform cursor-pointer uppercase font-bold shadow-[0_2px_8px_rgba(212,175,55,0.2)]"
                 >
                   BOOK TEST DRIVE
                 </button>
                 <button
                   onClick={() => alert("Offer console redirected from report...")}
-                  className="bg-[#111111] border border-primary/45 text-primary font-label-caps text-[10px] font-bold tracking-widest px-8 py-3 rounded-full hover:bg-primary/10 transition-all cursor-pointer uppercase font-bold"
+                  className="bg-[#FAF7F2] border border-primary/45 text-primary font-label-caps text-[10px] font-bold tracking-widest px-8 py-3 rounded-full hover:bg-primary/10 transition-all cursor-pointer uppercase font-bold"
                 >
                   MAKE AN OFFER
                 </button>
@@ -797,14 +797,14 @@ export default function InspectionReport({ params }: { params: Promise<{ id: str
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-6 animate-fade-in">
           <button
             onClick={() => setActivePhoto(null)}
-            className="absolute top-6 right-6 w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white hover:text-primary cursor-pointer"
+            className="absolute top-6 right-6 w-10 h-10 rounded-full border border-[#DFD2C0] flex items-center justify-center text-[#082622] hover:text-primary cursor-pointer"
           >
             <span className="material-symbols-outlined font-bold">close</span>
           </button>
           <img
             src={activePhoto}
             alt="Inspection Detail Fullscreen"
-            className="max-w-full max-h-[85vh] object-contain rounded-xl border border-primary/20 shadow-2xl"
+            className="max-w-full max-h-[85vh] object-contain rounded-xl border border-[#DFD2C0] shadow-2xl"
           />
         </div>
       )}

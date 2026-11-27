@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 function FaqItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border-b border-white/5">
+    <div className="border-b border-[#E5DACB]">
       <button
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between py-5 text-left gap-4 cursor-pointer group"
@@ -123,7 +123,7 @@ export default function FinancePage() {
   const scrollToForm = () => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   return (
-    <div className="min-h-screen bg-background text-[#E5C453] relative">
+    <div className="min-h-screen bg-background text-[#082622] relative">
       <Navbar />
 
       {/* ── HERO ──────────────────────────────────────────────────────────── */}
@@ -156,7 +156,7 @@ export default function FinancePage() {
             <div className="flex flex-wrap gap-4 pt-2">
               <button
                 onClick={scrollToCalculator}
-                className="bg-primary text-black font-label-caps text-xs font-bold tracking-[0.18em] px-10 py-5 rounded-full hover:scale-[1.02] hover:shadow-[0_4px_20px_rgba(212,175,55,0.3)] transition-all cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.2)]"
+                className="bg-primary text-[#082622] font-label-caps text-xs font-bold tracking-[0.18em] px-10 py-5 rounded-full hover:scale-[1.02] hover:shadow-[0_4px_20px_rgba(212,175,55,0.3)] transition-all cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.2)]"
               >
                 CALCULATE YOUR EMI →
               </button>
@@ -172,7 +172,7 @@ export default function FinancePage() {
       </section>
 
       {/* ── EMI CALCULATOR FEATURE ────────────────────────────────────────── */}
-      <section ref={calcRef} className="py-section-gap border-t border-white/5 bg-[#0a0a0a]/30">
+      <section ref={calcRef} className="py-section-gap border-t border-[#E5DACB] bg-[#FFFFFF]/30">
         <div className="max-w-container-max mx-auto px-margin-desktop space-y-12">
           <div className="text-center space-y-3">
             <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">PLANNING</span>
@@ -181,7 +181,7 @@ export default function FinancePage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Left Inputs */}
-            <div className="lg:col-span-7 bg-[#0a0a0a]/60 border border-white/5 rounded-2xl p-8 space-y-8">
+            <div className="lg:col-span-7 bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl p-8 space-y-8">
               {/* Car Price */}
               <div className="space-y-4">
                 <div className="flex justify-between items-center text-xs font-bold font-label-caps">
@@ -202,7 +202,7 @@ export default function FinancePage() {
                       setCarPrice(val);
                       if (downPayment > val) setDownPayment(Math.round(val * 0.2));
                     }}
-                    className="flex-1 accent-primary h-1 bg-[#1a1a1a] rounded-lg appearance-none cursor-pointer"
+                    className="flex-1 accent-primary h-1 bg-[#E5DACB] rounded-lg appearance-none cursor-pointer"
                   />
                   <input
                     type="number"
@@ -212,7 +212,7 @@ export default function FinancePage() {
                       setCarPrice(val);
                       if (downPayment > val) setDownPayment(Math.round(val * 0.2));
                     }}
-                    className="w-32 bg-[#050505] border border-white/10 rounded-lg px-3 py-1.5 text-xs text-on-surface outline-none focus:border-primary font-bold text-center"
+                    className="w-32 bg-[#FAF7F2] border border-[#DFD2C0] rounded-lg px-3 py-1.5 text-xs text-on-surface outline-none focus:border-primary font-bold text-center"
                   />
                 </div>
               </div>
@@ -233,13 +233,13 @@ export default function FinancePage() {
                     step={50000}
                     value={downPayment}
                     onChange={(e) => setDownPayment(parseInt(e.target.value))}
-                    className="flex-1 accent-primary h-1 bg-[#1a1a1a] rounded-lg appearance-none cursor-pointer"
+                    className="flex-1 accent-primary h-1 bg-[#E5DACB] rounded-lg appearance-none cursor-pointer"
                   />
                   <input
                     type="number"
                     value={downPayment}
                     onChange={(e) => setDownPayment(parseInt(e.target.value) || 0)}
-                    className="w-32 bg-[#050505] border border-white/10 rounded-lg px-3 py-1.5 text-xs text-on-surface outline-none focus:border-primary font-bold text-center"
+                    className="w-32 bg-[#FAF7F2] border border-[#DFD2C0] rounded-lg px-3 py-1.5 text-xs text-on-surface outline-none focus:border-primary font-bold text-center"
                   />
                 </div>
               </div>
@@ -258,14 +258,14 @@ export default function FinancePage() {
                     step={0.1}
                     value={interestRate}
                     onChange={(e) => setInterestRate(parseFloat(e.target.value))}
-                    className="flex-1 accent-primary h-1 bg-[#1a1a1a] rounded-lg appearance-none cursor-pointer"
+                    className="flex-1 accent-primary h-1 bg-[#E5DACB] rounded-lg appearance-none cursor-pointer"
                   />
                   <input
                     type="number"
                     step={0.1}
                     value={interestRate}
                     onChange={(e) => setInterestRate(parseFloat(e.target.value) || 7.5)}
-                    className="w-32 bg-[#050505] border border-white/10 rounded-lg px-3 py-1.5 text-xs text-on-surface outline-none focus:border-primary font-bold text-center"
+                    className="w-32 bg-[#FAF7F2] border border-[#DFD2C0] rounded-lg px-3 py-1.5 text-xs text-on-surface outline-none focus:border-primary font-bold text-center"
                   />
                 </div>
               </div>
@@ -279,7 +279,7 @@ export default function FinancePage() {
                       key={yr}
                       onClick={() => setTenureYears(yr)}
                       className={`py-2 px-1 rounded-lg border font-label-caps text-[8.5px] font-bold tracking-wider cursor-pointer text-center transition-all ${
-                        tenureYears === yr ? "bg-primary text-black border-transparent" : "border-white/10 text-on-surface-variant/60 hover:border-primary/40"
+                        tenureYears === yr ? "bg-primary text-black border-transparent" : "border-[#DFD2C0] text-on-surface-variant/60 hover:border-primary/40"
                       }`}
                     >
                       {yr} {yr === 1 ? "YR" : "YRS"}
@@ -290,8 +290,8 @@ export default function FinancePage() {
             </div>
 
             {/* Right Side Outputs Panel */}
-            <div className="lg:col-span-5 bg-[#0b0c0c]/85 border border-primary/20 rounded-2xl p-8 shadow-2xl space-y-6">
-              <div className="text-center pb-6 border-b border-white/5 space-y-2">
+            <div className="lg:col-span-5 bg-[#FFFFFF] border border-[#DFD2C0] rounded-2xl p-8 shadow-2xl space-y-6">
+              <div className="text-center pb-6 border-b border-[#E5DACB] space-y-2">
                 <span className="font-label-caps text-[9px] tracking-widest text-primary font-bold">ESTIMATED EMI</span>
                 <div className="text-3xl font-bold text-primary">{formatRupee(emi)} <span className="text-xs text-on-surface-variant/40 font-medium">/ month</span></div>
               </div>
@@ -305,19 +305,19 @@ export default function FinancePage() {
                   <span className="text-on-surface-variant/40">Estimated Interest</span>
                   <span className="text-on-surface font-bold">{formatRupee(totalInterest)}</span>
                 </div>
-                <div className="flex justify-between border-t border-white/5 pt-4">
+                <div className="flex justify-between border-t border-[#E5DACB] pt-4">
                   <span className="text-on-surface-variant/40">Total Repayment</span>
                   <span className="text-primary font-bold">{formatRupee(totalRepayment)}</span>
                 </div>
               </div>
 
-              <p className="text-[8.5px] text-on-surface-variant/35 font-medium leading-relaxed italic border-t border-white/5 pt-4">
+              <p className="text-[8.5px] text-on-surface-variant/35 font-medium leading-relaxed italic border-t border-[#E5DACB] pt-4">
                 * EMI and interest figures are indicative and may vary based on lender, applicant profile, credit assessment and final terms.
               </p>
 
               <button
                 onClick={scrollToForm}
-                className="w-full bg-primary text-black font-label-caps text-xs font-bold tracking-widest py-4 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.2)]"
+                className="w-full bg-primary text-[#082622] font-label-caps text-xs font-bold tracking-widest py-4 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.2)]"
               >
                 CHECK ELIGIBILITY →
               </button>
@@ -327,7 +327,7 @@ export default function FinancePage() {
       </section>
 
       {/* ── FINANCE OPTIONS ───────────────────────────────────────────────── */}
-      <section className="py-section-gap border-t border-white/5">
+      <section className="py-section-gap border-t border-[#E5DACB]">
         <div className="max-w-container-max mx-auto px-margin-desktop space-y-12">
           <div className="space-y-3">
             <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">SERVICES</span>
@@ -340,7 +340,7 @@ export default function FinancePage() {
               { title: "FLEXIBLE TENURE", desc: "Choose a repayment period from 1 to 7 years that comfortably fits your financial budget planning." },
               { title: "PREMIUM VEHICLE FINANCE", desc: "Specialised financing support tailored for high-value luxury vehicles, subject to lender limits." }
             ].map(card => (
-              <div key={card.title} className="bg-[#0a0a0a]/60 border border-white/5 rounded-2xl p-7 space-y-4 hover:border-primary/25 transition-all duration-300">
+              <div key={card.title} className="bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl p-7 space-y-4 hover:border-primary/25 transition-all duration-300">
                 <span className="material-symbols-outlined text-primary text-xl">account_balance</span>
                 <h4 className="font-label-caps text-[10px] tracking-[0.18em] font-bold text-on-surface">{card.title}</h4>
                 <p className="text-[11px] text-on-surface-variant/60 font-medium leading-relaxed">{card.desc}</p>
@@ -351,7 +351,7 @@ export default function FinancePage() {
       </section>
 
       {/* ── HOW FINANCE WORKS ─────────────────────────────────────────────── */}
-      <section className="py-section-gap border-t border-white/5 bg-[#0a0a0a]/30">
+      <section className="py-section-gap border-t border-[#E5DACB] bg-[#FFFFFF]/30">
         <div className="max-w-container-max mx-auto px-margin-desktop space-y-16">
           <div className="text-center space-y-3">
             <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">THE STEPS</span>
@@ -384,7 +384,7 @@ export default function FinancePage() {
       </section>
 
       {/* ── ELIGIBILITY ASSESSMENT FORM ───────────────────────────────────── */}
-      <section ref={formRef} className="py-section-gap border-t border-white/5" id="eligibility-form">
+      <section ref={formRef} className="py-section-gap border-t border-[#E5DACB]" id="eligibility-form">
         <div className="max-w-container-max mx-auto px-margin-desktop">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Left Copy */}
@@ -394,7 +394,7 @@ export default function FinancePage() {
               <p className="text-xs text-on-surface-variant/55 font-medium leading-relaxed">
                 Provide a few basic details to run an initial credit check assessment with our lending partners.
               </p>
-              <div className="space-y-4 pt-4 border-t border-white/5 text-[9px] font-bold font-label-caps tracking-widest text-primary/75 select-none">
+              <div className="space-y-4 pt-4 border-t border-[#E5DACB] text-[9px] font-bold font-label-caps tracking-widest text-primary/75 select-none">
                 <div>✓ Secure Application Processing</div>
                 <div>✓ Checked Against Multiple Banks</div>
                 <div>✓ Zero Direct Credit Score Impact</div>
@@ -402,7 +402,7 @@ export default function FinancePage() {
             </div>
 
             {/* Right Form Card */}
-            <div className="lg:col-span-8 bg-[#0a0a0a]/60 border border-white/5 rounded-2xl p-8 shadow-2xl">
+            <div className="lg:col-span-8 bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl p-8 shadow-2xl">
               {submitted ? (
                 <div className="text-center py-10 space-y-6">
                   <div className="w-16 h-16 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center mx-auto text-3xl text-primary font-bold">✓</div>
@@ -410,13 +410,13 @@ export default function FinancePage() {
                   <p className="text-xs text-on-surface-variant/65 max-w-sm mx-auto leading-relaxed">
                     Thank you. Your assessment criteria has been successfully logged.
                   </p>
-                  <div className="border border-primary/15 rounded-xl p-5 bg-primary/5 text-left max-w-md mx-auto">
+                  <div className="border border-[#DFD2C0] rounded-xl p-5 bg-primary/5 text-left max-w-md mx-auto">
                     <p className="text-[10px] font-label-caps font-bold tracking-widest text-primary mb-1">WHAT HAPPENS NEXT?</p>
                     <p className="text-[11px] text-on-surface-variant/70 font-medium">Your application will be assessed by our financing partner. A bank representative will call you within 24 to 48 hours.</p>
                   </div>
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="bg-primary text-black font-label-caps text-[10px] font-bold tracking-widest px-8 py-3.5 rounded-xl hover:scale-105 transition-transform cursor-pointer"
+                    className="bg-primary text-[#082622] font-label-caps text-[10px] font-bold tracking-widest px-8 py-3.5 rounded-xl hover:scale-105 transition-transform cursor-pointer"
                   >
                     CALCULATE ANOTHER LOAN
                   </button>
@@ -432,7 +432,7 @@ export default function FinancePage() {
                         placeholder="Enter full name"
                         value={name}
                         onChange={e => setName(e.target.value)}
-                        className="bg-[#0d0d0d] border border-white/10 rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25"
+                        className="bg-[#FFFFFF] border border-[#DFD2C0] rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25"
                       />
                     </div>
 
@@ -444,7 +444,7 @@ export default function FinancePage() {
                         placeholder="Enter 10-digit number"
                         value={phone}
                         onChange={e => setPhone(e.target.value)}
-                        className="bg-[#0d0d0d] border border-white/10 rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25"
+                        className="bg-[#FFFFFF] border border-[#DFD2C0] rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25"
                       />
                     </div>
 
@@ -456,7 +456,7 @@ export default function FinancePage() {
                         placeholder="your@email.com"
                         value={email}
                         onChange={e => setEmail(e.target.value)}
-                        className="bg-[#0d0d0d] border border-white/10 rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25"
+                        className="bg-[#FFFFFF] border border-[#DFD2C0] rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25"
                       />
                     </div>
 
@@ -467,7 +467,7 @@ export default function FinancePage() {
                         placeholder="e.g. 150000"
                         value={income}
                         onChange={e => setIncome(e.target.value)}
-                        className="bg-[#0d0d0d] border border-white/10 rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25"
+                        className="bg-[#FFFFFF] border border-[#DFD2C0] rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25"
                       />
                     </div>
 
@@ -476,14 +476,14 @@ export default function FinancePage() {
                       <select
                         value={employment}
                         onChange={e => setEmployment(e.target.value)}
-                        className="bg-[#0d0d0d] border border-white/10 rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary cursor-pointer"
+                        className="bg-[#FFFFFF] border border-[#DFD2C0] rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary cursor-pointer"
                       >
-                        <option value="" className="bg-[#070707]">Select type</option>
-                        <option value="Salaried" className="bg-[#070707]">Salaried</option>
-                        <option value="Self-employed" className="bg-[#070707]">Self-employed</option>
-                        <option value="Business Owner" className="bg-[#070707]">Business Owner</option>
-                        <option value="Professional" className="bg-[#070707]">Professional</option>
-                        <option value="Other" className="bg-[#070707]">Other</option>
+                        <option value="" className="bg-[#FBF9F5]">Select type</option>
+                        <option value="Salaried" className="bg-[#FBF9F5]">Salaried</option>
+                        <option value="Self-employed" className="bg-[#FBF9F5]">Self-employed</option>
+                        <option value="Business Owner" className="bg-[#FBF9F5]">Business Owner</option>
+                        <option value="Professional" className="bg-[#FBF9F5]">Professional</option>
+                        <option value="Other" className="bg-[#FBF9F5]">Other</option>
                       </select>
                     </div>
 
@@ -494,7 +494,7 @@ export default function FinancePage() {
                         placeholder="e.g. Gurgaon"
                         value={city}
                         onChange={e => setCity(e.target.value)}
-                        className="bg-[#0d0d0d] border border-white/10 rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25"
+                        className="bg-[#FFFFFF] border border-[#DFD2C0] rounded-lg px-4 py-3 text-xs text-on-surface outline-none focus:border-primary placeholder:text-on-surface-variant/25"
                       />
                     </div>
                   </div>
@@ -505,7 +505,7 @@ export default function FinancePage() {
 
                   <button
                     type="submit"
-                    className="w-full bg-primary text-black font-label-caps text-xs font-bold tracking-widest py-4 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase shadow-[0_2px_10px_rgba(212,175,55,0.25)]"
+                    className="w-full bg-primary text-[#082622] font-label-caps text-xs font-bold tracking-widest py-4 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase shadow-[0_2px_10px_rgba(212,175,55,0.25)]"
                   >
                     CHECK ELIGIBILITY →
                   </button>
@@ -517,7 +517,7 @@ export default function FinancePage() {
       </section>
 
       {/* ── DOCUMENTS REQUIRED ────────────────────────────────────────────── */}
-      <section className="py-section-gap border-t border-white/5 bg-[#0a0a0a]/30">
+      <section className="py-section-gap border-t border-[#E5DACB] bg-[#FFFFFF]/30">
         <div className="max-w-container-max mx-auto px-margin-desktop space-y-12">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
             <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">COMPLIANCE</span>
@@ -533,7 +533,7 @@ export default function FinancePage() {
               { icon: "account_balance_wallet", title: "BANKING", desc: "Bank statements showing transaction history for the last 6 months." },
               { icon: "description", title: "VEHICLE", desc: "Registration certificate (RC) and insurance copies." }
             ].map(doc => (
-              <div key={doc.title} className="bg-[#0a0a0a]/60 border border-white/5 rounded-xl p-5 hover:border-primary/20 transition-all text-center space-y-3 flex flex-col justify-between">
+              <div key={doc.title} className="bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-xl p-5 hover:border-[#DFD2C0] transition-all text-center space-y-3 flex flex-col justify-between">
                 <div className="space-y-3">
                   <span className="material-symbols-outlined text-primary text-xl block">{doc.icon}</span>
                   <span className="font-label-caps text-[8.5px] tracking-widest font-bold text-on-surface block">{doc.title}</span>
@@ -546,7 +546,7 @@ export default function FinancePage() {
       </section>
 
       {/* ── BENEFITS SECTION ──────────────────────────────────────────────── */}
-      <section className="py-section-gap border-t border-white/5">
+      <section className="py-section-gap border-t border-[#E5DACB]">
         <div className="max-w-container-max mx-auto px-margin-desktop space-y-12">
           <div className="space-y-3">
             <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">ADVANTAGES</span>
@@ -571,8 +571,8 @@ export default function FinancePage() {
                 desc: "Get concierge help understanding the pre-owned luxury car financing options available."
               }
             ].map(b => (
-              <div key={b.title} className="bg-[#0a0a0a]/60 border border-white/5 rounded-2xl p-8 space-y-5 hover:border-primary/25 transition-all duration-300 text-center">
-                <div className="w-12 h-12 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto">
+              <div key={b.title} className="bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl p-8 space-y-5 hover:border-primary/25 transition-all duration-300 text-center">
+                <div className="w-12 h-12 rounded-full bg-primary/10 border border-[#DFD2C0] flex items-center justify-center mx-auto">
                   <span className="material-symbols-outlined text-primary text-xl">{b.icon}</span>
                 </div>
                 <h4 className="font-label-caps text-[10px] tracking-[0.2em] font-bold text-on-surface">{b.title}</h4>
@@ -584,7 +584,7 @@ export default function FinancePage() {
       </section>
 
       {/* ── SHOP CARS WITH YOUR BUDGET ────────────────────────────────────── */}
-      <section className="py-section-gap border-t border-white/5 bg-[#0a0a0a]/30">
+      <section className="py-section-gap border-t border-[#E5DACB] bg-[#FFFFFF]/30">
         <div className="max-w-container-max mx-auto px-margin-desktop space-y-12">
           <div className="text-center space-y-3">
             <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">COLLECTION</span>
@@ -601,7 +601,7 @@ export default function FinancePage() {
               <a
                 key={card.label}
                 href={`/browse?budget=${card.query}`}
-                className="bg-[#0a0a0a]/60 border border-white/5 rounded-2xl p-8 hover:border-primary/30 hover:scale-[1.02] transition-all text-center block space-y-3"
+                className="bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl p-8 hover:border-primary/30 hover:scale-[1.02] transition-all text-center block space-y-3"
               >
                 <span className="material-symbols-outlined text-primary text-lg block">directions_car</span>
                 <span className="font-label-caps text-[10px] tracking-widest font-bold text-on-surface block">{card.label}</span>
@@ -613,14 +613,14 @@ export default function FinancePage() {
       </section>
 
       {/* ── FEATURED FINANCE EXAMPLE ──────────────────────────────────────── */}
-      <section className="py-section-gap border-t border-white/5">
+      <section className="py-section-gap border-t border-[#E5DACB]">
         <div className="max-w-container-max mx-auto px-margin-desktop space-y-12">
           <div className="space-y-3">
             <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">ILLUSTRATIVE CASE</span>
             <h2 className="font-headline-lg text-headline-lg text-on-surface">FEATURED FINANCE EXAMPLE</h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#0a0a0a]/60 border border-white/5 rounded-2xl overflow-hidden shadow-xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl overflow-hidden shadow-xl">
             {/* Left Image */}
             <div
               className="lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:h-[320px] bg-cover bg-center shrink-0"
@@ -656,7 +656,7 @@ export default function FinancePage() {
               <div className="flex gap-4">
                 <a
                   href="/cars/car-1"
-                  className="bg-primary text-black font-label-caps text-[9px] font-bold tracking-widest px-6 py-2.5 rounded-lg hover:scale-105 transition-transform cursor-pointer uppercase block"
+                  className="bg-primary text-[#082622] font-label-caps text-[9px] font-bold tracking-widest px-6 py-2.5 rounded-lg hover:scale-105 transition-transform cursor-pointer uppercase block"
                 >
                   VIEW CAR →
                 </a>
@@ -667,7 +667,7 @@ export default function FinancePage() {
       </section>
 
       {/* ── FAQ ───────────────────────────────────────────────────────────── */}
-      <section className="py-section-gap border-t border-white/5">
+      <section className="py-section-gap border-t border-[#E5DACB]">
         <div className="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4 space-y-4">
             <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">FAQ</span>
@@ -681,7 +681,7 @@ export default function FinancePage() {
       </section>
 
       {/* ── FINAL CTA ─────────────────────────────────────────────────────── */}
-      <section className="py-section-gap border-t border-primary/15 bg-[#0b0c0c]/85">
+      <section className="py-section-gap border-t border-[#DFD2C0] bg-[#FFFFFF]">
         <div className="max-w-container-max mx-auto px-margin-desktop text-center space-y-8">
           <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">GET STARTED</span>
           <h2 className="font-headline-lg text-headline-lg text-on-surface">READY TO FIND YOUR CAR?</h2>
@@ -689,7 +689,7 @@ export default function FinancePage() {
           <div className="flex flex-wrap items-center justify-center gap-5 pt-4">
             <button
               onClick={scrollToCalculator}
-              className="bg-primary text-black font-label-caps text-xs font-bold tracking-[0.18em] px-12 py-5 rounded-full hover:scale-[1.02] hover:shadow-[0_4px_20px_rgba(212,175,55,0.3)] transition-all cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.2)]"
+              className="bg-primary text-[#082622] font-label-caps text-xs font-bold tracking-[0.18em] px-12 py-5 rounded-full hover:scale-[1.02] hover:shadow-[0_4px_20px_rgba(212,175,55,0.3)] transition-all cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.2)]"
             >
               CALCULATE EMI →
             </button>
@@ -704,14 +704,14 @@ export default function FinancePage() {
       </section>
 
       {/* Mobile Sticky Calculator bottom CTA */}
-      <div className="fixed bottom-0 left-0 w-full bg-[#070707]/95 border-t border-primary/15 backdrop-blur-md py-3.5 px-5 z-30 flex items-center justify-between gap-4 lg:hidden shadow-lg select-none">
+      <div className="fixed bottom-0 left-0 w-full bg-[#FBF9F5]/95 border-t border-[#DFD2C0] backdrop-blur-md py-3.5 px-5 z-30 flex items-center justify-between gap-4 lg:hidden shadow-lg select-none">
         <div>
           <span className="font-label-caps text-[7.5px] tracking-widest text-primary/60 font-bold block">INDICATIVE EMI</span>
           <span className="text-xs font-bold text-on-surface">{formatRupee(emi)} / mo</span>
         </div>
         <button
           onClick={scrollToCalculator}
-          className="bg-primary text-black font-label-caps text-[9px] font-bold tracking-widest px-6 py-2.5 rounded-lg cursor-pointer uppercase"
+          className="bg-primary text-[#082622] font-label-caps text-[9px] font-bold tracking-widest px-6 py-2.5 rounded-lg cursor-pointer uppercase"
         >
           CALCULATE EMI
         </button>
