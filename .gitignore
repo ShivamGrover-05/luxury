@@ -34,7 +34,11 @@ next-env.d.ts
 
 # media and heavy video/frame assets
 *.mp4
+*.zip
 _backup_videos/
 WhatsApp_Video_*
 desktopnew_frame/
 moblienew_frame/
+framedesktop/
+framemoblie/
+photo/

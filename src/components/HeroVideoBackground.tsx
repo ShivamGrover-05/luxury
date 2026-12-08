@@ -133,7 +133,7 @@ export default function HeroVideoBackground() {
   }, [desktopSrc, mobileSrc]);
 
   return (
-    <div className="absolute inset-0 z-0 bg-[#FBF9F5] overflow-hidden">
+    <div className="absolute inset-0 z-0 bg-[#2A0C1B] overflow-hidden">
       {/* Desktop Video (Screen width >= 768px) */}
       <video
         ref={desktopVideoRef}
@@ -143,7 +143,7 @@ export default function HeroVideoBackground() {
         loop
         playsInline
         preload="auto"
-        className="hidden md:block w-full h-full object-cover select-none pointer-events-none scale-105 brightness-[1.15] contrast-[1.05]"
+        className="hidden md:block w-full h-full object-cover select-none pointer-events-none scale-105 brightness-[1.08] contrast-[1.05]"
         src={desktopSrc}
       />
 
@@ -156,17 +156,18 @@ export default function HeroVideoBackground() {
         loop
         playsInline
         preload="auto"
-        className="block md:hidden w-full h-full object-cover select-none pointer-events-none brightness-[1.15] contrast-[1.05]"
+        className="block md:hidden w-full h-full object-cover select-none pointer-events-none brightness-[1.08] contrast-[1.05]"
         src={mobileSrc}
       />
 
-      {/* Light soft gradients: allows video to shine brightly while keeping text readable */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/15 to-transparent pointer-events-none z-[1]" />
-      <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-black/40 to-transparent pointer-events-none z-[1]" />
-      <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-[#070707] via-[#070707]/30 to-transparent pointer-events-none z-[1]" />
+      {/* Black Cherry, Carousel Pink & Perfect Rose soft gradients */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#2A0C1B]/85 via-[#2A0C1B]/40 to-transparent pointer-events-none z-[1]" />
+      <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-[#2A0C1B]/80 to-transparent pointer-events-none z-[1]" />
+      <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-[#2A0C1B] via-[#2A0C1B]/50 to-transparent pointer-events-none z-[1]" />
 
-      {/* Subtle gold ambient glow in background */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,rgba(212,175,55,0.04)_0%,transparent_60%)] pointer-events-none z-[1]" />
+      {/* Subtle Perfect Rose & Carousel Pink ambient glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,rgba(190,44,85,0.16)_0%,transparent_55%),radial-gradient(circle_at_75%_65%,rgba(255,224,235,0.08)_0%,transparent_55%)] pointer-events-none z-[1]" />
     </div>
   );
 }
+

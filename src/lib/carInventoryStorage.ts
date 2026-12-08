@@ -531,3 +531,4 @@ export function resetStoredCars(): CarListing[] {
   saveStoredCars(MASTER_DEFAULT_CARS);
   return MASTER_DEFAULT_CARS;
 }
+

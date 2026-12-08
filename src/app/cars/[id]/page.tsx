@@ -243,7 +243,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
   };
 
   return (
-    <div className="min-h-screen bg-background text-[#082622] relative">
+    <div className="min-h-screen bg-[#2A0C1B] text-[#FFE0EB] relative">
       <Navbar />
 
       <main className="pt-32 pb-24 max-w-container-max mx-auto px-margin-desktop space-y-12">
@@ -253,27 +253,27 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
           
           {/* LEFT COLUMN: Gallery */}
           <div className="lg:col-span-8 space-y-6">
-            <div className="relative aspect-[16/10] bg-[#FAF7F2] rounded-2xl overflow-hidden border border-[#DFD2C0] shadow-md">
+            <div className="relative aspect-[16/10] bg-[#3B1327] rounded-2xl overflow-hidden border border-[#FFE0EB]/20 shadow-xl">
               <div
                 className="w-full h-full bg-cover bg-center transition-all duration-700"
                 style={{ backgroundImage: `url('${galleryImages[activeImgIndex]}')` }}
               />
               
               {/* Inspection Badge */}
-              <div className="absolute top-4 left-4 bg-primary text-black px-4 py-1.5 rounded font-label-caps text-[9px] font-bold tracking-widest shadow">
+              <div className="absolute top-4 left-4 bg-[#BE2C55] text-[#FFE0EB] px-4 py-1.5 rounded font-label-caps text-[9px] font-bold tracking-widest shadow">
                 ✓ 250+ POINT INSPECTED
               </div>
 
               {/* Prev / Next controls */}
               <button
                 onClick={() => setActiveImgIndex(prev => (prev === 0 ? galleryImages.length - 1 : prev - 1))}
-                className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#FAF7F2] border border-[#DFD2C0] flex items-center justify-center text-[#082622] hover:border-primary transition-all cursor-pointer"
+                className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#2A0C1B]/90 border border-[#FFE0EB]/30 flex items-center justify-center text-[#FFE0EB] hover:border-[#BE2C55] transition-all cursor-pointer"
               >
                 <span className="material-symbols-outlined text-sm">arrow_back_ios_new</span>
               </button>
               <button
                 onClick={() => setActiveImgIndex(prev => (prev === galleryImages.length - 1 ? 0 : prev + 1))}
-                className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#FAF7F2] border border-[#DFD2C0] flex items-center justify-center text-[#082622] hover:border-primary transition-all cursor-pointer"
+                className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#2A0C1B]/90 border border-[#FFE0EB]/30 flex items-center justify-center text-[#FFE0EB] hover:border-[#BE2C55] transition-all cursor-pointer"
               >
                 <span className="material-symbols-outlined text-sm">arrow_forward_ios</span>
               </button>
@@ -286,7 +286,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                   key={idx}
                   onClick={() => setActiveImgIndex(idx)}
                   className={`relative w-24 aspect-[16/10] bg-cover bg-center rounded-lg border overflow-hidden shrink-0 transition-all ${
-                    activeImgIndex === idx ? "border-primary scale-[1.03] shadow" : "border-[#E5DACB] opacity-55 hover:opacity-85"
+                    activeImgIndex === idx ? "border-[#BE2C55] scale-[1.03] shadow" : "border-[#FFE0EB]/20 opacity-55 hover:opacity-85"
                   }`}
                   style={{ backgroundImage: `url('${img}')` }}
                 />
@@ -295,43 +295,43 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
           </div>
 
           {/* RIGHT COLUMN: Action Buy Deck */}
-          <div className="lg:col-span-4 border border-[#E5DACB] bg-[#FFFFFF]/80 rounded-2xl p-8 space-y-6 shadow-2xl relative">
+          <div className="lg:col-span-4 border border-[#FFE0EB]/20 bg-[#3B1327] rounded-2xl p-8 space-y-6 shadow-2xl relative">
             <div>
-              <span className="font-label-caps text-[10px] tracking-[0.2em] font-bold text-primary block uppercase">
+              <span className="font-label-caps text-[10px] tracking-[0.2em] font-bold text-[#F3C4D5] block uppercase">
                 {car.brand} • {car.year}
               </span>
-              <h1 className="font-sans text-2xl lg:text-3xl font-bold text-on-surface mt-1.5 uppercase leading-tight">
+              <h1 className="font-serif text-2xl lg:text-3xl font-bold text-[#FFE0EB] mt-1.5 uppercase leading-tight">
                 {car.name}
               </h1>
-              <span className="text-[11px] text-on-surface-variant/40 font-bold uppercase tracking-wider block mt-1">
+              <span className="text-[11px] text-[#D99BB2] font-bold uppercase tracking-wider block mt-1">
                 {car.variant}
               </span>
             </div>
 
-            <div className="border-t border-b border-[#E5DACB] py-5 space-y-2">
-              <div className="text-3xl font-bold font-price-display text-primary">
+            <div className="border-t border-b border-[#FFE0EB]/15 py-5 space-y-2">
+              <div className="text-3xl font-bold font-price-display text-[#FF6B96]">
                 {car.price}
               </div>
-              <div className="text-[10px] text-on-surface-variant/60 font-semibold uppercase tracking-wider">
+              <div className="text-[10px] text-[#D99BB2] font-semibold uppercase tracking-wider">
                 ESTIMATED EMI FROM {formatRupee(estimatedEMI)}/MONTH
               </div>
-              <div className="flex items-center gap-1 text-[11px] text-on-surface-variant/70 pt-2 font-medium">
-                <span className="material-symbols-outlined text-xs text-primary">location_on</span>
+              <div className="flex items-center gap-1 text-[11px] text-[#F3C4D5] pt-2 font-medium">
+                <span className="material-symbols-outlined text-xs text-[#FF6B96]">location_on</span>
                 <span>{car.location}</span>
               </div>
             </div>
 
             {/* Trust Badges */}
-            <div className="grid grid-cols-3 gap-2 text-center border-b border-[#E5DACB] pb-5 text-[8px] font-bold uppercase text-primary/80">
-              <div className="flex flex-col items-center p-2 bg-white/[0.02] border border-[#E5DACB] rounded-lg">
+            <div className="grid grid-cols-3 gap-2 text-center border-b border-[#FFE0EB]/15 pb-5 text-[8px] font-bold uppercase text-[#F3C4D5]">
+              <div className="flex flex-col items-center p-2 bg-[#210915] border border-[#FFE0EB]/15 rounded-lg">
                 <span className="material-symbols-outlined text-xs mb-1">verified_user</span>
                 <span>OWNER VERIFIED</span>
               </div>
-              <div className="flex flex-col items-center p-2 bg-white/[0.02] border border-[#E5DACB] rounded-lg">
+              <div className="flex flex-col items-center p-2 bg-[#210915] border border-[#FFE0EB]/15 rounded-lg">
                 <span className="material-symbols-outlined text-xs mb-1">fact_check</span>
                 <span>INSPECTED</span>
               </div>
-              <div className="flex flex-col items-center p-2 bg-white/[0.02] border border-[#E5DACB] rounded-lg">
+              <div className="flex flex-col items-center p-2 bg-[#210915] border border-[#FFE0EB]/15 rounded-lg">
                 <span className="material-symbols-outlined text-xs mb-1">description</span>
                 <span>DOCS VERIFIED</span>
               </div>
@@ -341,19 +341,19 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
             <div className="space-y-3">
               <button
                 onClick={() => setIsTestDriveOpen(true)}
-                className="w-full bg-primary text-[#082622] font-label-caps text-xs font-bold tracking-widest py-4 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer shadow-[0_4px_15px_rgba(212,175,55,0.2)] uppercase"
+                className="w-full bg-gradient-to-r from-[#BE2C55] via-[#D43763] to-[#981D41] text-[#FFE0EB] font-label-caps text-xs font-bold tracking-widest py-4 rounded-xl hover:brightness-105 hover:shadow-[0_4px_20px_rgba(190,44,85,0.45)] hover:scale-[1.01] transition-all cursor-pointer shadow-md uppercase"
               >
                 BOOK TEST DRIVE
               </button>
               <button
                 onClick={() => setIsOfferOpen(true)}
-                className="w-full bg-white/[0.03] border border-primary/45 text-primary font-label-caps text-xs font-bold tracking-widest py-4 rounded-xl hover:bg-primary/10 hover:border-primary transition-all cursor-pointer uppercase"
+                className="w-full bg-[#210915] border border-[#FFE0EB]/40 text-[#FFE0EB] font-label-caps text-xs font-bold tracking-widest py-4 rounded-xl hover:bg-[#45162D] hover:border-[#BE2C55] transition-all cursor-pointer uppercase shadow-xs"
               >
                 MAKE AN OFFER
               </button>
               <button
                 onClick={() => setIsEnquireOpen(true)}
-                className="w-full text-center text-[10px] font-label-caps tracking-widest text-on-surface-variant/50 hover:text-primary transition-colors cursor-pointer uppercase font-bold"
+                className="w-full text-center text-[10px] font-label-caps tracking-widest text-[#D99BB2] hover:text-[#FF6B96] transition-colors cursor-pointer uppercase font-bold"
               >
                 ENQUIRE NOW
               </button>
@@ -364,13 +364,13 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
 
         {/* Vehicle Overview / Description Section */}
         {car.description && (
-          <section className="bg-[#FFFFFF]/75 border border-primary/20 rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+          <section className="bg-[#3B1327] border border-[#FFE0EB]/20 rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-[#BE2C55]/10 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10">
-              <span className="font-label-caps text-[10px] tracking-[0.2em] font-bold text-primary mb-2 block uppercase">
+              <span className="font-label-caps text-[10px] tracking-[0.2em] font-bold text-[#F3C4D5] mb-2 block uppercase">
                 ✦ CURATOR OVERVIEW &amp; VEHICLE DETAILS
               </span>
-              <p className="text-sm sm:text-base text-on-surface/90 leading-relaxed font-normal">
+              <p className="text-sm sm:text-base text-[#FFE0EB] leading-relaxed font-normal">
                 {car.description}
               </p>
             </div>
@@ -378,87 +378,87 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
         )}
 
         {/* Row 2: Specifications Panel */}
-        <section className="bg-[#FFFFFF]/50 border border-[#E5DACB] rounded-2xl p-8 shadow">
-          <h2 className="font-label-caps text-[11px] tracking-[0.2em] font-bold text-primary mb-8 uppercase">
+        <section className="bg-[#3B1327] border border-[#FFE0EB]/20 rounded-2xl p-8 shadow-xl">
+          <h2 className="font-label-caps text-[11px] tracking-[0.2em] font-bold text-[#F3C4D5] mb-8 uppercase">
             QUICK SPECIFICATIONS
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 text-center select-none">
-            <div className="flex flex-col p-4 bg-[#FAF7F2] border border-[#E5DACB] rounded-xl">
-              <span className="text-[10px] text-on-surface-variant/40 font-bold uppercase tracking-wider mb-2">YEAR</span>
-              <span className="text-sm font-bold text-on-surface">{car.year}</span>
+            <div className="flex flex-col p-4 bg-[#210915] border border-[#FFE0EB]/15 rounded-xl">
+              <span className="text-[10px] text-[#D99BB2] font-bold uppercase tracking-wider mb-2">YEAR</span>
+              <span className="text-sm font-bold text-[#FFE0EB]">{car.year}</span>
             </div>
-            <div className="flex flex-col p-4 bg-[#FAF7F2] border border-[#E5DACB] rounded-xl">
-              <span className="text-[10px] text-on-surface-variant/40 font-bold uppercase tracking-wider mb-2">KM DRIVEN</span>
-              <span className="text-sm font-bold text-on-surface">{car.kms}</span>
+            <div className="flex flex-col p-4 bg-[#210915] border border-[#FFE0EB]/15 rounded-xl">
+              <span className="text-[10px] text-[#D99BB2] font-bold uppercase tracking-wider mb-2">KM DRIVEN</span>
+              <span className="text-sm font-bold text-[#FFE0EB]">{car.kms}</span>
             </div>
-            <div className="flex flex-col p-4 bg-[#FAF7F2] border border-[#E5DACB] rounded-xl">
-              <span className="text-[10px] text-on-surface-variant/40 font-bold uppercase tracking-wider mb-2">FUEL</span>
-              <span className="text-sm font-bold text-on-surface">{car.fuel.toUpperCase()}</span>
+            <div className="flex flex-col p-4 bg-[#210915] border border-[#FFE0EB]/15 rounded-xl">
+              <span className="text-[10px] text-[#D99BB2] font-bold uppercase tracking-wider mb-2">FUEL</span>
+              <span className="text-sm font-bold text-[#FFE0EB]">{car.fuel.toUpperCase()}</span>
             </div>
-            <div className="flex flex-col p-4 bg-[#FAF7F2] border border-[#E5DACB] rounded-xl">
-              <span className="text-[10px] text-on-surface-variant/40 font-bold uppercase tracking-wider mb-2">TRANSMISSION</span>
-              <span className="text-sm font-bold text-on-surface">{car.transmission.toUpperCase()}</span>
+            <div className="flex flex-col p-4 bg-[#210915] border border-[#FFE0EB]/15 rounded-xl">
+              <span className="text-[10px] text-[#D99BB2] font-bold uppercase tracking-wider mb-2">TRANSMISSION</span>
+              <span className="text-sm font-bold text-[#FFE0EB]">{car.transmission.toUpperCase()}</span>
             </div>
-            <div className="flex flex-col p-4 bg-[#FAF7F2] border border-[#E5DACB] rounded-xl">
-              <span className="text-[10px] text-on-surface-variant/40 font-bold uppercase tracking-wider mb-2">ENGINE</span>
-              <span className="text-sm font-bold text-on-surface">{car.engineSize}</span>
+            <div className="flex flex-col p-4 bg-[#210915] border border-[#FFE0EB]/15 rounded-xl">
+              <span className="text-[10px] text-[#D99BB2] font-bold uppercase tracking-wider mb-2">ENGINE</span>
+              <span className="text-sm font-bold text-[#FFE0EB]">{car.engineSize}</span>
             </div>
-            <div className="flex flex-col p-4 bg-[#FAF7F2] border border-[#E5DACB] rounded-xl">
-              <span className="text-[10px] text-on-surface-variant/40 font-bold uppercase tracking-wider mb-2">POWER</span>
-              <span className="text-sm font-bold text-on-surface">{car.power}</span>
+            <div className="flex flex-col p-4 bg-[#210915] border border-[#FFE0EB]/15 rounded-xl">
+              <span className="text-[10px] text-[#D99BB2] font-bold uppercase tracking-wider mb-2">POWER</span>
+              <span className="text-sm font-bold text-[#FFE0EB]">{car.power}</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8 pt-8 border-t border-[#E5DACB] text-xs font-semibold text-on-surface/85">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8 pt-8 border-t border-[#FFE0EB]/15 text-xs font-semibold text-[#FFE0EB]">
             <div>
-              <span className="text-on-surface-variant/40 block mb-1">Ownership</span>
+              <span className="text-[#D99BB2] block mb-1">Ownership</span>
               <span>{car.owners}</span>
             </div>
             <div>
-              <span className="text-on-surface-variant/40 block mb-1">Registration</span>
+              <span className="text-[#D99BB2] block mb-1">Registration</span>
               <span>{car.registration}</span>
             </div>
             <div>
-              <span className="text-on-surface-variant/40 block mb-1">Exterior Colour</span>
+              <span className="text-[#D99BB2] block mb-1">Exterior Colour</span>
               <span>{car.color}</span>
             </div>
             <div>
-              <span className="text-on-surface-variant/40 block mb-1">Insurance</span>
+              <span className="text-[#D99BB2] block mb-1">Insurance</span>
               <span>Valid till Dec 2026</span>
             </div>
           </div>
         </section>
 
         {/* Row 3: 250+ Point Inspection — Trust Section */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-[#FFFFFF] border border-[#DFD2C0] rounded-2xl p-8 lg:p-12 shadow-sm relative overflow-hidden">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-[#3B1327] border border-[#FFE0EB]/20 rounded-2xl p-8 lg:p-12 shadow-xl relative overflow-hidden">
           <div className="lg:col-span-5 space-y-6 z-10">
-            <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary uppercase block">
+            <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-[#F3C4D5] uppercase block">
               250+ POINT INSPECTION REPORT
             </span>
-            <h2 className="font-headline-lg text-headline-lg text-on-surface leading-tight">
+            <h2 className="font-headline-lg text-headline-lg text-[#FFE0EB] leading-tight">
               PROVEN HEALTH STATUS
             </h2>
-            <p className="text-xs text-on-surface-variant/70 leading-relaxed max-w-sm">
+            <p className="text-xs text-[#D99BB2] leading-relaxed max-w-sm">
               Professionally inspected across mechanical, electrical, interior and exterior components to ensure ultimate luxury performance.
             </p>
 
             <div className="flex items-end gap-5 pt-4">
-              <div className="text-5xl font-light text-primary tracking-tighter">92 <span className="text-2xl text-on-surface-variant/40">/ 100</span></div>
+              <div className="text-5xl font-light text-[#FFE0EB] tracking-tighter">92 <span className="text-2xl text-[#D99BB2]">/ 100</span></div>
               <div className="flex flex-col pb-1">
-                <span className="text-[10px] font-label-caps tracking-widest text-primary font-bold">EXCELLENT CONDITION</span>
-                <span className="text-[8.5px] text-on-surface-variant/40 font-medium tracking-wide mt-0.5">Tested on Aug 19, 2026</span>
+                <span className="text-[10px] font-label-caps tracking-widest text-[#FF6B96] font-bold">EXCELLENT CONDITION</span>
+                <span className="text-[8.5px] text-[#D99BB2] font-medium tracking-wide mt-0.5">Tested on Aug 19, 2026</span>
               </div>
             </div>
 
             <a
               href={`/cars/${car.id}/report`}
-              className="font-label-caps text-[10px] tracking-widest text-primary hover:underline font-bold uppercase pt-6 block cursor-pointer"
+              className="font-label-caps text-[10px] tracking-widest text-[#FF6B96] hover:underline font-bold uppercase pt-6 block cursor-pointer"
             >
               VIEW FULL INSPECTION REPORT →
             </a>
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-2 gap-x-8 gap-y-4 font-label-caps text-[9px] font-bold tracking-widest text-on-surface z-10 select-none">
+          <div className="lg:col-span-7 grid grid-cols-2 gap-x-8 gap-y-4 font-label-caps text-[9px] font-bold tracking-widest text-[#FFE0EB] z-10 select-none">
             {[
               { cat: "Exterior", val: 95 },
               { cat: "Interior", val: 94 },
@@ -472,10 +472,10 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
               <div key={item.cat} className="space-y-1">
                 <div className="flex justify-between">
                   <span>{item.cat.toUpperCase()}</span>
-                  <span className="text-primary">{item.val}%</span>
+                  <span className="text-[#FF6B96]">{item.val}%</span>
                 </div>
-                <div className="w-full h-1 bg-[#E5DACB] rounded overflow-hidden">
-                  <div className="h-full bg-primary" style={{ width: `${item.val}%` }}></div>
+                <div className="w-full h-1 bg-[#210915] rounded overflow-hidden">
+                  <div className="h-full bg-[#BE2C55]" style={{ width: `${item.val}%` }}></div>
                 </div>
               </div>
             ))}
@@ -486,40 +486,40 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           
           {/* Timeline History */}
-          <div className="lg:col-span-6 border border-[#E5DACB] bg-[#FFFFFF]/50 rounded-2xl p-8 space-y-6">
-            <h3 className="font-label-caps text-[11px] tracking-[0.2em] font-bold text-primary uppercase">
+          <div className="lg:col-span-6 border border-[#FFE0EB]/20 bg-[#3B1327] rounded-2xl p-8 space-y-6">
+            <h3 className="font-label-caps text-[11px] tracking-[0.2em] font-bold text-[#F3C4D5] uppercase">
               VEHICLE HISTORY
             </h3>
             
-            <div className="relative pl-6 border-l border-primary/20 space-y-6 font-medium text-xs text-on-surface/85">
+            <div className="relative pl-6 border-l border-[#FFE0EB]/30 space-y-6 font-medium text-xs text-[#FFE0EB]">
               <div className="relative">
-                <div className="absolute -left-[30px] top-1 w-2.5 h-2.5 bg-primary rounded-full"></div>
-                <span className="font-bold text-primary">2023</span>
+                <div className="absolute -left-[30px] top-1 w-2.5 h-2.5 bg-[#BE2C55] rounded-full"></div>
+                <span className="font-bold text-[#FF6B96]">2023</span>
                 <p className="mt-1">First Registered</p>
               </div>
               <div className="relative">
-                <div className="absolute -left-[30px] top-1 w-2.5 h-2.5 bg-primary/60 rounded-full"></div>
-                <span className="font-bold text-primary/70">2023</span>
+                <div className="absolute -left-[30px] top-1 w-2.5 h-2.5 bg-[#FFE0EB]/65 rounded-full"></div>
+                <span className="font-bold text-[#F3C4D5]">2023</span>
                 <p className="mt-1">1st Owner Acquired</p>
               </div>
               <div className="relative">
-                <div className="absolute -left-[30px] top-1 w-2.5 h-2.5 bg-primary/60 rounded-full"></div>
-                <span className="font-bold text-primary/70">2024</span>
+                <div className="absolute -left-[30px] top-1 w-2.5 h-2.5 bg-[#FFE0EB]/65 rounded-full"></div>
+                <span className="font-bold text-[#F3C4D5]">2024</span>
                 <p className="mt-1">First Service Completed at 6,100 KM</p>
               </div>
               <div className="relative">
-                <div className="absolute -left-[30px] top-1 w-2.5 h-2.5 bg-primary/60 rounded-full"></div>
-                <span className="font-bold text-primary/70">2025</span>
+                <div className="absolute -left-[30px] top-1 w-2.5 h-2.5 bg-[#FFE0EB]/65 rounded-full"></div>
+                <span className="font-bold text-[#F3C4D5]">2025</span>
                 <p className="mt-1">General Service Completed at 12,400 KM</p>
               </div>
               <div className="relative">
-                <div className="absolute -left-[30px] top-1 w-2.5 h-2.5 bg-primary rounded-full animate-pulse"></div>
-                <span className="font-bold text-primary">2026</span>
+                <div className="absolute -left-[30px] top-1 w-2.5 h-2.5 bg-[#BE2C55] rounded-full animate-pulse"></div>
+                <span className="font-bold text-[#FFE0EB]">2026</span>
                 <p className="mt-1">250+ Point Inspection Completed for Re-sale</p>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 pt-4 border-t border-[#E5DACB] text-[9px] font-bold text-primary/75 uppercase select-none">
+            <div className="grid grid-cols-2 gap-2 pt-4 border-t border-[#FFE0EB]/15 text-[9px] font-bold text-[#F3C4D5] uppercase select-none">
               <span>✓ Ownership Verified</span>
               <span>✓ Service History OK</span>
               <span>✓ Insurance Verified</span>
@@ -528,22 +528,22 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
           </div>
 
           {/* Service History Table */}
-          <div className="lg:col-span-6 border border-[#E5DACB] bg-[#FFFFFF]/50 rounded-2xl p-8 space-y-6">
-            <h3 className="font-label-caps text-[11px] tracking-[0.2em] font-bold text-primary uppercase">
+          <div className="lg:col-span-6 border border-[#FFE0EB]/20 bg-[#3B1327] rounded-2xl p-8 space-y-6">
+            <h3 className="font-label-caps text-[11px] tracking-[0.2em] font-bold text-[#F3C4D5] uppercase">
               SERVICE RECOVERY DATA
             </h3>
             
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#DFD2C0] font-label-caps text-[9px] tracking-wider text-primary font-bold">
+                  <tr className="border-b border-[#FFE0EB]/15 font-label-caps text-[9px] tracking-wider text-[#FF6B96] font-bold">
                     <th className="pb-3 uppercase">DATE</th>
                     <th className="pb-3 text-right uppercase">KM</th>
                     <th className="pb-3 uppercase pl-4">SERVICE</th>
                     <th className="pb-3 uppercase">LOCATION</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5 text-on-surface/85 font-medium">
+                <tbody className="divide-y divide-[#FFE0EB]/15 text-[#FFE0EB] font-medium">
                   <tr>
                     <td className="py-4">Mar 2026</td>
                     <td className="py-4 text-right">17,900</td>
@@ -570,38 +570,38 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
         </div>
 
         {/* Row 5: Finance Calculator */}
-        <section className="border border-[#E5DACB] bg-[#FFFFFF]/80 rounded-2xl p-8 shadow-2xl">
+        <section className="border border-[#FFE0EB]/20 bg-[#3B1327] rounded-2xl p-8 shadow-2xl">
           <div className="flex flex-col lg:flex-row gap-10 items-center justify-between">
             <div className="space-y-4 max-w-sm">
-              <span className="font-label-caps text-xs tracking-widest font-bold text-primary block uppercase">
+              <span className="font-label-caps text-xs tracking-widest font-bold text-[#F3C4D5] block uppercase">
                 MAKE THIS CAR YOURS
               </span>
-              <h3 className="font-headline-lg text-2xl text-on-surface leading-tight">
+              <h3 className="font-headline-lg text-2xl text-[#FFE0EB] leading-tight">
                 DYNAMIC FINANCE RATES
               </h3>
-              <p className="text-xs text-on-surface-variant/60 leading-relaxed font-medium">
+              <p className="text-xs text-[#D99BB2] leading-relaxed font-medium">
                 Calculate your custom loans parameters. Interest rates verified by our partner banking terminals.
               </p>
               
               <div className="pt-4 space-y-1">
-                <span className="font-label-caps text-[9px] text-on-surface-variant/50 tracking-wider font-bold">ESTIMATED EMI</span>
-                <div className="text-3xl font-bold text-primary">{formatRupee(estimatedEMI)} <span className="text-xs font-semibold text-on-surface-variant/40 font-sans">/ month</span></div>
+                <span className="font-label-caps text-[9px] text-[#D99BB2] tracking-wider font-bold">ESTIMATED EMI</span>
+                <div className="text-3xl font-bold text-[#FFE0EB]">{formatRupee(estimatedEMI)} <span className="text-xs font-semibold text-[#D99BB2] font-sans">/ month</span></div>
               </div>
 
               <button
                 onClick={() => alert("Connecting finance terminal credentials...")}
-                className="bg-primary text-[#082622] font-label-caps text-[10px] font-bold tracking-widest px-8 py-3 rounded-full hover:scale-105 transition-transform cursor-pointer uppercase shadow-[0_2px_8px_rgba(212,175,55,0.25)]"
+                className="bg-gradient-to-r from-[#BE2C55] via-[#D43763] to-[#981D41] text-[#FFE0EB] font-label-caps text-[10px] font-bold tracking-widest px-8 py-3 rounded-full hover:scale-105 transition-transform cursor-pointer uppercase shadow-md"
               >
                 CHECK FINANCE ELIGIBILITY →
               </button>
             </div>
 
             {/* Inputs sliders grid */}
-            <div className="w-full lg:max-w-xl grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs font-bold text-on-surface/85">
+            <div className="w-full lg:max-w-xl grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs font-bold text-[#FFE0EB]">
               <div className="space-y-2">
-                <div className="flex justify-between text-on-surface-variant/50 uppercase">
+                <div className="flex justify-between text-[#D99BB2] uppercase">
                   <span>CAR PRICE</span>
-                  <span className="text-primary">{formatRupee(calcPrice)}</span>
+                  <span className="text-[#FFE0EB]">{formatRupee(calcPrice)}</span>
                 </div>
                 <input
                   type="range"
@@ -610,14 +610,14 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                   step={50000}
                   value={calcPrice}
                   onChange={(e) => setCalcPrice(parseFloat(e.target.value))}
-                  className="w-full accent-primary h-1 bg-[#DFD2C0] rounded-lg appearance-none cursor-pointer"
+                  className="w-full accent-[#BE2C55] h-1 bg-[#4D1933] rounded-lg appearance-none cursor-pointer"
                 />
               </div>
 
               <div className="space-y-2">
-                <div className="flex justify-between text-on-surface-variant/50 uppercase">
+                <div className="flex justify-between text-[#D99BB2] uppercase">
                   <span>DOWN PAYMENT</span>
-                  <span className="text-primary">{formatRupee(downPayment)}</span>
+                  <span className="text-[#FFE0EB]">{formatRupee(downPayment)}</span>
                 </div>
                 <input
                   type="range"
@@ -626,14 +626,14 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                   step={50000}
                   value={downPayment}
                   onChange={(e) => setDownPayment(parseFloat(e.target.value))}
-                  className="w-full accent-primary h-1 bg-[#DFD2C0] rounded-lg appearance-none cursor-pointer"
+                  className="w-full accent-[#BE2C55] h-1 bg-[#4D1933] rounded-lg appearance-none cursor-pointer"
                 />
               </div>
 
               <div className="space-y-2">
-                <div className="flex justify-between text-on-surface-variant/50 uppercase">
+                <div className="flex justify-between text-[#D99BB2] uppercase">
                   <span>LOAN TENURE</span>
-                  <span className="text-primary">{tenureYears} Years</span>
+                  <span className="text-[#FFE0EB]">{tenureYears} Years</span>
                 </div>
                 <input
                   type="range"
@@ -642,14 +642,14 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                   step={1}
                   value={tenureYears}
                   onChange={(e) => setTenureYears(parseInt(e.target.value))}
-                  className="w-full accent-primary h-1 bg-[#DFD2C0] rounded-lg appearance-none cursor-pointer"
+                  className="w-full accent-[#BE2C55] h-1 bg-[#4D1933] rounded-lg appearance-none cursor-pointer"
                 />
               </div>
 
               <div className="space-y-2">
-                <div className="flex justify-between text-on-surface-variant/50 uppercase">
+                <div className="flex justify-between text-[#D99BB2] uppercase">
                   <span>INTEREST RATE</span>
-                  <span className="text-primary">{interestRate}%</span>
+                  <span className="text-[#FFE0EB]">{interestRate}%</span>
                 </div>
                 <input
                   type="range"
@@ -658,7 +658,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                   step={0.1}
                   value={interestRate}
                   onChange={(e) => setInterestRate(parseFloat(e.target.value))}
-                  className="w-full accent-primary h-1 bg-[#DFD2C0] rounded-lg appearance-none cursor-pointer"
+                  className="w-full accent-[#BE2C55] h-1 bg-[#4D1933] rounded-lg appearance-none cursor-pointer"
                 />
               </div>
             </div>
@@ -667,11 +667,11 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
         </section>
 
         {/* Row 6: Features list */}
-        <section className="bg-[#FFFFFF]/50 border border-[#E5DACB] rounded-2xl p-8">
-          <h2 className="font-label-caps text-[11px] tracking-[0.2em] font-bold text-primary mb-8 uppercase">
-            FEATURES & EQUIPMENT
+        <section className="bg-[#3B1327] border border-[#FFE0EB]/20 rounded-2xl p-8">
+          <h2 className="font-label-caps text-[11px] tracking-[0.2em] font-bold text-[#F3C4D5] mb-8 uppercase">
+            FEATURES &amp; EQUIPMENT
           </h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-4 gap-x-6 text-xs font-semibold text-on-surface/85">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-4 gap-x-6 text-xs font-semibold text-[#FFE0EB]">
             {[
               "M Sport Package", "Panoramic Sunroof", "Adaptive Cruise Control",
               "360° Camera View", "Harman Kardon Audio", "Ventilated Seats",
@@ -679,7 +679,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
               "Live Cockpit Professional"
             ].map(feat => (
               <div key={feat} className="flex items-center gap-2 select-none">
-                <span className="text-primary font-bold">✓</span>
+                <span className="text-[#FF6B96] font-bold">✓</span>
                 <span>{feat}</span>
               </div>
             ))}
@@ -687,15 +687,15 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
         </section>
 
         {/* Row 7: Seller Trust Card */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border border-[#E5DACB] bg-[#FFFFFF]/50 rounded-2xl p-8 shadow select-none">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border border-[#FFE0EB]/20 bg-[#3B1327] rounded-2xl p-8 shadow select-none">
           <div className="lg:col-span-8 flex flex-col sm:flex-row gap-6 items-start sm:items-center">
-            <div className="w-16 h-16 rounded-full border border-primary/20 bg-white/[0.02] flex items-center justify-center text-primary text-xl font-bold shrink-0">
+            <div className="w-16 h-16 rounded-full border border-[#FFE0EB]/30 bg-[#210915] flex items-center justify-center text-[#FFE0EB] text-xl font-bold shrink-0">
               {car.brand.charAt(0)}
             </div>
             <div>
-              <span className="font-label-caps text-[9px] tracking-wider font-bold text-primary block mb-1">SELLER</span>
-              <h4 className="font-headline-md text-xl text-on-surface font-bold">✓ VERIFIED PRIVATE OWNER</h4>
-              <p className="text-[10px] text-on-surface-variant/40 mt-1 font-semibold uppercase tracking-wider">
+              <span className="font-label-caps text-[9px] tracking-wider font-bold text-[#F3C4D5] block mb-1">SELLER</span>
+              <h4 className="font-headline-md text-xl text-[#FFE0EB] font-bold">✓ VERIFIED PRIVATE OWNER</h4>
+              <p className="text-[10px] text-[#D99BB2] mt-1 font-semibold uppercase tracking-wider">
                 📍 {car.location.split(",")[0]} • MEMBER SINCE 2025
               </p>
             </div>
@@ -703,13 +703,13 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
           <div className="lg:col-span-4 flex gap-4 w-full justify-end">
             <button
               onClick={() => alert("Initializing secure concierge chatbot console...")}
-              className="flex-1 bg-white/[0.03] border border-primary/45 text-primary font-label-caps text-[10px] font-bold tracking-widest py-3 rounded-xl hover:bg-primary/10 transition-all cursor-pointer uppercase"
+              className="flex-1 bg-[#210915] border border-[#FFE0EB]/40 text-[#FFE0EB] font-label-caps text-[10px] font-bold tracking-widest py-3 rounded-xl hover:bg-[#45162D] hover:border-[#BE2C55] transition-all cursor-pointer uppercase"
             >
               CHAT WITH OWNER
             </button>
             <button
               onClick={() => alert("Concierge call requested. A callback is scheduled.")}
-              className="flex-1 bg-primary text-[#082622] font-label-caps text-[10px] font-bold tracking-widest py-3 rounded-xl hover:scale-105 transition-all cursor-pointer uppercase font-bold"
+              className="flex-1 bg-gradient-to-r from-[#BE2C55] via-[#D43763] to-[#981D41] text-[#FFE0EB] font-label-caps text-[10px] font-bold tracking-widest py-3 rounded-xl hover:scale-105 transition-all cursor-pointer uppercase font-bold"
             >
               REQUEST CALL
             </button>
@@ -717,21 +717,21 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
         </section>
 
         {/* Row 8: You May Also Like / Similars */}
-        <section className="border-t border-[#E5DACB] pt-16">
+        <section className="border-t border-[#FFE0EB]/15 pt-16">
           <div className="mb-12">
-            <span className="font-label-caps text-xs tracking-widest font-bold text-primary block mb-3">RECOMMENDATIONS</span>
-            <h2 className="font-headline-lg text-headline-lg text-on-surface">YOU MAY ALSO LIKE</h2>
+            <span className="font-label-caps text-xs tracking-widest font-bold text-[#F3C4D5] block mb-3">RECOMMENDATIONS</span>
+            <h2 className="font-headline-lg text-headline-lg text-[#FFE0EB]">YOU MAY ALSO LIKE</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {CARS_DATABASE.filter(c => c.id !== car.id).slice(0, 3).map(simCar => (
-              <div key={simCar.id} className="group bg-[#FFFFFF] border border-[#E5DACB] rounded-xl overflow-hidden hover:border-primary/40 transition-all duration-300 shadow-sm hover:shadow-md">
+              <div key={simCar.id} className="group bg-[#3B1327] border border-[#FFE0EB]/20 rounded-xl overflow-hidden hover:border-[#BE2C55]/50 transition-all duration-300 shadow-sm hover:shadow-xl">
                 <div className="relative aspect-[16/10] overflow-hidden shrink-0">
                   <div
                     className="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
                     style={{ backgroundImage: `url('${simCar.imageUrl}')` }}
                   />
                   {simCar.verified && (
-                    <div className="absolute top-4 left-4 bg-primary text-black px-3 py-0.5 rounded font-label-caps text-[8px] font-bold tracking-widest shadow">
+                    <div className="absolute top-4 left-4 bg-[#BE2C55] text-[#FFE0EB] px-3 py-0.5 rounded font-label-caps text-[8px] font-bold tracking-widest shadow">
                       ✓ INSPECTED
                     </div>
                   )}
@@ -739,16 +739,16 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                 <div className="p-5 space-y-4">
                   <div className="flex justify-between items-start">
                     <div>
-                      <h4 className="font-headline-md text-base text-on-surface font-bold leading-tight">{simCar.name}</h4>
-                      <span className="text-[9px] text-on-surface-variant/40 font-bold uppercase tracking-wider block mt-1">
+                      <h4 className="font-headline-md text-base text-[#FFE0EB] font-bold leading-tight">{simCar.name}</h4>
+                      <span className="text-[9px] text-[#D99BB2] font-bold uppercase tracking-wider block mt-1">
                         {simCar.year} • {simCar.kms}
                       </span>
                     </div>
-                    <div className="text-primary font-price-display text-xs font-bold">{simCar.price}</div>
+                    <div className="text-[#FF6B96] font-price-display text-xs font-bold">{simCar.price}</div>
                   </div>
                   <a
                     href={`/cars/${simCar.id}`}
-                    className="block w-full text-center bg-[#FBF9F5] border border-[#DFD2C0] hover:border-primary text-on-surface hover:text-primary font-label-caps text-[9px] font-bold tracking-widest py-3 rounded-lg transition-colors uppercase"
+                    className="block w-full text-center bg-[#210915] border border-[#FFE0EB]/30 hover:border-[#BE2C55] text-[#FFE0EB] hover:text-[#FF6B96] font-label-caps text-[9px] font-bold tracking-widest py-3 rounded-lg transition-colors uppercase"
                   >
                     VIEW DETAILS →
                   </a>
@@ -762,75 +762,75 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
 
       {/* MODAL 1: Book Test Drive Form */}
       {isTestDriveOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm animate-fade-in p-6 select-none">
-          <div className="w-full max-w-md bg-[#FFFFFF] border border-primary/30 rounded-2xl p-8 shadow-2xl flex flex-col gap-5 animate-fade-up">
-            <div className="flex justify-between items-center pb-3 border-b border-[#E5DACB]">
-              <span className="font-label-caps text-xs tracking-widest font-bold text-on-surface">BOOK A TEST DRIVE</span>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#2A0C1B]/75 backdrop-blur-sm animate-fade-in p-6 select-none">
+          <div className="w-full max-w-md bg-[#3B1327] border border-[#FFE0EB]/30 rounded-2xl p-8 shadow-2xl flex flex-col gap-5 animate-fade-up">
+            <div className="flex justify-between items-center pb-3 border-b border-[#FFE0EB]/15">
+              <span className="font-label-caps text-xs tracking-widest font-bold text-[#FFE0EB]">BOOK A TEST DRIVE</span>
               <button
                 onClick={() => setIsTestDriveOpen(false)}
-                className="w-7 h-7 rounded-full border border-[#DFD2C0] flex items-center justify-center text-on-surface/75 hover:text-primary cursor-pointer"
+                className="w-7 h-7 rounded-full border border-[#FFE0EB]/25 flex items-center justify-center text-[#F3C4D5] hover:text-[#FF6B96] cursor-pointer"
               >
                 <span className="material-symbols-outlined text-xs">close</span>
               </button>
             </div>
             
-            <p className="text-[10px] text-on-surface-variant/70 font-medium">
-              Preferred logistics coordinates for: <span className="text-primary font-semibold">{car.name}</span>
+            <p className="text-[10px] text-[#D99BB2] font-medium">
+              Preferred logistics coordinates for: <span className="text-[#FF6B96] font-semibold">{car.name}</span>
             </p>
 
-            <div className="space-y-4 text-xs font-bold text-on-surface/85">
+            <div className="space-y-4 text-xs font-bold text-[#FFE0EB]">
               <div className="grid grid-cols-2 gap-4">
                 <div className="flex flex-col gap-2">
-                  <span className="font-label-caps text-[9px] text-primary tracking-wider">PREFERRED DATE</span>
+                  <span className="font-label-caps text-[9px] text-[#F3C4D5] tracking-wider">PREFERRED DATE</span>
                   <input
                     type="date"
                     value={testDriveDate}
                     onChange={(e) => setTestDriveDate(e.target.value)}
-                    className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface"
+                    className="bg-[#210915] border border-[#FFE0EB]/25 rounded-lg px-3 py-2 outline-none focus:border-[#BE2C55] text-[#FFE0EB]"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <span className="font-label-caps text-[9px] text-primary tracking-wider">PREFERRED TIME</span>
+                  <span className="font-label-caps text-[9px] text-[#F3C4D5] tracking-wider">PREFERRED TIME</span>
                   <input
                     type="time"
                     value={testDriveTime}
                     onChange={(e) => setTestDriveTime(e.target.value)}
-                    className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface"
+                    className="bg-[#210915] border border-[#FFE0EB]/25 rounded-lg px-3 py-2 outline-none focus:border-[#BE2C55] text-[#FFE0EB]"
                   />
                 </div>
               </div>
 
               <div className="flex flex-col gap-2">
-                <span className="font-label-caps text-[9px] text-primary tracking-wider">LOCATION</span>
+                <span className="font-label-caps text-[9px] text-[#F3C4D5] tracking-wider">LOCATION</span>
                 <select
                   value={testDriveLoc}
                   onChange={(e) => setTestDriveLoc(e.target.value)}
-                  className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface cursor-pointer"
+                  className="bg-[#210915] border border-[#FFE0EB]/25 rounded-lg px-3 py-2 outline-none focus:border-[#BE2C55] text-[#FFE0EB] cursor-pointer"
                 >
-                  <option value="Home Delivery" className="bg-[#FBF9F5]">Deliver to my location (Gurgaon)</option>
-                  <option value="Showroom Private View" className="bg-[#FBF9F5]">Visit verified partner lounge</option>
+                  <option value="Home Delivery" className="bg-[#3B1327]">Deliver to my location (Gurgaon)</option>
+                  <option value="Showroom Private View" className="bg-[#3B1327]">Visit verified partner lounge</option>
                 </select>
               </div>
 
               <div className="flex flex-col gap-2">
-                <span className="font-label-caps text-[9px] text-primary tracking-wider">YOUR NAME</span>
+                <span className="font-label-caps text-[9px] text-[#F3C4D5] tracking-wider">YOUR NAME</span>
                 <input
                   type="text"
                   placeholder="Enter full name"
                   value={buyerName}
                   onChange={(e) => setBuyerName(e.target.value)}
-                  className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface"
+                  className="bg-[#210915] border border-[#FFE0EB]/25 rounded-lg px-3 py-2 outline-none focus:border-[#BE2C55] text-[#FFE0EB] placeholder:text-[#D99BB2]/50"
                 />
               </div>
 
               <div className="flex flex-col gap-2">
-                <span className="font-label-caps text-[9px] text-primary tracking-wider">PHONE NUMBER</span>
+                <span className="font-label-caps text-[9px] text-[#F3C4D5] tracking-wider">PHONE NUMBER</span>
                 <input
                   type="tel"
                   placeholder="Enter mobile number"
                   value={buyerPhone}
                   onChange={(e) => setBuyerPhone(e.target.value)}
-                  className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface"
+                  className="bg-[#210915] border border-[#FFE0EB]/25 rounded-lg px-3 py-2 outline-none focus:border-[#BE2C55] text-[#FFE0EB] placeholder:text-[#D99BB2]/50"
                 />
               </div>
             </div>
@@ -840,7 +840,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                 alert("Test drive details submitted successfully. Our lounge rep will call you within 15 minutes.");
                 setIsTestDriveOpen(false);
               }}
-              className="bg-primary text-[#082622] font-label-caps text-[10px] font-bold tracking-widest py-3.5 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase w-full mt-2"
+              className="bg-gradient-to-r from-[#BE2C55] via-[#D43763] to-[#981D41] text-[#FFE0EB] font-label-caps text-[10px] font-bold tracking-widest py-3.5 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase w-full mt-2"
             >
               BOOK TEST DRIVE NOW
             </button>
@@ -850,44 +850,44 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
 
       {/* MODAL 2: Make An Offer Form */}
       {isOfferOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm animate-fade-in p-6 select-none">
-          <div className="w-full max-w-sm bg-[#FFFFFF] border border-primary/30 rounded-2xl p-8 shadow-2xl flex flex-col gap-5 animate-fade-up">
-            <div className="flex justify-between items-center pb-3 border-b border-[#E5DACB]">
-              <span className="font-label-caps text-xs tracking-widest font-bold text-on-surface">MAKE AN OFFER</span>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#2A0C1B]/75 backdrop-blur-sm animate-fade-in p-6 select-none">
+          <div className="w-full max-w-sm bg-[#3B1327] border border-[#FFE0EB]/30 rounded-2xl p-8 shadow-2xl flex flex-col gap-5 animate-fade-up">
+            <div className="flex justify-between items-center pb-3 border-b border-[#FFE0EB]/15">
+              <span className="font-label-caps text-xs tracking-widest font-bold text-[#FFE0EB]">MAKE AN OFFER</span>
               <button
                 onClick={() => setIsOfferOpen(false)}
-                className="w-7 h-7 rounded-full border border-[#DFD2C0] flex items-center justify-center text-on-surface/75 hover:text-primary cursor-pointer"
+                className="w-7 h-7 rounded-full border border-[#FFE0EB]/25 flex items-center justify-center text-[#F3C4D5] hover:text-[#FF6B96] cursor-pointer"
               >
                 <span className="material-symbols-outlined text-xs">close</span>
               </button>
             </div>
 
             <div className="text-xs space-y-1 font-semibold">
-              <span className="text-on-surface-variant/50">Car Asking Price:</span>
-              <div className="text-xl text-primary font-bold">{car.price}</div>
+              <span className="text-[#D99BB2]">Car Asking Price:</span>
+              <div className="text-xl text-[#FF6B96] font-bold">{car.price}</div>
             </div>
 
             <div className="flex flex-col gap-2 text-xs font-bold">
-              <span className="font-label-caps text-[9px] text-primary tracking-wider">YOUR OFFER</span>
+              <span className="font-label-caps text-[9px] text-[#F3C4D5] tracking-wider">YOUR OFFER</span>
               <input
                 type="text"
                 placeholder='e.g. "₹75L"'
                 value={offerVal}
                 onChange={(e) => setOfferVal(e.target.value)}
-                className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-3 outline-none focus:border-primary text-on-surface"
+                className="bg-[#210915] border border-[#FFE0EB]/25 rounded-lg px-3 py-3 outline-none focus:border-[#BE2C55] text-[#FFE0EB] placeholder:text-[#D99BB2]/50"
               />
             </div>
 
             <div className="flex flex-col gap-2 text-xs font-bold">
-              <span className="font-label-caps text-[9px] text-primary tracking-wider">MESSAGE TO SELLER</span>
+              <span className="font-label-caps text-[9px] text-[#F3C4D5] tracking-wider">MESSAGE TO SELLER</span>
               <textarea
                 placeholder="Include custom terms (optional)"
                 rows={3}
-                className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface resize-none"
+                className="bg-[#210915] border border-[#FFE0EB]/25 rounded-lg px-3 py-2 outline-none focus:border-[#BE2C55] text-[#FFE0EB] placeholder:text-[#D99BB2]/50 resize-none"
               />
             </div>
 
-            <p className="text-[8px] text-on-surface-variant/40 leading-normal text-center">
+            <p className="text-[8px] text-[#D99BB2] leading-normal text-center">
               Your offer will be securely shared with the verified seller through Luxury Car India.
             </p>
 
@@ -896,7 +896,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                 alert(`Offer of ${offerVal} submitted to the verified owner. You will be notified on response.`);
                 setIsOfferOpen(false);
               }}
-              className="bg-primary text-[#082622] font-label-caps text-[10px] font-bold tracking-widest py-3.5 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase w-full"
+              className="bg-gradient-to-r from-[#BE2C55] via-[#D43763] to-[#981D41] text-[#FFE0EB] font-label-caps text-[10px] font-bold tracking-widest py-3.5 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase w-full"
             >
               SUBMIT OFFER
             </button>
@@ -906,56 +906,56 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
 
       {/* MODAL 3: Enquire Now Form */}
       {isEnquireOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm animate-fade-in p-6 select-none">
-          <div className="w-full max-w-sm bg-[#FFFFFF] border border-primary/30 rounded-2xl p-8 shadow-2xl flex flex-col gap-5 animate-fade-up">
-            <div className="flex justify-between items-center pb-3 border-b border-[#E5DACB]">
-              <span className="font-label-caps text-xs tracking-widest font-bold text-on-surface">ENQUIRE NOW</span>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#2A0C1B]/75 backdrop-blur-sm animate-fade-in p-6 select-none">
+          <div className="w-full max-w-sm bg-[#3B1327] border border-[#FFE0EB]/30 rounded-2xl p-8 shadow-2xl flex flex-col gap-5 animate-fade-up">
+            <div className="flex justify-between items-center pb-3 border-b border-[#FFE0EB]/15">
+              <span className="font-label-caps text-xs tracking-widest font-bold text-[#FFE0EB]">ENQUIRE NOW</span>
               <button
                 onClick={() => setIsEnquireOpen(false)}
-                className="w-7 h-7 rounded-full border border-[#DFD2C0] flex items-center justify-center text-on-surface/75 hover:text-primary cursor-pointer"
+                className="w-7 h-7 rounded-full border border-[#FFE0EB]/25 flex items-center justify-center text-[#F3C4D5] hover:text-[#FF6B96] cursor-pointer"
               >
                 <span className="material-symbols-outlined text-xs">close</span>
               </button>
             </div>
 
-            <p className="text-[10px] text-on-surface-variant/70 font-medium">
-              Request details for: <span className="text-primary font-semibold">{car.name}</span>
+            <p className="text-[10px] text-[#D99BB2] font-medium">
+              Request details for: <span className="text-[#FF6B96] font-semibold">{car.name}</span>
             </p>
 
-            <div className="space-y-4 text-xs font-bold text-on-surface/85">
+            <div className="space-y-4 text-xs font-bold text-[#FFE0EB]">
               <div className="flex flex-col gap-2">
-                <span className="font-label-caps text-[9px] text-primary tracking-wider">YOUR NAME</span>
+                <span className="font-label-caps text-[9px] text-[#F3C4D5] tracking-wider">YOUR NAME</span>
                 <input
                   type="text"
                   placeholder="Enter full name"
-                  className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-2.5 outline-none focus:border-primary text-on-surface"
+                  className="bg-[#210915] border border-[#FFE0EB]/25 rounded-lg px-3 py-2.5 outline-none focus:border-[#BE2C55] text-[#FFE0EB] placeholder:text-[#D99BB2]/50"
                 />
               </div>
 
               <div className="flex flex-col gap-2">
-                <span className="font-label-caps text-[9px] text-primary tracking-wider">PHONE NUMBER</span>
+                <span className="font-label-caps text-[9px] text-[#F3C4D5] tracking-wider">PHONE NUMBER</span>
                 <input
                   type="tel"
                   placeholder="Enter mobile number"
-                  className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-2.5 outline-none focus:border-primary text-on-surface"
+                  className="bg-[#210915] border border-[#FFE0EB]/25 rounded-lg px-3 py-2.5 outline-none focus:border-[#BE2C55] text-[#FFE0EB] placeholder:text-[#D99BB2]/50"
                 />
               </div>
 
               <div className="flex flex-col gap-2">
-                <span className="font-label-caps text-[9px] text-primary tracking-wider">EMAIL ADDRESS</span>
+                <span className="font-label-caps text-[9px] text-[#F3C4D5] tracking-wider">EMAIL ADDRESS</span>
                 <input
                   type="email"
                   placeholder="Enter email address"
-                  className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-2.5 outline-none focus:border-primary text-on-surface"
+                  className="bg-[#210915] border border-[#FFE0EB]/25 rounded-lg px-3 py-2.5 outline-none focus:border-[#BE2C55] text-[#FFE0EB] placeholder:text-[#D99BB2]/50"
                 />
               </div>
 
               <div className="flex flex-col gap-2">
-                <span className="font-label-caps text-[9px] text-primary tracking-wider">MESSAGE</span>
+                <span className="font-label-caps text-[9px] text-[#F3C4D5] tracking-wider">MESSAGE</span>
                 <textarea
                   placeholder="Ask our luxury concierge specialists a question..."
                   rows={3}
-                  className="bg-transparent border border-[#DFD2C0] rounded-lg px-3 py-2 outline-none focus:border-primary text-on-surface resize-none"
+                  className="bg-[#210915] border border-[#FFE0EB]/25 rounded-lg px-3 py-2 outline-none focus:border-[#BE2C55] text-[#FFE0EB] placeholder:text-[#D99BB2]/50 resize-none"
                 />
               </div>
             </div>
@@ -965,7 +965,7 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
                 alert("Enquiry submitted successfully. A luxury car specialist will contact you shortly.");
                 setIsEnquireOpen(false);
               }}
-              className="bg-primary text-[#082622] font-label-caps text-[10px] font-bold tracking-widest py-3.5 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase w-full mt-2"
+              className="bg-gradient-to-r from-[#BE2C55] via-[#D43763] to-[#981D41] text-[#FFE0EB] font-label-caps text-[10px] font-bold tracking-widest py-3.5 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase w-full mt-2"
             >
               SUBMIT ENQUIRY
             </button>
@@ -975,18 +975,18 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
 
       {/* Sticky Action Footer Bar (Desktop & Mobile) */}
       {showStickyBar && (
-        <div className="fixed bottom-0 left-0 w-full bg-[#FFFFFF]/95 border-t border-primary/20 backdrop-blur-md py-4 px-6 z-30 shadow-[0_-4px_20px_rgba(0,0,0,0.6)] animate-fade-in">
+        <div className="fixed bottom-0 left-0 w-full bg-[#2A0C1B]/95 border-t border-[#FFE0EB]/20 backdrop-blur-md py-4 px-6 z-30 shadow-[0_-4px_20px_rgba(0,0,0,0.6)] animate-fade-in">
           <div className="max-w-container-max mx-auto flex items-center justify-between gap-6">
             
             {/* Left title info */}
             <div className="flex items-center gap-6">
               <div className="hidden sm:block">
-                <span className="text-[10px] text-on-surface-variant/40 font-bold uppercase tracking-wider block">VEHICLE</span>
-                <span className="text-xs font-bold text-on-surface">{car.name}</span>
+                <span className="text-[10px] text-[#D99BB2] font-bold uppercase tracking-wider block">VEHICLE</span>
+                <span className="text-xs font-bold text-[#FFE0EB]">{car.name}</span>
               </div>
               <div>
-                <span className="text-[10px] text-on-surface-variant/40 font-bold uppercase tracking-wider block">PRICE</span>
-                <span className="text-sm font-bold text-primary font-price-display">{car.price}</span>
+                <span className="text-[10px] text-[#D99BB2] font-bold uppercase tracking-wider block">PRICE</span>
+                <span className="text-sm font-bold text-[#FF6B96] font-price-display">{car.price}</span>
               </div>
             </div>
 
@@ -994,13 +994,13 @@ export default function CarDetails({ params }: { params: Promise<{ id: string }>
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setIsTestDriveOpen(true)}
-                className="bg-primary text-[#082622] font-label-caps text-[9px] font-bold tracking-widest px-6 py-2.5 rounded-lg hover:scale-105 transition-transform cursor-pointer uppercase"
+                className="bg-gradient-to-r from-[#BE2C55] via-[#D43763] to-[#981D41] text-[#FFE0EB] font-label-caps text-[9px] font-bold tracking-widest px-6 py-2.5 rounded-lg hover:scale-105 transition-transform cursor-pointer uppercase"
               >
                 BOOK TEST DRIVE
               </button>
               <button
                 onClick={() => setIsOfferOpen(true)}
-                className="hidden sm:inline-block bg-[#FAF7F2] border border-primary/45 text-primary font-label-caps text-[9px] font-bold tracking-widest px-6 py-2.5 rounded-lg hover:bg-primary/10 transition-all cursor-pointer uppercase"
+                className="hidden sm:inline-block bg-[#3B1327] border border-[#FFE0EB]/40 text-[#FFE0EB] font-label-caps text-[9px] font-bold tracking-widest px-6 py-2.5 rounded-lg hover:bg-[#45162D] hover:border-[#BE2C55] transition-all cursor-pointer uppercase"
               >
                 MAKE AN OFFER
               </button>

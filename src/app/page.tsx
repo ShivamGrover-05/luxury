@@ -36,22 +36,22 @@ export default function Home() {
       <Brands />
 
       {/* CTA section */}
-      <section className="py-section-gap bg-[#FAF7F2] transition-all duration-1000 ease-out">
-        <div className="max-w-container-max mx-auto px-margin-desktop bg-[#FFFFFF] p-margin-desktop relative overflow-hidden rounded-3xl border border-[#E5DACB] shadow-xl">
+      <section className="py-section-gap bg-[#2A0C1B] transition-all duration-1000 ease-out">
+        <div className="max-w-container-max mx-auto px-margin-desktop bg-[#FFE0EB] p-margin-desktop relative overflow-hidden rounded-3xl border border-[#BE2C55]/30 shadow-[0_20px_50px_rgba(14,2,8,0.65)]">
           <div className="relative z-10 py-8 text-left flex flex-col items-start max-w-3xl lg:w-2/3 animate-fade-in">
-            <h2 className="font-headline-lg text-headline-lg text-[#082622] font-serif mb-6">
+            <h2 className="font-headline-lg text-headline-lg text-[#2A0C1B] font-serif mb-6">
               Ready To Buy Your Dream Car?
             </h2>
-            <p className="font-body-lg text-[#5C534E] mb-10 text-base leading-relaxed">
+            <p className="font-body-lg text-[#5C233A] mb-10 text-base leading-relaxed">
               Join the exclusive club of owners who demand transparency and excellence in luxury mobility with Luxury Car India.
             </p>
             <a href="/browse">
-              <button className="bg-[#082622] text-[#FFFFFF] hover:bg-[#C5A059] hover:text-[#082622] font-label-caps text-label-caps px-14 py-5 rounded-full transition-all font-bold text-xs tracking-widest cursor-pointer shadow-md uppercase">
+              <button className="bg-gradient-to-r from-[#BE2C55] via-[#D43763] to-[#981D41] text-[#FFE0EB] hover:brightness-110 font-label-caps text-label-caps px-14 py-5 rounded-full transition-all font-bold text-xs tracking-widest cursor-pointer shadow-[0_6px_25px_rgba(190,44,85,0.4)] hover:shadow-[0_8px_32px_rgba(190,44,85,0.65)] uppercase">
                 BROWSE COLLECTION
               </button>
             </a>
           </div>
-          <div className="absolute -right-20 top-0 h-full w-1/3 opacity-15 hidden lg:block pointer-events-none">
+          <div className="absolute -right-20 top-0 h-full w-1/3 opacity-20 hidden lg:block pointer-events-none">
             <div
               className="w-full h-full bg-cover bg-center"
               style={{
@@ -71,3 +71,4 @@ export default function Home() {
     </div>
   );
 }
+

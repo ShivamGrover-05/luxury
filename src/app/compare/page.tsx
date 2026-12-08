@@ -459,26 +459,26 @@ function ComparePageContent() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-[#082622] relative">
+    <div className="min-h-screen bg-[#2A0C1B] text-[#FFE0EB] relative">
       <Navbar />
 
       {/* Sticky Comparison Bar */}
       {showSticky && (
-        <div className="fixed top-0 left-0 w-full bg-[#FBF9F5]/95 backdrop-blur-md border-b border-[#DFD2C0] z-40 py-3 px-6 shadow-lg animate-fade-in">
+        <div className="fixed top-0 left-0 w-full bg-[#2A0C1B]/95 backdrop-blur-md border-b border-[#FFE0EB]/20 z-40 py-3 px-6 shadow-2xl animate-fade-in">
           <div className="max-w-container-max mx-auto flex items-center justify-between gap-4">
-            <span className="font-label-caps text-[9px] tracking-widest text-primary font-bold hidden sm:block">COMPARING</span>
+            <span className="font-label-caps text-[9px] tracking-widest text-[#F3C4D5] font-bold hidden sm:block">COMPARING</span>
             <div className="flex items-center gap-6 overflow-x-auto scrollbar-none">
               {cars.map(car => (
                 <div key={car.id} className="flex items-center gap-2 shrink-0">
-                  <div className="w-8 h-6 rounded bg-cover bg-center border border-[#DFD2C0]" style={{ backgroundImage: `url('${car.imageUrl}')` }} />
+                  <div className="w-8 h-6 rounded bg-cover bg-center border border-[#FFE0EB]/25" style={{ backgroundImage: `url('${car.imageUrl}')` }} />
                   <div className="flex flex-col">
-                    <span className="text-[9px] font-bold text-on-surface font-label-caps whitespace-nowrap">{car.shortName}</span>
-                    <span className="text-[8px] text-primary/80 font-bold">{car.price} · {car.inspectionScore}/100</span>
+                    <span className="text-[9px] font-bold text-[#FFE0EB] font-label-caps whitespace-nowrap">{car.shortName}</span>
+                    <span className="text-[8px] text-[#F3C4D5] font-bold">{car.price} · {car.inspectionScore}/100</span>
                   </div>
                 </div>
               ))}
             </div>
-            <a href="/browse" className="font-label-caps text-[9px] tracking-widest text-primary/60 hover:text-primary font-bold hidden sm:block whitespace-nowrap">
+            <a href="/browse" className="font-label-caps text-[9px] tracking-widest text-[#F3C4D5] hover:text-[#FF6B96] font-bold hidden sm:block whitespace-nowrap">
               CHANGE CARS
             </a>
           </div>
@@ -489,14 +489,14 @@ function ComparePageContent() {
 
         {/* Page Header */}
         <div className="text-center space-y-4">
-          <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary block">SIDE-BY-SIDE ANALYSIS</span>
-          <h1 className="font-sans text-3xl md:text-5xl font-bold uppercase bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#AA771C] bg-clip-text text-transparent tracking-tight">
+          <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-[#F3C4D5] block">SIDE-BY-SIDE ANALYSIS</span>
+          <h1 className="font-serif text-3xl md:text-5xl font-bold uppercase bg-gradient-to-r from-[#FFFFFF] via-[#FFE0EB] to-[#FF6B96] bg-clip-text text-transparent tracking-tight">
             COMPARE LUXURY CARS
           </h1>
-          <p className="text-xs text-on-surface-variant/60 font-medium tracking-wide">
+          <p className="text-xs text-[#D99BB2] font-medium tracking-wide">
             Compare specifications, condition, pricing and ownership details side by side.
           </p>
-          <div className="font-label-caps text-[10px] tracking-widest text-primary/80 font-bold pt-2">
+          <div className="font-label-caps text-[10px] tracking-widest text-[#FF6B96] font-bold pt-2">
             {cars.length} CARS SELECTED — {cars.map(c => c.shortName).join(" vs ")}
           </div>
         </div>
@@ -507,7 +507,7 @@ function ComparePageContent() {
             <button
               key={car.id}
               onClick={() => setMobileCar(idx)}
-              className={`px-4 py-2 rounded-full border font-label-caps text-[9px] font-bold tracking-widest whitespace-nowrap cursor-pointer transition-all ${mobileCar === idx ? "bg-primary text-black border-transparent" : "border-[#DFD2C0] text-on-surface-variant/70 hover:border-primary/50"}`}
+              className={`px-4 py-2 rounded-full border font-label-caps text-[9px] font-bold tracking-widest whitespace-nowrap cursor-pointer transition-all ${mobileCar === idx ? "bg-[#BE2C55] text-[#FFE0EB] border-transparent" : "border-[#FFE0EB]/25 bg-[#3B1327] text-[#F3C4D5] hover:border-[#BE2C55]"}`}
             >
               {car.shortName}
             </button>
@@ -517,29 +517,29 @@ function ComparePageContent() {
         {/* Car Header Cards */}
         <section className="grid gap-6" style={{ gridTemplateColumns: `repeat(${cars.length}, minmax(0, 1fr))` }}>
           {cars.map((car, idx) => (
-            <div key={car.id} className={`bg-[#FFFFFF]/80 border border-[#E5DACB] rounded-2xl overflow-hidden shadow-xl hover:border-primary/25 transition-all duration-300 ${idx !== mobileCar ? "hidden lg:block" : ""}`}>
+            <div key={car.id} className={`bg-[#3B1327] border border-[#FFE0EB]/20 rounded-2xl overflow-hidden shadow-xl hover:border-[#BE2C55]/50 transition-all duration-300 ${idx !== mobileCar ? "hidden lg:block" : ""}`}>
               <div className="relative aspect-[16/10] overflow-hidden">
                 <div className="w-full h-full bg-cover bg-center transition-transform duration-700 hover:scale-105" style={{ backgroundImage: `url('${car.imageUrl}')` }} />
-                <div className="absolute top-3 left-3 bg-primary text-black px-3 py-0.5 rounded font-label-caps text-[8px] font-bold tracking-widest">✓ INSPECTED</div>
+                <div className="absolute top-3 left-3 bg-[#BE2C55] text-[#FFE0EB] px-3 py-0.5 rounded font-label-caps text-[8px] font-bold tracking-widest">✓ INSPECTED</div>
                 <button
                   onClick={() => setWishlist(prev => prev.includes(car.id) ? prev.filter(x => x !== car.id) : [...prev, car.id])}
-                  className={`absolute top-3 right-3 w-8 h-8 rounded-full border flex items-center justify-center cursor-pointer transition-all backdrop-blur-sm ${wishlist.includes(car.id) ? "bg-primary border-transparent text-black" : "bg-[#FAF7F2] border-[#DFD2C0] text-[#082622] hover:text-primary"}`}
+                  className={`absolute top-3 right-3 w-8 h-8 rounded-full border flex items-center justify-center cursor-pointer transition-all backdrop-blur-sm ${wishlist.includes(car.id) ? "bg-[#BE2C55] border-transparent text-[#FFE0EB]" : "bg-[#2A0C1B]/80 border-[#FFE0EB]/30 text-[#FFE0EB] hover:text-[#FF6B96]"}`}
                 >
                   <span className="material-symbols-outlined text-sm">{wishlist.includes(car.id) ? "favorite" : "favorite_border"}</span>
                 </button>
               </div>
               <div className="p-5 space-y-3">
-                <span className="font-label-caps text-[9px] tracking-widest text-primary/70 font-bold">{car.brand}</span>
-                <h3 className="font-headline-md text-lg text-on-surface font-bold leading-tight">{car.name}</h3>
-                <span className="text-[10px] text-on-surface-variant/40 block font-medium">{car.variant}</span>
-                <div className="text-xl font-bold text-primary">{car.price}</div>
-                <div className="text-[10px] text-on-surface-variant/60 flex items-center gap-1"><span className="material-symbols-outlined text-xs">location_on</span>{car.location}</div>
+                <span className="font-label-caps text-[9px] tracking-widest text-[#F3C4D5] font-bold">{car.brand}</span>
+                <h3 className="font-headline-md text-lg text-[#FFE0EB] font-bold leading-tight">{car.name}</h3>
+                <span className="text-[10px] text-[#D99BB2] block font-medium">{car.variant}</span>
+                <div className="text-xl font-bold text-[#FF6B96]">{car.price}</div>
+                <div className="text-[10px] text-[#D99BB2] flex items-center gap-1"><span className="material-symbols-outlined text-xs">location_on</span>{car.location}</div>
                 <div className="flex gap-2 pt-2">
-                  <a href={`/cars/${car.id}`} className="flex-1 text-center bg-primary text-[#082622] font-label-caps text-[9px] font-bold tracking-widest py-2.5 rounded-lg hover:scale-[1.01] transition-transform cursor-pointer uppercase block">
+                  <a href={`/cars/${car.id}`} className="flex-1 text-center bg-gradient-to-r from-[#BE2C55] via-[#D43763] to-[#981D41] text-[#FFE0EB] font-label-caps text-[9px] font-bold tracking-widest py-2.5 rounded-lg hover:scale-[1.01] transition-transform cursor-pointer uppercase block">
                     VIEW DETAILS →
                   </a>
                   {cars.length > 2 && (
-                    <button onClick={() => removeCar(car.id)} className="px-3 py-2.5 border border-[#DFD2C0] text-on-surface-variant/50 hover:border-red-500/40 hover:text-red-400 font-label-caps text-[9px] font-bold rounded-lg cursor-pointer transition-all">✕</button>
+                    <button onClick={() => removeCar(car.id)} className="px-3 py-2.5 border border-[#FFE0EB]/25 text-[#D99BB2] hover:border-red-400/50 hover:text-red-400 font-label-caps text-[9px] font-bold rounded-lg cursor-pointer transition-all">✕</button>
                   )}
                 </div>
               </div>
@@ -548,21 +548,21 @@ function ComparePageContent() {
         </section>
 
         {/* AT A GLANCE SUMMARY TABLE */}
-        <section className="bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl overflow-hidden shadow">
-          <div className="px-6 py-4 border-b border-[#E5DACB]">
-            <span className="font-label-caps text-[11px] tracking-widest font-bold text-primary">AT A GLANCE</span>
+        <section className="bg-[#3B1327] border border-[#FFE0EB]/20 rounded-2xl overflow-hidden shadow-xl">
+          <div className="px-6 py-4 border-b border-[#FFE0EB]/15">
+            <span className="font-label-caps text-[11px] tracking-widest font-bold text-[#FF6B96]">AT A GLANCE</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="border-b border-[#E5DACB]">
-                  <th className="text-left px-6 py-3 font-label-caps text-[9px] tracking-wider text-on-surface-variant/40 w-36">SPEC</th>
+                <tr className="border-b border-[#FFE0EB]/15">
+                  <th className="text-left px-6 py-3 font-label-caps text-[9px] tracking-wider text-[#D99BB2] w-36">SPEC</th>
                   {cars.map(car => (
-                    <th key={car.id} className="text-center px-4 py-3 font-label-caps text-[9px] tracking-wider text-primary font-bold">{car.shortName}</th>
+                    <th key={car.id} className="text-center px-4 py-3 font-label-caps text-[9px] tracking-wider text-[#FF6B96] font-bold">{car.shortName}</th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-on-surface/85 font-medium">
+              <tbody className="divide-y divide-[#FFE0EB]/15 text-[#FFE0EB] font-medium">
                 {[
                   { label: "PRICE", vals: cars.map(c => c.priceValue), display: cars.map(c => c.price), best: "low" },
                   { label: "YEAR", vals: cars.map(c => c.year), display: cars.map(c => String(c.year)), best: "high" },
@@ -572,14 +572,14 @@ function ComparePageContent() {
                   { label: "OWNERSHIP", vals: [], display: cars.map(c => c.owners), best: "none" },
                   { label: "INSPECTION", vals: cars.map(c => c.inspectionScore), display: cars.map(c => `${c.inspectionScore}/100`), best: "high" },
                 ].map(row => (
-                  <tr key={row.label} className="hover:bg-white/[0.015] transition-colors">
-                    <td className="px-6 py-3.5 font-label-caps text-[9px] tracking-widest text-on-surface-variant/40">{row.label}</td>
+                  <tr key={row.label} className="hover:bg-[#210915]/40 transition-colors">
+                    <td className="px-6 py-3.5 font-label-caps text-[9px] tracking-widest text-[#D99BB2]">{row.label}</td>
                     {cars.map((car, idx) => {
                       const isTop = row.vals.length > 0 && isBest(row.vals[idx], row.vals, row.best === "high");
                       return (
                         <td key={car.id} className="px-4 py-3.5 text-center">
-                          <span className={isTop ? "text-primary font-bold" : ""}>{row.display[idx]}</span>
-                          {isTop && row.vals.length > 0 && <span className="ml-1.5 text-[7px] font-bold tracking-widest text-primary/60 hidden sm:inline">BEST</span>}
+                          <span className={isTop ? "text-[#FFE0EB] font-bold" : ""}>{row.display[idx]}</span>
+                          {isTop && row.vals.length > 0 && <span className="ml-1.5 text-[7px] font-bold tracking-widest text-[#F3C4D5] hidden sm:inline">BEST</span>}
                         </td>
                       );
                     })}
@@ -591,19 +591,19 @@ function ComparePageContent() {
         </section>
 
         {/* PRICE & VALUE */}
-        <section className="bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl overflow-hidden shadow">
-          <div className="px-6 py-4 border-b border-[#E5DACB]">
-            <span className="font-label-caps text-[11px] tracking-widest font-bold text-primary">PRICE & VALUE</span>
+        <section className="bg-[#3B1327] border border-[#FFE0EB]/20 rounded-2xl overflow-hidden shadow-xl">
+          <div className="px-6 py-4 border-b border-[#FFE0EB]/15">
+            <span className="font-label-caps text-[11px] tracking-widest font-bold text-[#FF6B96]">PRICE &amp; VALUE</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="border-b border-[#E5DACB]">
-                  <th className="text-left px-6 py-3 font-label-caps text-[9px] tracking-wider text-on-surface-variant/40 w-40">METRIC</th>
-                  {cars.map(c => <th key={c.id} className="text-center px-4 py-3 font-label-caps text-[9px] tracking-wider text-primary font-bold">{c.shortName}</th>)}
+                <tr className="border-b border-[#FFE0EB]/15">
+                  <th className="text-left px-6 py-3 font-label-caps text-[9px] tracking-wider text-[#D99BB2] w-40">METRIC</th>
+                  {cars.map(c => <th key={c.id} className="text-center px-4 py-3 font-label-caps text-[9px] tracking-wider text-[#FF6B96] font-bold">{c.shortName}</th>)}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-on-surface/85 font-medium">
+              <tbody className="divide-y divide-[#FFE0EB]/15 text-[#FFE0EB] font-medium">
                 {[
                   { label: "Listed Price", vals: cars.map(c => c.priceValue), disp: cars.map(c => c.price), best: "low" },
                   { label: "Annual Service", vals: [], disp: cars.map(c => c.annualService), best: "none" },
@@ -611,14 +611,14 @@ function ComparePageContent() {
                   { label: "Tyre Replacement", vals: [], disp: cars.map(c => c.tyreReplacement), best: "none" },
                   { label: "Brake Replacement", vals: [], disp: cars.map(c => c.brakeReplacement), best: "none" },
                 ].map(row => (
-                  <tr key={row.label} className="hover:bg-white/[0.015]">
-                    <td className="px-6 py-3.5 font-label-caps text-[9px] tracking-widest text-on-surface-variant/40">{row.label.toUpperCase()}</td>
+                  <tr key={row.label} className="hover:bg-[#210915]/40">
+                    <td className="px-6 py-3.5 font-label-caps text-[9px] tracking-widest text-[#D99BB2]">{row.label.toUpperCase()}</td>
                     {cars.map((car, idx) => {
                       const isTop = row.vals.length > 0 && isBest(row.vals[idx], row.vals, row.best === "high");
                       return (
                         <td key={car.id} className="px-4 py-3.5 text-center">
-                          <span className={isTop ? "text-primary font-bold" : ""}>{row.disp[idx]}</span>
-                          {isTop && <span className="ml-1 text-[7px] font-bold text-primary/60 hidden sm:inline">BEST VALUE</span>}
+                          <span className={isTop ? "text-[#FFE0EB] font-bold" : ""}>{row.disp[idx]}</span>
+                          {isTop && <span className="ml-1 text-[7px] font-bold text-[#F3C4D5] hidden sm:inline">BEST VALUE</span>}
                         </td>
                       );
                     })}
@@ -627,25 +627,25 @@ function ComparePageContent() {
               </tbody>
             </table>
           </div>
-          <p className="px-6 py-3 text-[8px] text-on-surface-variant/30 font-medium italic border-t border-[#E5DACB]">
+          <p className="px-6 py-3 text-[8px] text-[#D99BB2] font-medium italic border-t border-[#FFE0EB]/15">
             Estimates are indicative and may vary based on usage, location and vehicle condition.
           </p>
         </section>
 
         {/* PERFORMANCE */}
-        <section className="bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl overflow-hidden shadow">
-          <div className="px-6 py-4 border-b border-[#E5DACB]">
-            <span className="font-label-caps text-[11px] tracking-widest font-bold text-primary">PERFORMANCE</span>
+        <section className="bg-[#3B1327] border border-[#FFE0EB]/20 rounded-2xl overflow-hidden shadow-xl">
+          <div className="px-6 py-4 border-b border-[#FFE0EB]/15">
+            <span className="font-label-caps text-[11px] tracking-widest font-bold text-[#FF6B96]">PERFORMANCE</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="border-b border-[#E5DACB]">
-                  <th className="text-left px-6 py-3 font-label-caps text-[9px] tracking-wider text-on-surface-variant/40 w-40">SPECIFICATION</th>
-                  {cars.map(c => <th key={c.id} className="text-center px-4 py-3 font-label-caps text-[9px] tracking-wider text-primary font-bold">{c.shortName}</th>)}
+                <tr className="border-b border-[#FFE0EB]/15">
+                  <th className="text-left px-6 py-3 font-label-caps text-[9px] tracking-wider text-[#D99BB2] w-40">SPECIFICATION</th>
+                  {cars.map(c => <th key={c.id} className="text-center px-4 py-3 font-label-caps text-[9px] tracking-wider text-[#FF6B96] font-bold">{c.shortName}</th>)}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-on-surface/85 font-medium">
+              <tbody className="divide-y divide-[#FFE0EB]/15 text-[#FFE0EB] font-medium">
                 {[
                   { label: "Engine", vals: [], disp: cars.map(c => c.engineSize), best: "none" },
                   { label: "Power", vals: cars.map(c => c.powerVal), disp: cars.map(c => c.power), best: "high" },
@@ -655,14 +655,14 @@ function ComparePageContent() {
                   { label: "Drivetrain", vals: [], disp: cars.map(c => c.drivetrain), best: "none" },
                   { label: "Cylinders", vals: [], disp: cars.map(c => c.cylinders), best: "none" },
                 ].map(row => (
-                  <tr key={row.label} className="hover:bg-white/[0.015]">
-                    <td className="px-6 py-3.5 font-label-caps text-[9px] tracking-widest text-on-surface-variant/40">{row.label}</td>
+                  <tr key={row.label} className="hover:bg-[#210915]/40">
+                    <td className="px-6 py-3.5 font-label-caps text-[9px] tracking-widest text-[#D99BB2]">{row.label}</td>
                     {cars.map((car, idx) => {
                       const isTop = row.vals.length > 0 && isBest(row.vals[idx], row.vals, row.best === "high");
                       return (
                         <td key={car.id} className="px-4 py-3.5 text-center">
-                          <span className={isTop ? "text-primary font-bold" : ""}>{row.disp[idx]}</span>
-                          {isTop && <span className="ml-1 text-[7px] font-bold text-primary/60 hidden sm:inline">BEST</span>}
+                          <span className={isTop ? "text-[#FFE0EB] font-bold" : ""}>{row.disp[idx]}</span>
+                          {isTop && <span className="ml-1 text-[7px] font-bold text-[#F3C4D5] hidden sm:inline">BEST</span>}
                         </td>
                       );
                     })}
@@ -674,27 +674,27 @@ function ComparePageContent() {
         </section>
 
         {/* COMFORT & FEATURES */}
-        <section className="bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl overflow-hidden shadow">
-          <div className="px-6 py-4 border-b border-[#E5DACB]">
-            <span className="font-label-caps text-[11px] tracking-widest font-bold text-primary">COMFORT & FEATURES</span>
+        <section className="bg-[#3B1327] border border-[#FFE0EB]/20 rounded-2xl overflow-hidden shadow-xl">
+          <div className="px-6 py-4 border-b border-[#FFE0EB]/15">
+            <span className="font-label-caps text-[11px] tracking-widest font-bold text-[#FF6B96]">COMFORT &amp; FEATURES</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="border-b border-[#E5DACB]">
-                  <th className="text-left px-6 py-3 font-label-caps text-[9px] tracking-wider text-on-surface-variant/40 w-44">FEATURE</th>
-                  {cars.map(c => <th key={c.id} className="text-center px-4 py-3 font-label-caps text-[9px] tracking-wider text-primary font-bold">{c.shortName}</th>)}
+                <tr className="border-b border-[#FFE0EB]/15">
+                  <th className="text-left px-6 py-3 font-label-caps text-[9px] tracking-wider text-[#D99BB2] w-44">FEATURE</th>
+                  {cars.map(c => <th key={c.id} className="text-center px-4 py-3 font-label-caps text-[9px] tracking-wider text-[#FF6B96] font-bold">{c.shortName}</th>)}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-[#FFE0EB]/15">
                 {FEATURE_LIST.map(feat => (
-                  <tr key={feat} className="hover:bg-white/[0.015]">
-                    <td className="px-6 py-3 font-label-caps text-[9px] tracking-widest text-on-surface-variant/40">{feat.toUpperCase()}</td>
+                  <tr key={feat} className="hover:bg-[#210915]/40">
+                    <td className="px-6 py-3 font-label-caps text-[9px] tracking-widest text-[#D99BB2]">{feat.toUpperCase()}</td>
                     {cars.map(car => (
                       <td key={car.id} className="px-4 py-3 text-center">
                         {car.features[feat]
-                          ? <span className="text-primary font-bold text-[10px]">✓</span>
-                          : <span className="text-on-surface-variant/25 text-sm">—</span>}
+                          ? <span className="text-[#FFE0EB] font-bold text-[10px]">✓</span>
+                          : <span className="text-[#D99BB2]/40 text-sm">—</span>}
                       </td>
                     ))}
                   </tr>
@@ -705,25 +705,25 @@ function ComparePageContent() {
         </section>
 
         {/* SAFETY */}
-        <section className="bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl overflow-hidden shadow">
-          <div className="px-6 py-4 border-b border-[#E5DACB]">
-            <span className="font-label-caps text-[11px] tracking-widest font-bold text-primary">SAFETY & DRIVER ASSISTANCE</span>
+        <section className="bg-[#3B1327] border border-[#FFE0EB]/20 rounded-2xl overflow-hidden shadow-xl">
+          <div className="px-6 py-4 border-b border-[#FFE0EB]/15">
+            <span className="font-label-caps text-[11px] tracking-widest font-bold text-[#FF6B96]">SAFETY &amp; DRIVER ASSISTANCE</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="border-b border-[#E5DACB]">
-                  <th className="text-left px-6 py-3 font-label-caps text-[9px] tracking-wider text-on-surface-variant/40 w-44">FEATURE</th>
-                  {cars.map(c => <th key={c.id} className="text-center px-4 py-3 font-label-caps text-[9px] tracking-wider text-primary font-bold">{c.shortName}</th>)}
+                <tr className="border-b border-[#FFE0EB]/15">
+                  <th className="text-left px-6 py-3 font-label-caps text-[9px] tracking-wider text-[#D99BB2] w-44">FEATURE</th>
+                  {cars.map(c => <th key={c.id} className="text-center px-4 py-3 font-label-caps text-[9px] tracking-wider text-[#FF6B96] font-bold">{c.shortName}</th>)}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-[#FFE0EB]/15">
                 {SAFETY_LIST.map(feat => (
-                  <tr key={feat} className="hover:bg-white/[0.015]">
-                    <td className="px-6 py-3 font-label-caps text-[9px] tracking-widest text-on-surface-variant/40">{feat.toUpperCase()}</td>
+                  <tr key={feat} className="hover:bg-[#210915]/40">
+                    <td className="px-6 py-3 font-label-caps text-[9px] tracking-widest text-[#D99BB2]">{feat.toUpperCase()}</td>
                     {cars.map(car => (
                       <td key={car.id} className="px-4 py-3 text-center">
-                        <span className="text-primary font-bold text-[10px]">✓</span>
+                        <span className="text-[#FFE0EB] font-bold text-[10px]">✓</span>
                       </td>
                     ))}
                   </tr>
@@ -734,20 +734,20 @@ function ComparePageContent() {
         </section>
 
         {/* VEHICLE CONDITION */}
-        <section className="bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl p-8 space-y-8 shadow">
-          <span className="font-label-caps text-[11px] tracking-widest font-bold text-primary block">VEHICLE CONDITION</span>
+        <section className="bg-[#3B1327] border border-[#FFE0EB]/20 rounded-2xl p-8 space-y-8 shadow-xl">
+          <span className="font-label-caps text-[11px] tracking-widest font-bold text-[#FF6B96] block">VEHICLE CONDITION</span>
 
           {/* Score headers */}
           <div className="grid gap-6" style={{ gridTemplateColumns: `repeat(${cars.length}, minmax(0, 1fr))` }}>
             {cars.map((car, idx) => {
               const maxScore = Math.max(...cars.map(c => c.inspectionScore));
               return (
-                <div key={car.id} className={`text-center p-5 rounded-xl border ${idx !== mobileCar ? "hidden lg:block" : ""} ${car.inspectionScore === maxScore ? "border-primary/30 bg-primary/5" : "border-[#E5DACB] bg-[#FBF9F5]"}`}>
-                  <span className="font-label-caps text-[9px] text-on-surface-variant/40 tracking-widest block mb-2">{car.shortName}</span>
-                  <div className="text-3xl font-light text-primary">{car.inspectionScore}<span className="text-sm text-on-surface-variant/30">/100</span></div>
-                  <div className="text-[9px] font-bold font-label-caps tracking-widest text-primary mt-1">
+                <div key={car.id} className={`text-center p-5 rounded-xl border ${idx !== mobileCar ? "hidden lg:block" : ""} ${car.inspectionScore === maxScore ? "border-[#BE2C55]/50 bg-[#210915]" : "border-[#FFE0EB]/20 bg-[#210915]"}`}>
+                  <span className="font-label-caps text-[9px] text-[#D99BB2] tracking-widest block mb-2">{car.shortName}</span>
+                  <div className="text-3xl font-light text-[#FFE0EB]">{car.inspectionScore}<span className="text-sm text-[#D99BB2]">/100</span></div>
+                  <div className="text-[9px] font-bold font-label-caps tracking-widest text-[#FF6B96] mt-1">
                     {car.inspectionScore >= 92 ? "EXCELLENT" : "VERY GOOD"}
-                    {car.inspectionScore === maxScore && <span className="ml-1 text-[7px] text-primary/60">★ BEST</span>}
+                    {car.inspectionScore === maxScore && <span className="ml-1 text-[7px] text-[#F3C4D5]">★ BEST</span>}
                   </div>
                 </div>
               );
@@ -770,18 +770,18 @@ function ComparePageContent() {
               const maxVal = Math.max(...vals);
               return (
                 <div key={row.label} className="space-y-2">
-                  <span className="font-label-caps text-[9px] tracking-widest text-on-surface-variant/40 font-bold">{row.label}</span>
+                  <span className="font-label-caps text-[9px] tracking-widest text-[#D99BB2] font-bold">{row.label}</span>
                   <div className={`grid gap-3`} style={{ gridTemplateColumns: `repeat(${cars.length}, minmax(0, 1fr))` }}>
                     {cars.map((car, idx) => {
                       const val = car[row.key] as number;
                       return (
                         <div key={car.id} className={idx !== mobileCar ? "hidden lg:block" : ""}>
                           <div className="flex justify-between text-[9px] font-bold mb-1">
-                            <span className="text-on-surface/50 font-label-caps hidden lg:block">{car.shortName}</span>
-                            <span className={val === maxVal ? "text-primary" : "text-on-surface/70"}>{val}%</span>
+                            <span className="text-[#D99BB2] font-label-caps hidden lg:block">{car.shortName}</span>
+                            <span className={val === maxVal ? "text-[#FFE0EB]" : "text-[#F3C4D5]"}>{val}%</span>
                           </div>
-                          <div className="w-full h-1.5 bg-[#FAF7F2] rounded overflow-hidden">
-                            <div className={`h-full ${val === maxVal ? "bg-primary" : "bg-primary/40"}`} style={{ width: `${val}%` }} />
+                          <div className="w-full h-1.5 bg-[#210915] rounded overflow-hidden">
+                            <div className={`h-full ${val === maxVal ? "bg-[#BE2C55]" : "bg-[#FFE0EB]/65"}`} style={{ width: `${val}%` }} />
                           </div>
                         </div>
                       );
@@ -794,24 +794,24 @@ function ComparePageContent() {
         </section>
 
         {/* TRUST & VERIFICATION */}
-        <section className="bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl overflow-hidden shadow">
-          <div className="px-6 py-4 border-b border-[#E5DACB]">
-            <span className="font-label-caps text-[11px] tracking-widest font-bold text-primary">TRUST & VERIFICATION</span>
+        <section className="bg-[#3B1327] border border-[#FFE0EB]/20 rounded-2xl overflow-hidden shadow-xl">
+          <div className="px-6 py-4 border-b border-[#FFE0EB]/15">
+            <span className="font-label-caps text-[11px] tracking-widest font-bold text-[#FF6B96]">TRUST &amp; VERIFICATION</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="border-b border-[#E5DACB]">
-                  <th className="text-left px-6 py-3 font-label-caps text-[9px] tracking-wider text-on-surface-variant/40 w-44">VERIFICATION</th>
-                  {cars.map(c => <th key={c.id} className="text-center px-4 py-3 font-label-caps text-[9px] tracking-wider text-primary font-bold">{c.shortName}</th>)}
+                <tr className="border-b border-[#FFE0EB]/15">
+                  <th className="text-left px-6 py-3 font-label-caps text-[9px] tracking-wider text-[#D99BB2] w-44">VERIFICATION</th>
+                  {cars.map(c => <th key={c.id} className="text-center px-4 py-3 font-label-caps text-[9px] tracking-wider text-[#FF6B96] font-bold">{c.shortName}</th>)}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-[#FFE0EB]/15">
                 {["Owner Verified", "250+ Pt Inspection", "Documents Verified", "VIN Verified", "Insurance Verified", "Service History", "Accident Check"].map(v => (
-                  <tr key={v} className="hover:bg-white/[0.015]">
-                    <td className="px-6 py-3 font-label-caps text-[9px] tracking-widest text-on-surface-variant/40">{v.toUpperCase()}</td>
+                  <tr key={v} className="hover:bg-[#210915]/40">
+                    <td className="px-6 py-3 font-label-caps text-[9px] tracking-widest text-[#D99BB2]">{v.toUpperCase()}</td>
                     {cars.map(c => (
-                      <td key={c.id} className="px-4 py-3 text-center text-primary font-bold text-[10px]">✓</td>
+                      <td key={c.id} className="px-4 py-3 text-center text-[#FFE0EB] font-bold text-[10px]">✓</td>
                     ))}
                   </tr>
                 ))}
@@ -820,7 +820,7 @@ function ComparePageContent() {
           </div>
           <div className="px-6 pb-5 pt-3 flex flex-wrap gap-6">
             {cars.map(car => (
-              <a key={car.id} href={`/cars/${car.id}/report`} className="text-[9px] font-label-caps tracking-widest text-primary hover:underline font-bold cursor-pointer">
+              <a key={car.id} href={`/cars/${car.id}/report`} className="text-[9px] font-label-caps tracking-widest text-[#FF6B96] hover:underline font-bold cursor-pointer">
                 {car.shortName} INSPECTION REPORT →
               </a>
             ))}
@@ -828,19 +828,19 @@ function ComparePageContent() {
         </section>
 
         {/* OWNERSHIP & SERVICE */}
-        <section className="bg-[#FFFFFF]/60 border border-[#E5DACB] rounded-2xl overflow-hidden shadow">
-          <div className="px-6 py-4 border-b border-[#E5DACB]">
-            <span className="font-label-caps text-[11px] tracking-widest font-bold text-primary">OWNERSHIP & SERVICE</span>
+        <section className="bg-[#3B1327] border border-[#FFE0EB]/20 rounded-2xl overflow-hidden shadow-xl">
+          <div className="px-6 py-4 border-b border-[#FFE0EB]/15">
+            <span className="font-label-caps text-[11px] tracking-widest font-bold text-[#FF6B96]">OWNERSHIP &amp; SERVICE</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="border-b border-[#E5DACB]">
-                  <th className="text-left px-6 py-3 font-label-caps text-[9px] tracking-wider text-on-surface-variant/40 w-44">DETAIL</th>
-                  {cars.map(c => <th key={c.id} className="text-center px-4 py-3 font-label-caps text-[9px] tracking-wider text-primary font-bold">{c.shortName}</th>)}
+                <tr className="border-b border-[#FFE0EB]/15">
+                  <th className="text-left px-6 py-3 font-label-caps text-[9px] tracking-wider text-[#D99BB2] w-44">DETAIL</th>
+                  {cars.map(c => <th key={c.id} className="text-center px-4 py-3 font-label-caps text-[9px] tracking-wider text-[#FF6B96] font-bold">{c.shortName}</th>)}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-on-surface/85 font-medium">
+              <tbody className="divide-y divide-[#FFE0EB]/15 text-[#FFE0EB] font-medium">
                 {[
                   { label: "No. of Owners", disp: cars.map(c => c.owners) },
                   { label: "Last Service", disp: cars.map(c => c.lastService) },
@@ -850,8 +850,8 @@ function ComparePageContent() {
                   { label: "Accident History", disp: cars.map(c => c.accidentHistory) },
                   { label: "Service Network", disp: cars.map(c => `${c.brand} Authorised`) },
                 ].map(row => (
-                  <tr key={row.label} className="hover:bg-white/[0.015]">
-                    <td className="px-6 py-3.5 font-label-caps text-[9px] tracking-widest text-on-surface-variant/40">{row.label.toUpperCase()}</td>
+                  <tr key={row.label} className="hover:bg-[#210915]/40">
+                    <td className="px-6 py-3.5 font-label-caps text-[9px] tracking-widest text-[#D99BB2]">{row.label.toUpperCase()}</td>
                     {cars.map((car, idx) => (
                       <td key={car.id} className="px-4 py-3.5 text-center">{row.disp[idx]}</td>
                     ))}
@@ -864,16 +864,16 @@ function ComparePageContent() {
 
         {/* WHICH CAR IS RIGHT FOR YOU */}
         <section className="space-y-6">
-          <span className="font-label-caps text-[11px] tracking-widest font-bold text-primary block">WHICH CAR IS RIGHT FOR YOU?</span>
+          <span className="font-label-caps text-[11px] tracking-widest font-bold text-[#F3C4D5] block">WHICH CAR IS RIGHT FOR YOU?</span>
           <div className="grid gap-6" style={{ gridTemplateColumns: `repeat(${cars.length}, minmax(0, 1fr))` }}>
             {cars.map((car, idx) => (
-              <div key={car.id} className={`bg-[#FFFFFF]/70 border border-[#E5DACB] rounded-2xl p-6 hover:border-primary/30 transition-all space-y-4 ${idx !== mobileCar ? "hidden lg:block" : ""}`}>
-                <span className="font-label-caps text-[9px] tracking-widest text-primary font-bold block">{car.shortName}</span>
-                <h4 className="font-headline-md text-lg text-on-surface font-bold uppercase leading-tight">BEST FOR {car.bestFor}</h4>
+              <div key={car.id} className={`bg-[#3B1327] border border-[#FFE0EB]/20 rounded-2xl p-6 hover:border-[#BE2C55]/50 transition-all space-y-4 ${idx !== mobileCar ? "hidden lg:block" : ""}`}>
+                <span className="font-label-caps text-[9px] tracking-widest text-[#F3C4D5] font-bold block">{car.shortName}</span>
+                <h4 className="font-headline-md text-lg text-[#FFE0EB] font-bold uppercase leading-tight">BEST FOR {car.bestFor}</h4>
                 <ul className="space-y-2">
                   {car.bestForDesc.map(d => (
-                    <li key={d} className="flex items-center gap-2 text-xs text-on-surface-variant/75 font-medium">
-                      <span className="text-primary text-xs">→</span>{d}
+                    <li key={d} className="flex items-center gap-2 text-xs text-[#F3C4D5] font-medium">
+                      <span className="text-[#FF6B96] text-xs">→</span>{d}
                     </li>
                   ))}
                 </ul>
@@ -883,11 +883,11 @@ function ComparePageContent() {
         </section>
 
         {/* AI RECOMMENDATION */}
-        <section className="bg-[#FFFFFF] border border-[#DFD2C0] rounded-2xl p-8 lg:p-10 space-y-6 shadow-2xl">
+        <section className="bg-[#3B1327] border border-[#FFE0EB]/25 rounded-2xl p-8 lg:p-10 space-y-6 shadow-2xl">
           <div>
-            <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-primary uppercase block mb-2">AI CONCIERGE</span>
-            <h3 className="font-headline-md text-2xl text-on-surface font-bold">NEED HELP DECIDING?</h3>
-            <p className="text-xs text-on-surface-variant/60 mt-2 font-medium">Tell our AI Concierge what matters most to you.</p>
+            <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-[#F3C4D5] uppercase block mb-2">AI CONCIERGE</span>
+            <h3 className="font-headline-md text-2xl text-[#FFE0EB] font-bold">NEED HELP DECIDING?</h3>
+            <p className="text-xs text-[#D99BB2] mt-2 font-medium">Tell our AI Concierge what matters most to you.</p>
           </div>
 
           <form onSubmit={handleAI} className="flex flex-col sm:flex-row gap-3">
@@ -896,23 +896,23 @@ function ComparePageContent() {
               value={aiQuery}
               onChange={e => setAiQuery(e.target.value)}
               placeholder='e.g., "I need a luxury car for daily city driving under ₹80L"'
-              className="flex-1 bg-[#FBF9F5] border border-primary/25 rounded-xl px-5 py-3.5 text-xs text-on-surface placeholder:text-on-surface-variant/30 outline-none focus:border-primary"
+              className="flex-1 bg-[#210915] border border-[#FFE0EB]/25 rounded-xl px-5 py-3.5 text-xs text-[#FFE0EB] placeholder:text-[#D99BB2]/50 outline-none focus:border-[#BE2C55]"
             />
-            <button type="submit" className="bg-primary text-[#082622] font-label-caps text-[10px] font-bold tracking-widest px-8 py-4 rounded-xl hover:scale-[1.02] transition-all cursor-pointer whitespace-nowrap uppercase shadow">
+            <button type="submit" className="bg-gradient-to-r from-[#BE2C55] via-[#D43763] to-[#981D41] text-[#FFE0EB] font-label-caps text-[10px] font-bold tracking-widest px-8 py-4 rounded-xl hover:scale-[1.02] transition-all cursor-pointer whitespace-nowrap uppercase shadow">
               RECOMMEND THE BEST CAR →
             </button>
           </form>
 
           {aiResult && (
-            <div className="bg-[#FBF9F5] border border-[#DFD2C0] rounded-xl p-6 space-y-3 animate-fade-in">
+            <div className="bg-[#210915] border border-[#FFE0EB]/25 rounded-xl p-6 space-y-3 animate-fade-in">
               <div className="flex items-center gap-3">
-                <span className="bg-primary text-black px-3 py-1 rounded font-label-caps text-[8px] font-bold tracking-widest">AI RECOMMENDATION</span>
+                <span className="bg-[#BE2C55] text-[#FFE0EB] px-3 py-1 rounded font-label-caps text-[8px] font-bold tracking-widest">AI RECOMMENDATION</span>
               </div>
-              <h4 className="font-headline-md text-xl text-on-surface font-bold">BEST MATCH: {aiResult.car}</h4>
+              <h4 className="font-headline-md text-xl text-[#FFE0EB] font-bold">BEST MATCH: {aiResult.car}</h4>
               <ul className="space-y-2">
                 {aiResult.reasons.map((r, i) => (
-                  <li key={i} className="flex items-start gap-2 text-xs text-on-surface-variant/75 font-medium">
-                    <span className="text-primary font-bold mt-0.5">✓</span>{r}
+                  <li key={i} className="flex items-start gap-2 text-xs text-[#F3C4D5] font-medium">
+                    <span className="text-[#FFE0EB] font-bold mt-0.5">✓</span>{r}
                   </li>
                 ))}
               </ul>
@@ -922,7 +922,7 @@ function ComparePageContent() {
 
         {/* FINAL VERDICT */}
         <section className="space-y-6">
-          <span className="font-label-caps text-[11px] tracking-widest font-bold text-primary block">FINAL VERDICT</span>
+          <span className="font-label-caps text-[11px] tracking-widest font-bold text-[#F3C4D5] block">FINAL VERDICT</span>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-5">
             {[
               { label: "BEST VALUE", winner: cars.reduce((a, b) => a.priceValue < b.priceValue ? a : b) },
@@ -932,10 +932,10 @@ function ComparePageContent() {
               { label: "LOWEST KM", winner: cars.reduce((a, b) => a.kmValue < b.kmValue ? a : b) },
               { label: "NEWEST MODEL", winner: cars.reduce((a, b) => a.year > b.year ? a : b) },
             ].map(v => (
-              <div key={v.label} className="bg-[#FFFFFF]/70 border border-[#DFD2C0] rounded-xl p-5 space-y-2">
-                <span className="font-label-caps text-[8.5px] tracking-widest text-primary/60 font-bold">{v.label}</span>
-                <div className="text-sm font-bold text-on-surface font-headline-md">{v.winner.shortName}</div>
-                <div className="text-[9px] text-on-surface-variant/50 font-medium">{v.winner.price}</div>
+              <div key={v.label} className="bg-[#3B1327] border border-[#FFE0EB]/20 rounded-xl p-5 space-y-2">
+                <span className="font-label-caps text-[8.5px] tracking-widest text-[#F3C4D5] font-bold">{v.label}</span>
+                <div className="text-sm font-bold text-[#FFE0EB] font-headline-md">{v.winner.shortName}</div>
+                <div className="text-[9px] text-[#D99BB2] font-medium">{v.winner.price}</div>
               </div>
             ))}
           </div>
@@ -945,19 +945,19 @@ function ComparePageContent() {
         <section className="grid gap-6" style={{ gridTemplateColumns: `repeat(${cars.length}, minmax(0, 1fr))` }}>
           {cars.map((car, idx) => (
             <div key={car.id} className={`space-y-3 ${idx !== mobileCar ? "hidden lg:flex lg:flex-col" : "flex flex-col"}`}>
-              <span className="font-label-caps text-[9px] tracking-widest text-primary/60 font-bold block">{car.shortName}</span>
-              <a href={`/cars/${car.id}`} className="block text-center bg-primary text-[#082622] font-label-caps text-[10px] font-bold tracking-widest py-3.5 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase shadow-[0_4px_15px_rgba(212,175,55,0.15)]">
+              <span className="font-label-caps text-[9px] tracking-widest text-[#F3C4D5] font-bold block">{car.shortName}</span>
+              <a href={`/cars/${car.id}`} className="block text-center bg-gradient-to-r from-[#BE2C55] via-[#D43763] to-[#981D41] text-[#FFE0EB] font-label-caps text-[10px] font-bold tracking-widest py-3.5 rounded-xl hover:scale-[1.01] transition-transform cursor-pointer uppercase shadow-md">
                 VIEW DETAILS
               </a>
               <button
                 onClick={() => alert(`Test drive requested for: ${car.name}`)}
-                className="w-full bg-[#FFFFFF] border border-primary/35 text-primary font-label-caps text-[10px] font-bold tracking-widest py-3 rounded-xl hover:bg-primary/10 transition-all cursor-pointer uppercase"
+                className="w-full bg-[#3B1327] border border-[#FFE0EB]/40 text-[#FFE0EB] font-label-caps text-[10px] font-bold tracking-widest py-3 rounded-xl hover:bg-[#45162D] hover:border-[#BE2C55] transition-all cursor-pointer uppercase"
               >
                 BOOK TEST DRIVE
               </button>
               <button
                 onClick={() => alert(`Offer modal for: ${car.name}`)}
-                className="w-full text-center text-on-surface-variant/40 hover:text-primary font-label-caps text-[9px] font-bold tracking-widest py-2 cursor-pointer uppercase transition-colors"
+                className="w-full text-center text-[#D99BB2] hover:text-[#FF6B96] font-label-caps text-[9px] font-bold tracking-widest py-2 cursor-pointer uppercase transition-colors"
               >
                 MAKE AN OFFER
               </button>
@@ -968,15 +968,15 @@ function ComparePageContent() {
       </main>
 
       {/* Mobile sticky bottom CTA */}
-      <div className="fixed bottom-0 left-0 w-full bg-[#FBF9F5]/95 border-t border-[#DFD2C0] backdrop-blur-md py-3 px-5 z-30 flex items-center justify-between gap-4 lg:hidden shadow-lg">
-        <span className="font-label-caps text-[9px] tracking-widest text-primary font-bold">{cars[mobileCar]?.shortName}</span>
+      <div className="fixed bottom-0 left-0 w-full bg-[#2A0C1B]/95 border-t border-[#FFE0EB]/20 backdrop-blur-md py-3 px-5 z-30 flex items-center justify-between gap-4 lg:hidden shadow-lg">
+        <span className="font-label-caps text-[9px] tracking-widest text-[#FF6B96] font-bold">{cars[mobileCar]?.shortName}</span>
         <div className="flex gap-3">
-          <a href={`/cars/${cars[mobileCar]?.id}`} className="bg-primary text-[#082622] font-label-caps text-[9px] font-bold tracking-widest px-5 py-2.5 rounded-lg cursor-pointer uppercase">
+          <a href={`/cars/${cars[mobileCar]?.id}`} className="bg-gradient-to-r from-[#BE2C55] via-[#D43763] to-[#981D41] text-[#FFE0EB] font-label-caps text-[9px] font-bold tracking-widest px-5 py-2.5 rounded-lg cursor-pointer uppercase">
             VIEW DETAILS
           </a>
           <button
             onClick={() => alert(`Test drive: ${cars[mobileCar]?.name}`)}
-            className="border border-primary/35 text-primary font-label-caps text-[9px] font-bold tracking-widest px-5 py-2.5 rounded-lg cursor-pointer uppercase"
+            className="border border-[#FFE0EB]/40 text-[#FFE0EB] font-label-caps text-[9px] font-bold tracking-widest px-5 py-2.5 rounded-lg cursor-pointer uppercase"
           >
             TEST DRIVE
           </button>
@@ -991,11 +991,12 @@ function ComparePageContent() {
 export default function ComparePage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <span className="text-[#082622] font-label-caps text-xs tracking-widest animate-pulse">LOADING COMPARISON...</span>
+      <div className="min-h-screen bg-[#2A0C1B] flex items-center justify-center">
+        <span className="text-[#FF6B96] font-label-caps text-xs tracking-widest animate-pulse">LOADING COMPARISON...</span>
       </div>
     }>
       <ComparePageContent />
     </Suspense>
   );
 }
+

@@ -467,30 +467,30 @@ export default function BrowseCars() {
   });
 
   return (
-    <div className="min-h-screen bg-background text-[#082622] relative">
+    <div className="min-h-screen bg-[#2A0C1B] text-[#FFE0EB] relative">
       <Navbar />
 
       {/* Hero Header Fold */}
-      <section className="pt-32 pb-16 border-b border-[#E5DACB] transition-all">
+      <section className="pt-32 pb-16 border-b border-[#FFE0EB]/15 transition-all">
         <div className="max-w-container-max mx-auto px-margin-desktop text-center flex flex-col items-center">
-          <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-[#8A631E] mb-4 uppercase">
+          <span className="font-label-caps text-xs tracking-[0.2em] font-bold text-[#F3C4D5] mb-4 uppercase">
             EXCLUSIVELY CURATED
           </span>
-          <h1 className="font-sans text-3xl md:text-5xl lg:text-[44px] lg:leading-tight mb-4 font-bold tracking-[0.03em] select-none uppercase bg-gradient-to-r from-[#8A631E] via-[#C5A059] to-[#8A631E] bg-clip-text text-transparent">
+          <h1 className="font-serif text-3xl md:text-5xl lg:text-[44px] lg:leading-tight mb-4 font-bold tracking-[0.03em] select-none uppercase bg-gradient-to-r from-[#FFFFFF] via-[#FFE0EB] to-[#FF6B96] bg-clip-text text-transparent">
             EXPLORE VERIFIED LUXURY CARS
           </h1>
-          <p className="text-xs md:text-sm text-[#5C534E] mb-10 max-w-xl font-medium tracking-wide">
+          <p className="text-xs md:text-sm text-[#D99BB2] mb-10 max-w-xl font-medium tracking-wide">
             Discover inspected, verified and premium pre-owned cars from trusted owners.
           </p>
 
           {/* Desktop Search Deck */}
-          <div className="hidden lg:flex w-full max-w-2xl relative bg-[#FFFFFF] border border-[#E5DACB] rounded-2xl px-5 py-3.5 focus-within:border-[#C5A059] shadow-sm transition-all items-center gap-3">
-            <span className="material-symbols-outlined text-[#8A631E] text-xl select-none">search</span>
+          <div className="hidden lg:flex w-full max-w-2xl relative bg-[#3B1327] border border-[#FFE0EB]/25 rounded-2xl px-5 py-3.5 focus-within:border-[#BE2C55] shadow-lg transition-all items-center gap-3">
+            <span className="material-symbols-outlined text-[#F3C4D5] text-xl select-none">search</span>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="bg-transparent border-0 text-sm text-[#082622] placeholder:text-[#5C534E]/50 outline-none w-full p-0 py-0.5 focus:ring-0 font-medium"
+              className="bg-transparent border-0 text-sm text-[#FFE0EB] placeholder:text-[#D99BB2]/60 outline-none w-full p-0 py-0.5 focus:ring-0 font-medium"
               placeholder='Search by brand, model or keyword... (Try "BMW X5", "Mercedes GLE" or "Porsche 911")'
             />
           </div>
@@ -499,19 +499,19 @@ export default function BrowseCars() {
           <div className="flex lg:hidden flex-col w-full max-w-xl px-1">
             <div className="flex items-center gap-2 w-full">
               {/* 1. Search Option (First) */}
-              <div className="flex-1 min-w-0 relative bg-[#FFFFFF] border border-[#E5DACB] rounded-xl px-3 py-2.5 focus-within:border-[#C5A059] shadow-xs transition-all flex items-center gap-2">
-                <span className="material-symbols-outlined text-[#8A631E] text-lg shrink-0 select-none">search</span>
+              <div className="flex-1 min-w-0 relative bg-[#3B1327] border border-[#FFE0EB]/25 rounded-xl px-3 py-2.5 focus-within:border-[#BE2C55] shadow-xs transition-all flex items-center gap-2">
+                <span className="material-symbols-outlined text-[#F3C4D5] text-lg shrink-0 select-none">search</span>
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="bg-transparent border-0 text-xs text-[#082622] placeholder:text-[#5C534E]/50 outline-none w-full p-0 py-0.5 focus:ring-0 font-medium"
+                  className="bg-transparent border-0 text-xs text-[#FFE0EB] placeholder:text-[#D99BB2]/60 outline-none w-full p-0 py-0.5 focus:ring-0 font-medium"
                   placeholder="Search brand, model..."
                 />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery("")}
-                    className="text-[#5C534E] hover:text-[#082622] shrink-0 p-0.5"
+                    className="text-[#D99BB2] hover:text-[#FF6B96] shrink-0 p-0.5"
                     aria-label="Clear Search"
                   >
                     <span className="material-symbols-outlined text-sm">close</span>
@@ -523,15 +523,15 @@ export default function BrowseCars() {
               <button
                 type="button"
                 onClick={() => setIsMobileFilterOpen(true)}
-                className="shrink-0 flex items-center gap-1.5 border border-[#DFD2C0] bg-[#FAF7F2] hover:bg-[#EFE6D8] rounded-xl px-3 py-2.5 transition-all cursor-pointer text-[#082622] active:scale-95 shadow-xs"
+                className="shrink-0 flex items-center gap-1.5 border border-[#FFE0EB]/25 bg-[#3B1327] hover:bg-[#45162D] rounded-xl px-3 py-2.5 transition-all cursor-pointer text-[#FFE0EB] active:scale-95 shadow-xs"
                 aria-label="Open Filter and Sort Menu"
               >
-                <span className="material-symbols-outlined text-base text-[#8A631E]">tune</span>
+                <span className="material-symbols-outlined text-base text-[#FF6B96]">tune</span>
                 <span className="font-label-caps text-[10px] font-bold tracking-wider uppercase whitespace-nowrap">
                   Filter &amp; Sort
                 </span>
                 {activeFiltersCount > 0 && (
-                  <span className="w-4 h-4 rounded-full bg-[#082622] text-[#FFFFFF] text-[9px] font-black flex items-center justify-center">
+                  <span className="w-4 h-4 rounded-full bg-[#BE2C55] text-[#FFE0EB] text-[9px] font-black flex items-center justify-center">
                     {activeFiltersCount}
                   </span>
                 )}
@@ -546,7 +546,7 @@ export default function BrowseCars() {
                     target.scrollIntoView({ behavior: "smooth" });
                   }
                 }}
-                className="shrink-0 bg-gradient-to-r from-[#DFBA73] via-[#FFF3B0] to-[#C29339] text-[#082622] font-label-caps text-[10px] sm:text-xs font-black tracking-wider px-3.5 py-2.5 rounded-xl uppercase flex items-center justify-center gap-1 hover:brightness-105 active:scale-95 transition-all cursor-pointer shadow-xs whitespace-nowrap"
+                className="shrink-0 bg-gradient-to-r from-[#BE2C55] via-[#D43763] to-[#981D41] text-[#FFE0EB] font-label-caps text-[10px] sm:text-xs font-black tracking-wider px-3.5 py-2.5 rounded-xl uppercase flex items-center justify-center gap-1 hover:brightness-105 active:scale-95 transition-all cursor-pointer shadow-md whitespace-nowrap"
                 aria-label="Find Cars"
               >
                 <span>SEARCH</span>
@@ -563,8 +563,8 @@ export default function BrowseCars() {
                 onClick={() => setSelectedBrandChip(b)}
                 className={`px-5 py-2 rounded-full border text-[10px] font-bold tracking-wider font-label-caps uppercase transition-all duration-300 cursor-pointer shadow-xs ${
                   selectedBrandChip === b
-                    ? "bg-[#082622] text-[#FFFFFF] border-transparent"
-                    : "border-[#E5DACB] bg-[#FFFFFF] text-[#082622] hover:border-[#C5A059]"
+                    ? "bg-[#BE2C55] text-[#FFE0EB] border-transparent shadow-md"
+                    : "border-[#FFE0EB]/20 bg-[#3B1327] text-[#F3C4D5] hover:border-[#BE2C55] hover:text-[#FF6B96]"
                 }`}
               >
                 {b}
@@ -579,12 +579,12 @@ export default function BrowseCars() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
           {/* LEFT: Desktop Collapsible Filter Sidebar */}
-          <aside className="hidden lg:block lg:col-span-3 border border-[#E5DACB] bg-[#FFFFFF] rounded-2xl p-6 shadow-sm">
-            <div className="flex justify-between items-center pb-5 border-b border-[#E5DACB] mb-6">
-              <span className="font-label-caps text-xs tracking-widest font-bold text-[#082622]">FILTER CARS</span>
+          <aside className="hidden lg:block lg:col-span-3 border border-[#FFE0EB]/20 bg-[#3B1327] rounded-2xl p-6 shadow-xl">
+            <div className="flex justify-between items-center pb-5 border-b border-[#FFE0EB]/15 mb-6">
+              <span className="font-label-caps text-xs tracking-widest font-bold text-[#FFE0EB]">FILTER CARS</span>
               <button
                 onClick={handleClearFilters}
-                className="text-[9px] font-label-caps tracking-wider text-[#8A631E] font-bold hover:underline cursor-pointer"
+                className="text-[9px] font-label-caps tracking-wider text-[#F3C4D5] font-bold hover:text-[#FF6B96] hover:underline cursor-pointer"
               >
                 CLEAR ALL
               </button>
@@ -592,7 +592,7 @@ export default function BrowseCars() {
 
             <div className="space-y-5">
               {/* PRICE COLLAPSE */}
-              <div className="border-b border-white/5 pb-4">
+              <div className="border-b border-[#FFE0EB]/10 pb-4">
                 <button
                   onClick={() => toggleCollapse("price")}
                   className="flex justify-between items-center w-full text-left font-label-caps text-[10px] font-bold tracking-wider text-on-surface cursor-pointer"
@@ -654,14 +654,14 @@ export default function BrowseCars() {
                         value={customMin}
                         onChange={(e) => setCustomMin(e.target.value)}
                         placeholder="Min (Lakh)"
-                        className="bg-transparent border border-white/10 rounded px-2 py-1.5 text-[10px] outline-none text-on-surface"
+                        className="bg-[#210915] border border-[#FFE0EB]/20 rounded px-2 py-1.5 text-[10px] outline-none text-[#FFE0EB] placeholder:text-[#D99BB2]/50 focus:border-[#BE2C55]"
                       />
                       <input
                         type="number"
                         value={customMax}
                         onChange={(e) => setCustomMax(e.target.value)}
                         placeholder="Max (Lakh)"
-                        className="bg-transparent border border-white/10 rounded px-2 py-1.5 text-[10px] outline-none text-on-surface"
+                        className="bg-[#210915] border border-[#FFE0EB]/20 rounded px-2 py-1.5 text-[10px] outline-none text-[#FFE0EB] placeholder:text-[#D99BB2]/50 focus:border-[#BE2C55]"
                       />
                     </div>
                   </div>
@@ -669,7 +669,7 @@ export default function BrowseCars() {
               </div>
 
               {/* BRAND COLLAPSE */}
-              <div className="border-b border-white/5 pb-4">
+              <div className="border-b border-[#FFE0EB]/10 pb-4">
                 <button
                   onClick={() => toggleCollapse("brand")}
                   className="flex justify-between items-center w-full text-left font-label-caps text-[10px] font-bold tracking-wider text-on-surface cursor-pointer"
@@ -697,7 +697,7 @@ export default function BrowseCars() {
               </div>
 
               {/* BODY TYPE COLLAPSE */}
-              <div className="border-b border-white/5 pb-4">
+              <div className="border-b border-[#FFE0EB]/10 pb-4">
                 <button
                   onClick={() => toggleCollapse("body")}
                   className="flex justify-between items-center w-full text-left font-label-caps text-[10px] font-bold tracking-wider text-on-surface cursor-pointer"
@@ -725,7 +725,7 @@ export default function BrowseCars() {
               </div>
 
               {/* FUEL TYPE COLLAPSE */}
-              <div className="border-b border-white/5 pb-4">
+              <div className="border-b border-[#FFE0EB]/10 pb-4">
                 <button
                   onClick={() => toggleCollapse("fuel")}
                   className="flex justify-between items-center w-full text-left font-label-caps text-[10px] font-bold tracking-wider text-on-surface cursor-pointer"
@@ -753,7 +753,7 @@ export default function BrowseCars() {
               </div>
 
               {/* TRANSMISSION COLLAPSE */}
-              <div className="border-b border-white/5 pb-4">
+              <div className="border-b border-[#FFE0EB]/10 pb-4">
                 <button
                   onClick={() => toggleCollapse("transmission")}
                   className="flex justify-between items-center w-full text-left font-label-caps text-[10px] font-bold tracking-wider text-on-surface cursor-pointer"
@@ -781,7 +781,7 @@ export default function BrowseCars() {
               </div>
 
               {/* YEAR COLLAPSE */}
-              <div className="border-b border-white/5 pb-4">
+              <div className="border-b border-[#FFE0EB]/10 pb-4">
                 <button
                   onClick={() => toggleCollapse("year")}
                   className="flex justify-between items-center w-full text-left font-label-caps text-[10px] font-bold tracking-wider text-on-surface cursor-pointer"
@@ -809,7 +809,7 @@ export default function BrowseCars() {
               </div>
 
               {/* KILOMETRES DRIVEN */}
-              <div className="border-b border-white/5 pb-4">
+              <div className="border-b border-[#FFE0EB]/10 pb-4">
                 <button
                   onClick={() => toggleCollapse("kms")}
                   className="flex justify-between items-center w-full text-left font-label-caps text-[10px] font-bold tracking-wider text-on-surface cursor-pointer"
@@ -841,7 +841,7 @@ export default function BrowseCars() {
               </div>
 
               {/* LOCATION COLLAPSE */}
-              <div className="border-b border-white/5 pb-4">
+              <div className="border-b border-[#FFE0EB]/10 pb-4">
                 <button
                   onClick={() => toggleCollapse("location")}
                   className="flex justify-between items-center w-full text-left font-label-caps text-[10px] font-bold tracking-wider text-on-surface cursor-pointer"
@@ -875,17 +875,17 @@ export default function BrowseCars() {
           <div className="col-span-12 lg:col-span-9 flex flex-col gap-8">
             
             {/* AI Search Panel */}
-            <div className="bg-[#FFFFFF] border border-[#E5DACB] rounded-2xl p-6 lg:p-8 shadow-sm relative z-10">
+            <div className="bg-[#3B1327] border border-[#FFE0EB]/20 rounded-2xl p-6 lg:p-8 shadow-xl relative z-10">
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-5">
                 <div>
-                  <h4 className="font-label-caps text-[10px] tracking-[0.2em] font-bold text-[#8A631E] uppercase">
+                  <h4 className="font-label-caps text-[10px] tracking-[0.2em] font-bold text-[#F3C4D5] uppercase">
                     CAN&apos;T FIND WHAT YOU&apos;RE LOOKING FOR?
                   </h4>
-                  <p className="text-sm font-bold text-[#082622] mt-1">
+                  <p className="text-sm font-bold text-[#FFE0EB] mt-1">
                     Tell our AI Concierge exactly what you want.
                   </p>
                 </div>
-                <div className="text-[#C5A059] text-2xl select-none hidden md:block">✦</div>
+                <div className="text-[#FF6B96] text-2xl select-none hidden md:block">✦</div>
               </div>
               <form onSubmit={handleAISearch} className="flex flex-col sm:flex-row items-center gap-3">
                 <input
@@ -893,12 +893,12 @@ export default function BrowseCars() {
                   type="text"
                   value={aiSearchVal}
                   onChange={(e) => setAiSearchVal(e.target.value)}
-                  className="w-full bg-[#FAF7F2] border border-[#DFD2C0] rounded-xl px-5 py-3.5 text-xs text-[#082622] placeholder:text-[#5C534E]/50 outline-none focus:border-[#C5A059] font-medium"
+                  className="w-full bg-[#210915] border border-[#FFE0EB]/25 rounded-xl px-5 py-3.5 text-xs text-[#FFE0EB] placeholder:text-[#D99BB2]/60 outline-none focus:border-[#BE2C55] font-medium"
                   placeholder='e.g., "Find me a BMW SUV under ₹80L with less than 30,000 km"'
                 />
                 <button
                   type="submit"
-                  className="bg-[#082622] text-[#FFFFFF] hover:bg-[#C5A059] hover:text-[#082622] font-label-caps text-[10px] font-black tracking-widest px-8 py-4 rounded-xl hover:scale-[1.02] transition-all cursor-pointer whitespace-nowrap uppercase w-full sm:w-auto shadow-xs"
+                  className="bg-gradient-to-r from-[#BE2C55] via-[#D43763] to-[#981D41] text-[#FFE0EB] hover:brightness-105 font-label-caps text-[10px] font-black tracking-widest px-8 py-4 rounded-xl hover:scale-[1.02] transition-all cursor-pointer whitespace-nowrap uppercase w-full sm:w-auto shadow-md"
                 >
                   FIND MY CAR →
                 </button>
@@ -906,12 +906,12 @@ export default function BrowseCars() {
             </div>
 
             {/* Results Title Deck */}
-            <div id="browse-results-deck" className="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b border-[#E5DACB] pb-6 gap-4">
+            <div id="browse-results-deck" className="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b border-[#FFE0EB]/15 pb-6 gap-4">
               <div>
-                <span className="font-label-caps text-xs tracking-widest font-bold text-[#8A631E] block">
+                <span className="font-label-caps text-xs tracking-widest font-bold text-[#FF6B96] block">
                   {sortedCars.length} VERIFIED CARS
                 </span>
-                <span className="text-[11px] text-[#5C534E] font-medium">
+                <span className="text-[11px] text-[#D99BB2] font-medium">
                   Showing the best matches for you
                 </span>
               </div>
@@ -919,27 +919,27 @@ export default function BrowseCars() {
               <div className="hidden lg:flex items-center gap-6 self-end sm:self-center font-label-caps text-[10px] font-bold tracking-widest">
 
                 {/* Sort Panel selector */}
-                <div className="flex items-center gap-2 text-[#082622]">
-                  <span className="opacity-50">SORT BY:</span>
+                <div className="flex items-center gap-2 text-[#FFE0EB]">
+                  <span className="opacity-60 text-[#D99BB2]">SORT BY:</span>
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="bg-transparent border-0 p-0 text-[10px] font-bold tracking-widest outline-none text-[#8A631E] cursor-pointer focus:ring-0 uppercase select-none"
+                    className="bg-transparent border-0 p-0 text-[10px] font-bold tracking-widest outline-none text-[#FF6B96] cursor-pointer focus:ring-0 uppercase select-none"
                   >
-                    <option value="Recommended" className="bg-[#FFFFFF] text-[#082622]">Recommended</option>
-                    <option value="Newest First" className="bg-[#FFFFFF] text-[#082622]">Newest First</option>
-                    <option value="Price: Low to High" className="bg-[#FFFFFF] text-[#082622]">Price: Low to High</option>
-                    <option value="Price: High to Low" className="bg-[#FFFFFF] text-[#082622]">Price: High to Low</option>
-                    <option value="KM: Low to High" className="bg-[#FFFFFF] text-[#082622]">KM: Low to High</option>
+                    <option value="Recommended" className="bg-[#3B1327] text-[#FFE0EB]">Recommended</option>
+                    <option value="Newest First" className="bg-[#3B1327] text-[#FFE0EB]">Newest First</option>
+                    <option value="Price: Low to High" className="bg-[#3B1327] text-[#FFE0EB]">Price: Low to High</option>
+                    <option value="Price: High to Low" className="bg-[#3B1327] text-[#FFE0EB]">Price: High to Low</option>
+                    <option value="KM: Low to High" className="bg-[#3B1327] text-[#FFE0EB]">KM: Low to High</option>
                   </select>
                 </div>
 
                 {/* Grid vs List View toggle */}
-                <div className="hidden sm:flex items-center gap-2 border-l border-[#E5DACB] pl-4">
+                <div className="hidden sm:flex items-center gap-2 border-l border-[#FFE0EB]/20 pl-4">
                   <button
                     onClick={() => setViewMode("grid")}
                     className={`w-7 h-7 flex items-center justify-center rounded transition-colors cursor-pointer ${
-                      viewMode === "grid" ? "text-[#C5A059] bg-[#FAF7F2]" : "text-[#5C534E] hover:text-[#082622]"
+                      viewMode === "grid" ? "text-[#FFE0EB] bg-[#BE2C55]" : "text-[#D99BB2] hover:text-[#FF6B96]"
                     }`}
                   >
                     <span className="material-symbols-outlined text-base">grid_view</span>
@@ -947,7 +947,7 @@ export default function BrowseCars() {
                   <button
                     onClick={() => setViewMode("list")}
                     className={`w-7 h-7 flex items-center justify-center rounded transition-colors cursor-pointer ${
-                      viewMode === "list" ? "text-[#C5A059] bg-[#FAF7F2]" : "text-[#5C534E] hover:text-[#082622]"
+                      viewMode === "list" ? "text-[#FFE0EB] bg-[#BE2C55]" : "text-[#D99BB2] hover:text-[#FF6B96]"
                     }`}
                   >
                     <span className="material-symbols-outlined text-base">format_list_bulleted</span>
@@ -959,18 +959,18 @@ export default function BrowseCars() {
 
             {/* Empty Search State */}
             {sortedCars.length === 0 && (
-              <div className="flex flex-col items-center justify-center py-20 px-6 text-center border border-[#E5DACB] bg-[#FFFFFF] rounded-2xl shadow-xs">
-                <span className="material-symbols-outlined text-5xl text-[#C5A059]/40 mb-5">search_off</span>
-                <h3 className="font-headline-md text-2xl text-[#082622] mb-2 uppercase tracking-wide">
+              <div className="flex flex-col items-center justify-center py-20 px-6 text-center border border-[#FFE0EB]/20 bg-[#3B1327] rounded-2xl shadow-lg">
+                <span className="material-symbols-outlined text-5xl text-[#F3C4D5]/50 mb-5">search_off</span>
+                <h3 className="font-headline-md text-2xl text-[#FFE0EB] mb-2 uppercase tracking-wide">
                   NO PERFECT MATCH YET
                 </h3>
-                <p className="text-xs text-[#5C534E] max-w-sm mb-8 leading-relaxed font-medium">
+                <p className="text-xs text-[#D99BB2] max-w-sm mb-8 leading-relaxed font-medium">
                   We couldn&apos;t find a car matching all your filters. Try adjusting your filters or let our AI Concierge find the closest matches.
                 </p>
                 <div className="flex flex-wrap gap-4 justify-center">
                   <button
                     onClick={handleClearFilters}
-                    className="bg-[#FAF7F2] border border-[#DFD2C0] hover:border-[#C5A059] text-[#082622] text-[10px] font-bold tracking-widest font-label-caps px-6 py-3 rounded-full transition-all cursor-pointer uppercase shadow-xs"
+                    className="bg-[#210915] border border-[#FFE0EB]/30 hover:border-[#BE2C55] text-[#FFE0EB] text-[10px] font-bold tracking-widest font-label-caps px-6 py-3 rounded-full transition-all cursor-pointer uppercase shadow-xs"
                   >
                     ADJUST FILTERS
                   </button>
@@ -978,7 +978,7 @@ export default function BrowseCars() {
                     onClick={() => {
                       (document.getElementById("ai-concierge-search") as HTMLInputElement | null)?.focus();
                     }}
-                    className="bg-[#082622] text-[#FFFFFF] hover:bg-[#C5A059] hover:text-[#082622] text-[10px] font-bold tracking-widest font-label-caps px-6 py-3 rounded-full transition-all cursor-pointer uppercase shadow-xs"
+                    className="bg-[#BE2C55] text-[#FFE0EB] hover:bg-[#BE2C55] text-[10px] font-bold tracking-widest font-label-caps px-6 py-3 rounded-full transition-all cursor-pointer uppercase shadow-xs"
                   >
                     ASK AI CONCIERGE
                   </button>
@@ -995,7 +995,7 @@ export default function BrowseCars() {
               {sortedCars.map((car) => (
                 <div
                   key={car.id}
-                  className={`group relative bg-[#FFFFFF] border border-[#E5DACB] rounded-2xl overflow-hidden hover:border-[#C5A059] shadow-xs hover:shadow-xl transition-all duration-300 ${
+                  className={`group relative bg-[#3B1327] border border-[#FFE0EB]/20 rounded-2xl overflow-hidden hover:border-[#BE2C55]/70 shadow-sm hover:shadow-[0_14px_38px_rgba(0,0,0,0.6)] transition-all duration-300 ${
                     viewMode === "list" ? "flex flex-col md:flex-row h-auto md:h-[240px]" : "flex flex-col"
                   }`}
                 >
@@ -1011,7 +1011,7 @@ export default function BrowseCars() {
                     {/* Top badging */}
                     <div className="absolute top-4 left-4 flex gap-2">
                       {car.verified && (
-                        <div className="bg-[#082622] text-[#FFFFFF] px-3 py-0.5 rounded font-label-caps text-[8px] font-bold tracking-widest shadow-xs">
+                        <div className="bg-[#BE2C55] text-[#FFE0EB] px-3 py-0.5 rounded font-label-caps text-[8px] font-bold tracking-widest shadow-xs">
                           ✓ INSPECTED
                         </div>
                       )}
@@ -1027,8 +1027,8 @@ export default function BrowseCars() {
                       onClick={(e) => handleWishlistToggle(car.id, e)}
                       className={`absolute top-4 right-4 w-8 h-8 rounded-full border flex items-center justify-center backdrop-blur-md transition-all cursor-pointer ${
                         wishlist.includes(car.id)
-                          ? "bg-[#C5A059] border-transparent text-[#082622]"
-                          : "bg-[#FFFFFF]/90 border-[#DFD2C0] text-[#082622] hover:text-[#C5A059]"
+                          ? "bg-[#BE2C55] border-transparent text-[#FFE0EB]"
+                          : "bg-[#2A0C1B]/90 border-[#FFE0EB]/30 text-[#FFE0EB] hover:text-[#FF6B96]"
                       }`}
                     >
                       <span className="material-symbols-outlined text-sm font-bold">
@@ -1043,20 +1043,20 @@ export default function BrowseCars() {
                       {/* Line 1: Year & Price */}
                       <div className="flex justify-between items-start gap-4 mb-2">
                         <div>
-                          <h3 className="font-headline-md text-lg md:text-xl text-[#082622] font-bold group-hover:text-[#C5A059] transition-colors leading-tight">
+                          <h3 className="font-headline-md text-lg md:text-xl text-[#FFE0EB] font-bold group-hover:text-[#F3C4D5] transition-colors leading-tight">
                             {car.name}
                           </h3>
-                          <span className="text-[10px] text-[#5C534E] font-medium block mt-0.5">
+                          <span className="text-[10px] text-[#D99BB2] font-medium block mt-0.5">
                             {car.variant}
                           </span>
                         </div>
-                        <div className="text-[#8A631E] font-price-display text-sm md:text-base font-extrabold whitespace-nowrap">
+                        <div className="text-[#FF6B96] font-price-display text-sm md:text-base font-extrabold whitespace-nowrap">
                           {car.price}
                         </div>
                       </div>
 
                       {/* Specs Row */}
-                      <div className="flex flex-wrap gap-x-3 gap-y-1 font-label-caps text-[9px] text-[#5C534E] font-semibold tracking-wider mb-4 border-t border-[#E5DACB] pt-3">
+                      <div className="flex flex-wrap gap-x-3 gap-y-1 font-label-caps text-[9px] text-[#D99BB2] font-semibold tracking-wider mb-4 border-t border-[#FFE0EB]/15 pt-3">
                         <span>{car.year}</span>
                         <span>•</span>
                         <span>{car.kms}</span>
@@ -1067,24 +1067,24 @@ export default function BrowseCars() {
                       </div>
 
                       {/* Trust badges row */}
-                      <div className="flex flex-wrap gap-x-3 gap-y-1.5 mb-5 text-[8.5px] font-bold tracking-wide uppercase text-[#8A631E]">
+                      <div className="flex flex-wrap gap-x-3 gap-y-1.5 mb-5 text-[8.5px] font-bold tracking-wide uppercase text-[#F3C4D5]">
                         <span>✓ Owner Verified</span>
                         <span>•</span>
                         <span>✓ 250+ Pt Inspected</span>
                       </div>
 
                       {/* Location display */}
-                      <div className="flex items-center gap-1 text-[10px] text-[#5C534E] font-medium">
+                      <div className="flex items-center gap-1 text-[10px] text-[#D99BB2] font-medium">
                         <span className="material-symbols-outlined text-xs select-none">location_on</span>
                         <span>{car.location}</span>
                       </div>
                     </div>
 
                     {/* Bottom CTA Deck */}
-                    <div className="flex items-center gap-3 border-t border-[#E5DACB] pt-5 mt-5">
+                    <div className="flex items-center gap-3 border-t border-[#FFE0EB]/15 pt-5 mt-5">
                       <a
                         href={`/cars/${car.id}`}
-                        className="flex-1 bg-[#082622] text-[#FFFFFF] hover:bg-[#C5A059] hover:text-[#082622] font-label-caps text-[9px] font-bold tracking-widest py-3 rounded-xl transition-all cursor-pointer text-center uppercase block shadow-xs"
+                        className="flex-1 bg-gradient-to-r from-[#BE2C55] via-[#D43763] to-[#981D41] text-[#FFE0EB] hover:brightness-105 font-label-caps text-[9px] font-bold tracking-widest py-3 rounded-xl transition-all cursor-pointer text-center uppercase block shadow-xs hover:shadow-[0_4px_15px_rgba(190,44,85,0.35)]"
                       >
                         VIEW DETAILS
                       </a>
@@ -1092,8 +1092,8 @@ export default function BrowseCars() {
                         onClick={(e) => handleCompareToggle(car, e)}
                         className={`px-4 py-3 rounded-xl border text-[9px] font-bold tracking-widest font-label-caps transition-all cursor-pointer uppercase ${
                           compareList.find(c => c.id === car.id)
-                            ? "bg-[#082622] border-transparent text-[#FFFFFF]"
-                            : "border-[#DFD2C0] bg-[#FAF7F2] text-[#082622] hover:border-[#C5A059]"
+                            ? "bg-[#BE2C55] border-transparent text-[#FFE0EB]"
+                            : "border-[#FFE0EB]/25 bg-[#341022] text-[#FFE0EB] hover:border-[#BE2C55] hover:text-[#FF6B96]"
                         }`}
                       >
                         + COMPARE
@@ -1112,19 +1112,19 @@ export default function BrowseCars() {
       {/* Floating Bottom Comparison Deck */}
       {compareList.length > 0 && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-full max-w-lg px-6 animate-fade-up">
-          <div className="bg-[#FFFFFF]/95 backdrop-blur-md border border-[#C5A059] rounded-2xl p-4 shadow-2xl flex items-center justify-between gap-6">
+          <div className="bg-[#3B1327]/95 backdrop-blur-md border border-[#FFE0EB]/60 rounded-2xl p-4 shadow-2xl flex items-center justify-between gap-6">
             <div className="flex flex-col">
-              <span className="font-label-caps text-[10px] tracking-widest font-bold text-[#8A631E]">
+              <span className="font-label-caps text-[10px] tracking-widest font-bold text-[#FFE0EB]">
                 {compareList.length} CAR{compareList.length > 1 ? "S" : ""} SELECTED
               </span>
-              <span className="text-[9px] text-[#5C534E] font-medium mt-0.5 truncate max-w-[240px]">
+              <span className="text-[9px] text-[#D99BB2] font-medium mt-0.5 truncate max-w-[240px]">
                 {compareList.map(c => c.name.split(" ")[0]).join(" vs ")}
               </span>
             </div>
             <div className="flex items-center gap-3 shrink-0">
               <button
                 onClick={() => setCompareList([])}
-                className="text-[9px] font-label-caps tracking-widest text-[#5C534E] hover:text-[#082622] cursor-pointer uppercase font-bold"
+                className="text-[9px] font-label-caps tracking-widest text-[#D99BB2] hover:text-[#FF6B96] cursor-pointer uppercase font-bold"
               >
                 RESET
               </button>
@@ -1133,7 +1133,7 @@ export default function BrowseCars() {
                   const ids = compareList.map(c => c.id).join(",");
                   window.location.href = `/compare?ids=${ids}`;
                 }}
-                className="bg-[#082622] text-[#FFFFFF] hover:bg-[#C5A059] hover:text-[#082622] font-label-caps text-[10px] font-bold tracking-widest px-5 py-2.5 rounded-xl transition-all cursor-pointer uppercase shadow-xs"
+                className="bg-gradient-to-r from-[#BE2C55] via-[#D43763] to-[#981D41] text-[#FFE0EB] hover:brightness-105 font-label-caps text-[10px] font-bold tracking-widest px-5 py-2.5 rounded-xl transition-all cursor-pointer uppercase shadow-md"
               >
                 COMPARE CARS →
               </button>
@@ -1144,25 +1144,25 @@ export default function BrowseCars() {
 
       {/* Mobile Drawer Filter Modal Sheet */}
       {isMobileFilterOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end lg:hidden bg-black/60 backdrop-blur-md animate-fade-in">
-          <div className="w-[330px] sm:w-[380px] max-w-[90vw] h-full bg-[#FBF9F5] border-l border-[#DFD2C0] p-5 sm:p-6 flex flex-col justify-between shadow-2xl animate-fade-up">
+        <div className="fixed inset-0 z-50 flex justify-end lg:hidden bg-black/70 backdrop-blur-md animate-fade-in">
+          <div className="w-[330px] sm:w-[380px] max-w-[90vw] h-full bg-[#2A0C1B] border-l border-[#FFE0EB]/25 p-5 sm:p-6 flex flex-col justify-between shadow-2xl animate-fade-up">
             <div className="flex-1 overflow-hidden flex flex-col">
               {/* Header */}
-              <div className="flex justify-between items-center pb-4 border-b border-[#DFD2C0] mb-4 shrink-0">
+              <div className="flex justify-between items-center pb-4 border-b border-[#FFE0EB]/15 mb-4 shrink-0">
                 <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-primary text-base">tune</span>
-                  <span className="font-label-caps text-xs tracking-widest font-bold text-on-surface uppercase">
+                  <span className="material-symbols-outlined text-[#FF6B96] text-base">tune</span>
+                  <span className="font-label-caps text-xs tracking-widest font-bold text-[#FFE0EB] uppercase">
                     FILTER &amp; SORT CARS
                   </span>
                   {activeFiltersCount > 0 && (
-                    <span className="px-2 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/40 text-[9px] font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-[#45162D] text-[#FFE0EB] border border-[#FFE0EB]/40 text-[9px] font-bold">
                       {activeFiltersCount} active
                     </span>
                   )}
                 </div>
                 <button
                   onClick={() => setIsMobileFilterOpen(false)}
-                  className="w-8 h-8 rounded-full border border-[#DFD2C0] flex items-center justify-center text-on-surface/70 hover:text-primary transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-full border border-[#FFE0EB]/25 flex items-center justify-center text-[#F3C4D5] hover:text-[#FF6B96] transition-colors cursor-pointer"
                   aria-label="Close Filter"
                 >
                   <span className="material-symbols-outlined text-sm font-bold">close</span>
@@ -1172,7 +1172,7 @@ export default function BrowseCars() {
               {/* Scrollable Filters List */}
               <div className="space-y-4 overflow-y-auto flex-1 pr-1 chat-container-scrollbar">
                 {/* SORT BY SECTION */}
-                <div className="border-b border-[#E5DACB] pb-3">
+                <div className="border-b border-[#FFE0EB]/15 pb-3">
                   <button
                     onClick={() => toggleCollapse("price")}
                     className="flex justify-between items-center w-full text-left font-label-caps text-[10px] font-bold tracking-wider text-primary uppercase mb-2 cursor-pointer"
@@ -1183,18 +1183,18 @@ export default function BrowseCars() {
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="w-full bg-[#FAF7F2] border border-[#DFD2C0] rounded-lg px-3 py-2 text-xs text-[#082622] font-bold tracking-wider outline-none cursor-pointer focus:border-primary transition-colors"
+                    className="w-full bg-[#3B1327] border border-[#FFE0EB]/25 rounded-lg px-3 py-2 text-xs text-[#FFE0EB] font-bold tracking-wider outline-none cursor-pointer focus:border-[#BE2C55] transition-colors"
                   >
-                    <option value="Recommended" className="bg-[#FAF7F2] text-[#082622]">Recommended</option>
-                    <option value="Newest First" className="bg-[#FAF7F2] text-[#082622]">Newest First</option>
-                    <option value="Price: Low to High" className="bg-[#FAF7F2] text-[#082622]">Price: Low to High</option>
-                    <option value="Price: High to Low" className="bg-[#FAF7F2] text-[#082622]">Price: High to Low</option>
-                    <option value="KM: Low to High" className="bg-[#FAF7F2] text-[#082622]">KM: Low to High</option>
+                    <option value="Recommended" className="bg-[#3B1327] text-[#FFE0EB]">Recommended</option>
+                    <option value="Newest First" className="bg-[#3B1327] text-[#FFE0EB]">Newest First</option>
+                    <option value="Price: Low to High" className="bg-[#3B1327] text-[#FFE0EB]">Price: Low to High</option>
+                    <option value="Price: High to Low" className="bg-[#3B1327] text-[#FFE0EB]">Price: High to Low</option>
+                    <option value="KM: Low to High" className="bg-[#3B1327] text-[#FFE0EB]">KM: Low to High</option>
                   </select>
                 </div>
 
                 {/* PRICE SECTION */}
-                <div className="border-b border-white/5 pb-3">
+                <div className="border-b border-[#FFE0EB]/10 pb-3">
                   <button
                     onClick={() => toggleCollapse("price")}
                     className="flex justify-between items-center w-full text-left font-label-caps text-[10px] font-bold tracking-wider text-primary uppercase mb-2 cursor-pointer"
@@ -1235,14 +1235,14 @@ export default function BrowseCars() {
                           value={customMin}
                           onChange={(e) => setCustomMin(e.target.value)}
                           placeholder="Min (Lakh)"
-                          className="bg-[#FAF7F2] border border-[#DFD2C0] rounded-lg px-2.5 py-1.5 text-[10px] outline-none text-[#082622] placeholder-[#5C534E]/40 focus:border-primary"
+                          className="bg-[#3B1327] border border-[#FFE0EB]/25 rounded-lg px-2.5 py-1.5 text-[10px] outline-none text-[#FFE0EB] placeholder-[#94A3B8]/50 focus:border-[#BE2C55]"
                         />
                         <input
                           type="number"
                           value={customMax}
                           onChange={(e) => setCustomMax(e.target.value)}
                           placeholder="Max (Lakh)"
-                          className="bg-[#FAF7F2] border border-[#DFD2C0] rounded-lg px-2.5 py-1.5 text-[10px] outline-none text-[#082622] placeholder-[#5C534E]/40 focus:border-primary"
+                          className="bg-[#3B1327] border border-[#FFE0EB]/25 rounded-lg px-2.5 py-1.5 text-[10px] outline-none text-[#FFE0EB] placeholder-[#94A3B8]/50 focus:border-[#BE2C55]"
                         />
                       </div>
                     </div>
@@ -1250,7 +1250,7 @@ export default function BrowseCars() {
                 </div>
 
                 {/* BRAND SECTION */}
-                <div className="border-b border-white/5 pb-3">
+                <div className="border-b border-[#FFE0EB]/10 pb-3">
                   <button
                     onClick={() => toggleCollapse("brand")}
                     className="flex justify-between items-center w-full text-left font-label-caps text-[10px] font-bold tracking-wider text-primary uppercase mb-2 cursor-pointer"
@@ -1280,7 +1280,7 @@ export default function BrowseCars() {
                 </div>
 
                 {/* BODY TYPE SECTION */}
-                <div className="border-b border-white/5 pb-3">
+                <div className="border-b border-[#FFE0EB]/10 pb-3">
                   <button
                     onClick={() => toggleCollapse("body")}
                     className="flex justify-between items-center w-full text-left font-label-caps text-[10px] font-bold tracking-wider text-primary uppercase mb-2 cursor-pointer"
@@ -1310,7 +1310,7 @@ export default function BrowseCars() {
                 </div>
 
                 {/* FUEL TYPE SECTION */}
-                <div className="border-b border-white/5 pb-3">
+                <div className="border-b border-[#FFE0EB]/10 pb-3">
                   <button
                     onClick={() => toggleCollapse("fuel")}
                     className="flex justify-between items-center w-full text-left font-label-caps text-[10px] font-bold tracking-wider text-primary uppercase mb-2 cursor-pointer"
@@ -1340,7 +1340,7 @@ export default function BrowseCars() {
                 </div>
 
                 {/* TRANSMISSION SECTION */}
-                <div className="border-b border-white/5 pb-3">
+                <div className="border-b border-[#FFE0EB]/10 pb-3">
                   <button
                     onClick={() => toggleCollapse("transmission")}
                     className="flex justify-between items-center w-full text-left font-label-caps text-[10px] font-bold tracking-wider text-primary uppercase mb-2 cursor-pointer"
@@ -1370,7 +1370,7 @@ export default function BrowseCars() {
                 </div>
 
                 {/* YEAR SECTION */}
-                <div className="border-b border-white/5 pb-3">
+                <div className="border-b border-[#FFE0EB]/10 pb-3">
                   <button
                     onClick={() => toggleCollapse("year")}
                     className="flex justify-between items-center w-full text-left font-label-caps text-[10px] font-bold tracking-wider text-primary uppercase mb-2 cursor-pointer"
@@ -1400,7 +1400,7 @@ export default function BrowseCars() {
                 </div>
 
                 {/* KILOMETRES DRIVEN */}
-                <div className="border-b border-white/5 pb-3">
+                <div className="border-b border-[#FFE0EB]/10 pb-3">
                   <button
                     onClick={() => toggleCollapse("kms")}
                     className="flex justify-between items-center w-full text-left font-label-caps text-[10px] font-bold tracking-wider text-primary uppercase mb-2 cursor-pointer"
@@ -1464,16 +1464,16 @@ export default function BrowseCars() {
             </div>
 
             {/* Bottom Actions */}
-            <div className="flex gap-3 border-t border-[#DFD2C0] pt-4 shrink-0">
+            <div className="flex gap-3 border-t border-[#FFE0EB]/15 pt-4 shrink-0">
               <button
                 onClick={handleClearFilters}
-                className="flex-1 bg-[#FAF7F2] border border-[#DFD2C0] text-[#082622] hover:bg-[#F2ECE4] font-label-caps text-[10px] font-bold tracking-widest py-3 rounded-xl cursor-pointer transition-colors"
+                className="flex-1 bg-[#3B1327] border border-[#FFE0EB]/25 text-[#FFE0EB] hover:bg-[#45162D] font-label-caps text-[10px] font-bold tracking-widest py-3 rounded-xl cursor-pointer transition-colors"
               >
                 RESET
               </button>
               <button
                 onClick={() => setIsMobileFilterOpen(false)}
-                className="flex-1 bg-gradient-to-r from-[#DFBA73] via-[#FFF3B0] to-[#C29339] text-[#082622] font-label-caps text-[10px] font-bold tracking-widest py-3 rounded-xl cursor-pointer hover:brightness-105 transition-all uppercase shadow-md"
+                className="flex-1 bg-gradient-to-r from-[#BE2C55] via-[#D43763] to-[#981D41] text-[#FFE0EB] font-label-caps text-[10px] font-bold tracking-widest py-3 rounded-xl cursor-pointer hover:brightness-105 transition-all uppercase shadow-md"
               >
                 {activeFiltersCount > 0 ? `APPLY (${activeFiltersCount})` : "APPLY FILTERS"}
               </button>
@@ -1483,33 +1483,33 @@ export default function BrowseCars() {
       )}
 
       {/* Just Arrived Section */}
-      <section className="py-16 border-t border-[#DFD2C0] bg-[#FAF7F2]">
+      <section className="py-16 border-t border-[#FFE0EB]/15 bg-[#341022]">
         <div className="max-w-container-max mx-auto px-margin-desktop">
           <div className="mb-12">
-            <span className="font-label-caps text-xs tracking-widest font-bold text-primary block mb-3">NEW LISTINGS</span>
-            <h2 className="font-headline-lg text-headline-lg text-[#082622]">JUST ARRIVED</h2>
+            <span className="font-label-caps text-xs tracking-widest font-bold text-[#F3C4D5] block mb-3">NEW LISTINGS</span>
+            <h2 className="font-headline-lg text-headline-lg text-[#FFE0EB]">JUST ARRIVED</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {carsList.slice(0, 3).map(car => (
-              <div key={`new-${car.id}`} className="group bg-[#FFFFFF] border border-[#DFD2C0] rounded-xl overflow-hidden hover:border-primary/40 transition-all duration-300 cursor-pointer shadow-sm hover:shadow-md">
+              <div key={`new-${car.id}`} className="group bg-[#3B1327] border border-[#FFE0EB]/20 rounded-xl overflow-hidden hover:border-[#BE2C55]/50 transition-all duration-300 cursor-pointer shadow-sm hover:shadow-xl">
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <div
                     className="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
                     style={{ backgroundImage: `url('${car.imageUrl}')` }}
                   />
-                  <div className="absolute top-4 left-4 bg-emerald-700 text-white px-3 py-0.5 rounded font-label-caps text-[8px] font-bold tracking-widest shadow-xs">
+                  <div className="absolute top-4 left-4 bg-emerald-600 text-white px-3 py-0.5 rounded font-label-caps text-[8px] font-bold tracking-widest shadow-xs">
                     NEW LISTING
                   </div>
-                  <div className="absolute bottom-4 right-4 bg-[#082622]/85 backdrop-blur-sm text-[8px] font-bold tracking-wider px-3 py-1 text-[#FFF3B0] rounded">
+                  <div className="absolute bottom-4 right-4 bg-[#2A0C1B]/85 backdrop-blur-sm text-[8px] font-bold tracking-wider px-3 py-1 text-[#FF6B96] rounded border border-[#FFE0EB]/25">
                     {car.timeAdded || "Listed 2 hours ago"}
                   </div>
                 </div>
                 <div className="p-5 flex justify-between items-center">
                   <div>
-                    <h4 className="font-headline-md text-base text-[#082622] font-bold mb-1">{car.name}</h4>
-                    <span className="text-[9px] text-[#5C534E]/70 font-bold uppercase tracking-widest">{car.year} • {car.kms}</span>
+                    <h4 className="font-headline-md text-base text-[#FFE0EB] font-bold mb-1">{car.name}</h4>
+                    <span className="text-[9px] text-[#D99BB2] font-bold uppercase tracking-widest">{car.year} • {car.kms}</span>
                   </div>
-                  <div className="text-[#8A631E] font-price-display text-xs font-bold">{car.price}</div>
+                  <div className="text-[#FF6B96] font-price-display text-xs font-bold">{car.price}</div>
                 </div>
               </div>
             ))}
@@ -1518,11 +1518,11 @@ export default function BrowseCars() {
       </section>
 
       {/* Browse By Budget Section */}
-      <section className="py-16 border-t border-[#DFD2C0] bg-[#FBF9F5]">
+      <section className="py-16 border-t border-[#FFE0EB]/15 bg-[#2A0C1B]">
         <div className="max-w-container-max mx-auto px-margin-desktop">
           <div className="mb-12 text-center">
-            <span className="font-label-caps text-xs tracking-widest font-bold text-primary block mb-3">EXPLORE RANGES</span>
-            <h2 className="font-headline-lg text-headline-lg text-[#082622]">FIND YOUR CAR BY BUDGET</h2>
+            <span className="font-label-caps text-xs tracking-widest font-bold text-[#F3C4D5] block mb-3">EXPLORE RANGES</span>
+            <h2 className="font-headline-lg text-headline-lg text-[#FFE0EB]">FIND YOUR CAR BY BUDGET</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
@@ -1538,17 +1538,17 @@ export default function BrowseCars() {
                   setSelectedPriceRanges([range.queryVal]);
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
-                className="group border border-[#DFD2C0] bg-[#FFFFFF] rounded-2xl p-8 hover:border-primary/40 hover:-translate-y-1.5 transition-all duration-300 text-center cursor-pointer flex flex-col justify-between h-[180px] shadow-sm hover:shadow-md"
+                className="group border border-[#FFE0EB]/20 bg-[#3B1327] rounded-2xl p-8 hover:border-[#BE2C55]/50 hover:-translate-y-1.5 transition-all duration-300 text-center cursor-pointer flex flex-col justify-between h-[180px] shadow-sm hover:shadow-xl"
               >
                 <div>
-                  <h4 className="font-headline-md text-base text-[#082622] font-bold group-hover:text-primary transition-colors leading-snug">
+                  <h4 className="font-headline-md text-base text-[#FFE0EB] font-bold group-hover:text-[#F3C4D5] transition-colors leading-snug">
                     {range.label}
                   </h4>
-                  <p className="text-[10px] text-[#5C534E]/70 mt-2 font-medium tracking-wide uppercase">
+                  <p className="text-[10px] text-[#D99BB2] mt-2 font-medium tracking-wide uppercase">
                     {range.desc}
                   </p>
                 </div>
-                <div className="text-primary text-xs font-bold font-label-caps tracking-widest group-hover:translate-x-1.5 transition-transform flex items-center justify-center gap-1.5">
+                <div className="text-[#FF6B96] text-xs font-bold font-label-caps tracking-widest group-hover:translate-x-1.5 transition-transform flex items-center justify-center gap-1.5">
                   EXPLORE <span className="material-symbols-outlined text-[10px]">arrow_forward</span>
                 </div>
               </div>
@@ -1558,11 +1558,11 @@ export default function BrowseCars() {
       </section>
 
       {/* Explore By Brand Grid Section */}
-      <section className="py-16 border-t border-[#DFD2C0] bg-[#FAF7F2]">
+      <section className="py-16 border-t border-[#FFE0EB]/15 bg-[#341022]">
         <div className="max-w-container-max mx-auto px-margin-desktop">
           <div className="mb-12 text-center">
-            <span className="font-label-caps text-xs tracking-widest font-bold text-primary block mb-3">EXCLUSIVE PARTNERS</span>
-            <h2 className="font-headline-lg text-headline-lg text-[#082622]">EXPLORE BY BRAND</h2>
+            <span className="font-label-caps text-xs tracking-widest font-bold text-[#F3C4D5] block mb-3">EXCLUSIVE PARTNERS</span>
+            <h2 className="font-headline-lg text-headline-lg text-[#FFE0EB]">EXPLORE BY BRAND</h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-5">
             {["BMW", "Mercedes-Benz", "Audi", "Porsche", "Land Rover", "Jaguar", "Lexus", "Volvo", "Bentley", "Ferrari", "Lamborghini", "Aston Martin"].map(br => (
@@ -1573,12 +1573,12 @@ export default function BrowseCars() {
                   setSelectedBrandChip(br);
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
-                className="group border border-[#DFD2C0] bg-[#FFFFFF] rounded-xl p-5 hover:border-primary/40 text-center cursor-pointer transition-all duration-300 h-[100px] flex flex-col items-center justify-center shadow-sm hover:shadow-md"
+                className="group border border-[#FFE0EB]/20 bg-[#3B1327] rounded-xl p-5 hover:border-[#BE2C55]/50 text-center cursor-pointer transition-all duration-300 h-[100px] flex flex-col items-center justify-center shadow-sm hover:shadow-xl"
               >
-                <span className="text-[10px] font-bold text-[#082622] group-hover:text-primary tracking-widest font-label-caps transition-colors uppercase leading-normal">
+                <span className="text-[10px] font-bold text-[#FFE0EB] group-hover:text-[#F3C4D5] tracking-widest font-label-caps transition-colors uppercase leading-normal">
                   {br}
                 </span>
-                <span className="text-[7.5px] font-bold text-primary/70 tracking-[0.18em] uppercase mt-1 select-none">
+                <span className="text-[7.5px] font-bold text-[#D99BB2] tracking-[0.18em] uppercase mt-1 select-none">
                   EXPLORE COLLECTION
                 </span>
               </div>
@@ -1591,3 +1591,4 @@ export default function BrowseCars() {
     </div>
   );
 }
+

@@ -41,27 +41,27 @@ const FEATURES: Feature[] = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="bg-surface-container-low py-section-gap transition-all duration-1000 ease-out">
+    <section className="bg-[#FFE0EB] py-section-gap transition-all duration-1000 ease-out border-y border-[#BE2C55]/25">
       <div className="max-w-container-max mx-auto px-margin-desktop text-center">
-        <span className="font-label-caps text-label-caps text-primary mb-6 block text-xs font-bold tracking-widest">
+        <span className="font-label-caps text-label-caps text-[#BE2C55] mb-6 block text-xs font-bold tracking-widest">
           UNMATCHED SERVICE
         </span>
-        <h2 className="font-headline-lg text-headline-lg text-on-surface mb-16">
+        <h2 className="font-headline-lg text-headline-lg text-[#2A0C1B] mb-16">
           Why Choose Luxury Car India?
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
           {FEATURES.map((feature, index) => (
             <div
               key={index}
-              className="p-12 glass-panel group hover:-translate-y-2 transition-all duration-500 text-center flex flex-col items-center"
+              className="p-12 bg-[#2A0C1B] border border-[#BE2C55]/35 shadow-[0_16px_38px_rgba(42,12,27,0.22)] rounded-2xl group hover:-translate-y-2 hover:border-[#BE2C55] transition-all duration-500 text-center flex flex-col items-center"
             >
-              <span className="material-symbols-outlined text-4xl text-primary mb-6">
+              <span className="material-symbols-outlined text-4xl text-[#FF6B96] mb-6">
                 {feature.icon}
               </span>
-              <h3 className="font-headline-md text-2xl text-on-surface mb-4">
+              <h3 className="font-headline-md text-2xl text-[#FFE0EB] mb-4">
                 {feature.title}
               </h3>
-              <p className="text-on-surface-variant text-sm leading-relaxed max-w-xs">
+              <p className="text-[#F3C4D5] text-sm leading-relaxed max-w-xs">
                 {feature.description}
               </p>
             </div>
@@ -71,3 +71,4 @@ export default function WhyChooseUs() {
     </section>
   );
 }
+

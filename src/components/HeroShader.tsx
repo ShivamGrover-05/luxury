@@ -29,12 +29,15 @@ export default function HeroShader() {
         float time = u_time * 0.2;
         
         float wave = sin(uv.x * 2.0 + time) * cos(uv.y * 1.5 + time * 0.5);
-        vec3 color = vec3(0.02, 0.02, 0.02); // Deep base
+        float roseWave = cos(uv.x * 1.6 - time * 0.7) * sin(uv.y * 2.2 + time * 0.4);
+        vec3 color = vec3(0.165, 0.047, 0.106); // Black Cherry #2A0C1B
         
-        vec3 gold = vec3(0.83, 0.69, 0.22); // #D4AF37
-        float glow = smoothstep(0.3, 0.9, wave + 0.5) * 0.1;
+        vec3 pink = vec3(1.0, 0.878, 0.922);     // Carousel Pink #FFE0EB
+        vec3 rose = vec3(0.745, 0.173, 0.333);   // Perfect Rose #BE2C55
+        float glowP = smoothstep(0.25, 0.95, wave + 0.5) * 0.08;
+        float glowR = smoothstep(0.35, 1.0, roseWave + 0.5) * 0.16;
         
-        color += gold * glow;
+        color += pink * glowP + rose * glowR;
         gl_FragColor = vec4(color, 1.0);
       }
     `;
@@ -129,3 +132,4 @@ export default function HeroShader() {
     />
   );
 }
+

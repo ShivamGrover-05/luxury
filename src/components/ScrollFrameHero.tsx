@@ -29,6 +29,7 @@ export default function ScrollFrameHero({ className = "" }: ScrollFrameHeroProps
   const currentProgressRef = useRef<number>(0);
   const rafIdRef = useRef<number | null>(null);
   const isLoopRunningRef = useRef<boolean>(false);
+  const lastFrameTimeRef = useRef<number | null>(null);
 
   // Active Viewport Mode: "mobile" (9:16 portrait) or "desktop" (16:9 landscape)
   const activeModeRef = useRef<"mobile" | "desktop">("desktop");
@@ -102,6 +103,10 @@ export default function ScrollFrameHero({ className = "" }: ScrollFrameHeroProps
     if (total === 0) return;
 
     const clampedIndex = Math.min(total - 1, Math.max(0, targetIndex));
+    if (lastRenderedIndexRef.current === clampedIndex && lastRenderedModeRef.current === mode) {
+      return;
+    }
+
     let imgToDraw = activeImages[clampedIndex];
     let usedIndex = clampedIndex;
 
@@ -264,6 +269,7 @@ export default function ScrollFrameHero({ className = "" }: ScrollFrameHeroProps
     }
 
     // Re-draw frame for current smoothed progress
+    lastRenderedIndexRef.current = -1;
     const activeTotal = newMode === "mobile" ? mobilePaths.length : desktopPaths.length;
     const targetIndex = Math.min(
       activeTotal - 1,
@@ -272,14 +278,19 @@ export default function ScrollFrameHero({ className = "" }: ScrollFrameHeroProps
     drawFrameIndex(targetIndex);
   };
 
-  // Continuous Lerp Animation Loop: smoothly interpolates currentProgress -> targetProgress
-  const animationLoop = () => {
+  // Continuous Lerp Animation Loop: delta-time normalized smoothing across 60Hz-144Hz displays
+  const animationLoop = (now: number) => {
+    const prevTime = lastFrameTimeRef.current;
+    lastFrameTimeRef.current = now;
+    const dt = prevTime !== null ? Math.min((now - prevTime) / 1000, 0.05) : 1 / 60;
+
     const diff = targetProgressRef.current - currentProgressRef.current;
     const isMobile = activeModeRef.current === "mobile";
-    const damping = isMobile ? 0.22 : 0.16;
+    const smoothSpeed = isMobile ? 6.5 : 5.0;
+    const alpha = 1 - Math.exp(-smoothSpeed * dt);
 
-    if (Math.abs(diff) > 0.0005) {
-      currentProgressRef.current += diff * damping;
+    if (Math.abs(diff) > 0.0003) {
+      currentProgressRef.current += diff * alpha;
     } else {
       currentProgressRef.current = targetProgressRef.current;
     }
@@ -296,30 +307,31 @@ export default function ScrollFrameHero({ className = "" }: ScrollFrameHeroProps
 
     // Update typography overlay & parallax smoothly
     if (textOverlayRef.current) {
-      const opacity = Math.max(0, Math.min(1, 1 - progress * 2.8));
-      const translateY = -progress * 45;
+      const opacity = Math.max(0, Math.min(1, 1 - progress * 3.6));
+      const translateY = -progress * 55;
       textOverlayRef.current.style.opacity = opacity.toFixed(3);
       textOverlayRef.current.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0)`;
       textOverlayRef.current.style.pointerEvents = opacity < 0.15 ? "none" : "auto";
     }
 
-    // Update bottom gold scroll progress indicator
+    // Update bottom silver scroll progress indicator
     if (progressBarRef.current) {
       progressBarRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
     }
 
     // Hide scroll cue
     if (scrollCueRef.current) {
-      const cueOpacity = Math.max(0, 1 - progress * 8);
+      const cueOpacity = Math.max(0, 1 - progress * 12);
       scrollCueRef.current.style.opacity = cueOpacity.toFixed(3);
       scrollCueRef.current.style.pointerEvents = cueOpacity < 0.1 ? "none" : "auto";
     }
 
     // Stop loop when stationary to preserve 100% idle GPU & CPU
-    if (Math.abs(diff) > 0.0005) {
+    if (Math.abs(targetProgressRef.current - currentProgressRef.current) > 0.0003) {
       rafIdRef.current = requestAnimationFrame(animationLoop);
     } else {
       isLoopRunningRef.current = false;
+      lastFrameTimeRef.current = null;
       rafIdRef.current = null;
     }
   };
@@ -327,6 +339,7 @@ export default function ScrollFrameHero({ className = "" }: ScrollFrameHeroProps
   const startAnimationLoop = () => {
     if (!isLoopRunningRef.current) {
       isLoopRunningRef.current = true;
+      lastFrameTimeRef.current = null;
       rafIdRef.current = requestAnimationFrame(animationLoop);
     }
   };
@@ -468,25 +481,27 @@ export default function ScrollFrameHero({ className = "" }: ScrollFrameHeroProps
       if (rafIdRef.current !== null) {
         cancelAnimationFrame(rafIdRef.current);
       }
+      isLoopRunningRef.current = false;
+      lastFrameTimeRef.current = null;
     };
   }, []);
 
   return (
     <div
       ref={containerRef}
-      className={`relative w-full h-[320vh] bg-[#FBF9F5] ${className}`}
+      className={`relative w-full h-[650vh] md:h-[750vh] bg-[#2A0C1B] ${className}`}
       id="hero-scroll-container"
     >
       {/* Pinned Sticky Stage */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
-        {/* Hardware-accelerated Canvas with bright luxury contrast (Visible in frames mode) */}
+        {/* Hardware-accelerated Canvas with crisp luxury contrast (Visible in frames mode) */}
         <canvas
           ref={canvasRef}
           className={`absolute inset-0 w-full h-full object-cover select-none pointer-events-none will-change-transform transition-opacity duration-500 ${
             heroMode === "video" ? "opacity-0 pointer-events-none" : "opacity-100"
           }`}
           style={{
-            filter: "brightness(1.22) contrast(1.06) saturate(1.04)",
+            filter: "brightness(1.08) contrast(1.06) saturate(1.04)",
           }}
         />
 
@@ -532,13 +547,13 @@ export default function ScrollFrameHero({ className = "" }: ScrollFrameHeroProps
           />
         )}
 
-        {/* Lighter, softer ambient gradient overlays: allows the car to shine brightly */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/10 to-transparent pointer-events-none z-[2]" />
-        <div className="absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-[#FBF9F5]/50 to-transparent pointer-events-none z-[2]" />
-        <div className="absolute bottom-0 left-0 right-0 h-36 bg-gradient-to-t from-[#FBF9F5] via-[#FBF9F5]/40 to-transparent pointer-events-none z-[2]" />
+        {/* Black Cherry, Carousel Pink & Perfect Rose ambient gradient overlays */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#2A0C1B]/88 via-[#2A0C1B]/42 to-transparent pointer-events-none z-[2]" />
+        <div className="absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-[#2A0C1B]/80 to-transparent pointer-events-none z-[2]" />
+        <div className="absolute bottom-0 left-0 right-0 h-36 bg-gradient-to-t from-[#2A0C1B] via-[#2A0C1B]/60 to-transparent pointer-events-none z-[2]" />
 
-        {/* Ambient warm golden glow highlighting the car body */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_35%_45%,rgba(197,160,89,0.12)_0%,transparent_65%)] pointer-events-none z-[2]" />
+        {/* Ambient Black Cherry & Perfect Rose studio aura */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_35%_45%,rgba(190,44,85,0.16)_0%,transparent_60%),radial-gradient(circle_at_75%_30%,rgba(255,224,235,0.09)_0%,transparent_55%)] pointer-events-none z-[2]" />
 
         {/* Foreground Content Container with Fluid Responsive Padding & Layout */}
         <div
@@ -547,15 +562,15 @@ export default function ScrollFrameHero({ className = "" }: ScrollFrameHeroProps
           style={{ transition: "opacity 0.2s ease-out" }}
         >
           <div className="max-w-4xl flex flex-col items-start text-left z-10">
-            {/* Main Gold Metallic Heading with Fully Responsive Text */}
-            <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[68px] leading-[1.12] mb-4 sm:mb-6 font-extrabold tracking-[0.02em] select-none uppercase bg-gradient-to-r from-[#DFBA73] via-[#FFF3B0] to-[#C29339] bg-clip-text text-transparent drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] animate-fade-up">
+            {/* Main Carousel Pink & Rose Metallic Heading */}
+            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[68px] leading-[1.12] mb-4 sm:mb-6 font-bold tracking-[0.02em] select-none uppercase bg-gradient-to-r from-[#FFFFFF] via-[#FFE0EB] to-[#FF6B96] bg-clip-text text-transparent drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] animate-fade-up">
               BUY VERIFIED <br className="hidden xs:inline" />
               LUXURY CARS <br className="hidden xs:inline" />
               DIRECTLY FROM OWNERS
             </h1>
 
-            {/* Subtitles in Gold Small Caps */}
-            <div className="font-label-caps tracking-[0.16em] mb-8 sm:mb-10 flex flex-col gap-1.5 sm:gap-2 select-none uppercase text-[#FFF3B0] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] animate-fade-up">
+            {/* Subtitles in Crisp Carousel Pink Small Caps */}
+            <div className="font-label-caps tracking-[0.16em] mb-8 sm:mb-10 flex flex-col gap-1.5 sm:gap-2 select-none uppercase text-[#FFE0EB] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] animate-fade-up">
               <p className="text-[11px] sm:text-xs md:text-sm font-bold tracking-[0.16em]">
                 SAVE LAKHS. NO DEALER MARGINS.
               </p>
@@ -564,43 +579,43 @@ export default function ScrollFrameHero({ className = "" }: ScrollFrameHeroProps
               </p>
             </div>
 
-            {/* Two Action Buttons (Clean stack on mobile, horizontal on sm+) */}
+            {/* Two Action Buttons (Perfect Rose CTA primary, Black Cherry & Carousel Pink secondary) */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-5 mb-10 sm:mb-14 w-full sm:w-auto animate-fade-up">
               <a href="/browse" className="w-full sm:w-auto">
-                <button className="w-full sm:w-auto bg-gradient-to-r from-[#DFBA73] via-[#FFF3B0] to-[#C29339] text-[#082622] font-label-caps text-xs font-black tracking-[0.18em] px-8 sm:px-10 py-3.5 sm:py-4.5 rounded-full hover:brightness-105 hover:shadow-[0_0_28px_rgba(197,160,89,0.45)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer uppercase shadow-xl whitespace-nowrap text-center">
+                <button className="w-full sm:w-auto bg-gradient-to-r from-[#BE2C55] via-[#D43763] to-[#981D41] text-[#FFE0EB] font-label-caps text-xs font-black tracking-[0.18em] px-8 sm:px-10 py-3.5 sm:py-4.5 rounded-full hover:brightness-110 hover:shadow-[0_0_30px_rgba(190,44,85,0.6)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer uppercase shadow-xl whitespace-nowrap text-center">
                   EXPLORE COLLECTION
                 </button>
               </a>
               <a href="/sell" className="w-full sm:w-auto">
-                <button className="w-full sm:w-auto bg-[#FFFFFF]/90 backdrop-blur-md border border-[#C5A059] text-[#082622] hover:bg-[#F5EFEB] hover:-translate-y-0.5 font-label-caps text-xs font-bold tracking-[0.18em] px-8 sm:px-10 py-3.5 sm:py-4.5 rounded-full transition-all duration-300 cursor-pointer uppercase shadow-lg whitespace-nowrap text-center">
+                <button className="w-full sm:w-auto bg-[#2A0C1B]/85 backdrop-blur-md border border-[#FFE0EB]/45 text-[#FFE0EB] hover:bg-[#BE2C55] hover:border-[#BE2C55] hover:-translate-y-0.5 font-label-caps text-xs font-bold tracking-[0.18em] px-8 sm:px-10 py-3.5 sm:py-4.5 rounded-full transition-all duration-300 cursor-pointer uppercase shadow-lg whitespace-nowrap text-center">
                   SELL YOUR CAR
                 </button>
               </a>
             </div>
 
             {/* Trust Statistics Bar (2x2 grid on mobile, 4 columns on md+) */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:gap-10 pt-6 sm:pt-10 border-t border-[#DFD2C0]/50 w-full animate-fade-in">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:gap-10 pt-6 sm:pt-10 border-t border-[#FFE0EB]/25 w-full animate-fade-in">
               <div className="flex flex-col">
-                <span className="font-light text-[#8A631E] text-2xl sm:text-4xl lg:text-5xl tracking-tight drop-shadow-sm font-semibold">100+</span>
-                <span className="font-label-caps text-[8px] sm:text-[9px] md:text-[10px] text-[#082622] mt-1 sm:mt-2 tracking-widest font-bold uppercase">
+                <span className="font-light text-[#FF6B96] text-2xl sm:text-4xl lg:text-5xl tracking-tight drop-shadow-sm font-semibold">100+</span>
+                <span className="font-label-caps text-[8px] sm:text-[9px] md:text-[10px] text-[#FFE0EB] mt-1 sm:mt-2 tracking-widest font-bold uppercase">
                   VERIFIED CARS
                 </span>
               </div>
-              <div className="flex flex-col md:border-l md:border-[#DFD2C0]/50 md:pl-8 lg:pl-10">
-                <span className="font-light text-[#8A631E] text-2xl sm:text-4xl lg:text-5xl tracking-tight drop-shadow-sm font-semibold">100+</span>
-                <span className="font-label-caps text-[8px] sm:text-[9px] md:text-[10px] text-[#082622] mt-1 sm:mt-2 tracking-widest font-bold uppercase">
+              <div className="flex flex-col md:border-l md:border-[#FFE0EB]/25 md:pl-8 lg:pl-10">
+                <span className="font-light text-[#FF6B96] text-2xl sm:text-4xl lg:text-5xl tracking-tight drop-shadow-sm font-semibold">100+</span>
+                <span className="font-label-caps text-[8px] sm:text-[9px] md:text-[10px] text-[#FFE0EB] mt-1 sm:mt-2 tracking-widest font-bold uppercase">
                   CARS SOLD
                 </span>
               </div>
-              <div className="flex flex-col md:border-l md:border-[#DFD2C0]/50 md:pl-8 lg:pl-10">
-                <span className="font-light text-[#8A631E] text-2xl sm:text-4xl lg:text-5xl tracking-tight drop-shadow-sm font-semibold">500+</span>
-                <span className="font-label-caps text-[8px] sm:text-[9px] md:text-[10px] text-[#082622] mt-1 sm:mt-2 tracking-widest font-bold uppercase">
+              <div className="flex flex-col md:border-l md:border-[#FFE0EB]/25 md:pl-8 lg:pl-10">
+                <span className="font-light text-[#FF6B96] text-2xl sm:text-4xl lg:text-5xl tracking-tight drop-shadow-sm font-semibold">500+</span>
+                <span className="font-label-caps text-[8px] sm:text-[9px] md:text-[10px] text-[#FFE0EB] mt-1 sm:mt-2 tracking-widest font-bold uppercase">
                   RELATIONSHIPS
                 </span>
               </div>
-              <div className="flex flex-col md:border-l md:border-[#DFD2C0]/50 md:pl-8 lg:pl-10">
-                <span className="font-light text-[#8A631E] text-2xl sm:text-4xl lg:text-5xl tracking-tight drop-shadow-sm font-semibold">50+</span>
-                <span className="font-label-caps text-[8px] sm:text-[9px] md:text-[10px] text-[#082622] mt-1 sm:mt-2 tracking-widest font-bold uppercase">
+              <div className="flex flex-col md:border-l md:border-[#FFE0EB]/25 md:pl-8 lg:pl-10">
+                <span className="font-light text-[#FF6B96] text-2xl sm:text-4xl lg:text-5xl tracking-tight drop-shadow-sm font-semibold">50+</span>
+                <span className="font-label-caps text-[8px] sm:text-[9px] md:text-[10px] text-[#FFE0EB] mt-1 sm:mt-2 tracking-widest font-bold uppercase">
                   LUXURY BRANDS
                 </span>
               </div>
@@ -614,23 +629,23 @@ export default function ScrollFrameHero({ className = "" }: ScrollFrameHeroProps
           className="hidden sm:flex absolute bottom-8 right-6 sm:right-8 lg:bottom-12 lg:right-12 z-10 items-center gap-3 select-none pointer-events-none transition-opacity duration-300"
         >
           <div className="flex flex-col items-end">
-            <span className="font-label-caps text-[10px] tracking-[0.25em] text-[#8A631E] uppercase font-bold">
+            <span className="font-label-caps text-[10px] tracking-[0.25em] text-[#FF6B96] uppercase font-bold">
               {heroMode === "video" ? "SCROLL TO EXPLORE" : "SCROLL TO ANIMATE"}
             </span>
-            <span className="text-[9px] text-[#5C534E] tracking-widest uppercase font-semibold">
+            <span className="text-[9px] text-[#FFE0EB] tracking-widest uppercase font-semibold">
               {heroMode === "video" ? "LUXURY MARKETPLACE" : "FRAME SEQUENCE"}
             </span>
           </div>
-          <div className="w-5 h-8 border border-[#C5A059]/50 rounded-full flex justify-center p-1 bg-[#FFFFFF]/80 shadow-sm">
-            <div className="w-1 h-2 bg-[#C5A059] rounded-full animate-bounce" />
+          <div className="w-5 h-8 border border-[#FFE0EB]/50 rounded-full flex justify-center p-1 bg-[#2A0C1B]/85 shadow-sm">
+            <div className="w-1 h-2 bg-[#BE2C55] rounded-full animate-bounce" />
           </div>
         </div>
 
         {/* Cinematic Scroll Progress Bar at very bottom */}
-        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#E5DACB] z-[3]">
+        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#4D1933] z-[3]">
           <div
             ref={progressBarRef}
-            className="h-full bg-gradient-to-r from-[#DFBA73] via-[#FFF3B0] to-[#C29339] origin-left will-change-transform"
+            className="h-full bg-gradient-to-r from-[#FFE0EB] via-[#BE2C55] to-[#981D41] origin-left will-change-transform"
             style={{ transform: "scaleX(0)" }}
           />
         </div>
@@ -638,3 +653,4 @@ export default function ScrollFrameHero({ className = "" }: ScrollFrameHeroProps
     </div>
   );
 }
+

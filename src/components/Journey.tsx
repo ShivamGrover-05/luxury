@@ -36,9 +36,9 @@ const STEPS: Step[] = [
 
 export default function Journey() {
   return (
-    <section className="py-section-gap transition-all duration-1000 ease-out">
+    <section className="py-section-gap bg-[#2A0C1B] transition-all duration-1000 ease-out">
       <div className="max-w-container-max mx-auto px-margin-desktop">
-        <h2 className="font-headline-lg text-headline-lg text-on-surface text-center mb-24">
+        <h2 className="font-headline-lg text-headline-lg text-[#FFE0EB] text-center mb-24">
           The Seamless Journey
         </h2>
         <div className="relative flex flex-col md:flex-row justify-between items-center gap-12">
@@ -51,14 +51,14 @@ export default function Journey() {
               <div
                 className={`w-16 h-16 rounded-full flex items-center justify-center font-headline-md mx-auto mb-6 shadow-xl text-lg font-bold border ${
                   step.num === 1 || step.num === 5
-                    ? "bg-primary text-on-primary border-primary"
-                    : "bg-surface-container-high border-primary text-primary"
+                    ? "bg-gradient-to-br from-[#BE2C55] to-[#981D41] text-[#FFE0EB] border-[#BE2C55] shadow-[0_6px_22px_rgba(190,44,85,0.45)]"
+                    : "bg-[#FFE0EB] border-[#BE2C55] text-[#2A0C1B]"
                 }`}
               >
                 {step.num}
               </div>
-              <h4 className="font-headline-md text-xl mb-2">{step.title}</h4>
-              <p className="text-[12px] text-on-surface-variant leading-relaxed px-2">
+              <h4 className="font-headline-md text-xl text-[#FFE0EB] font-bold mb-2">{step.title}</h4>
+              <p className="text-[12px] text-[#F3C4D5] font-medium leading-relaxed px-2">
                 {step.desc}
               </p>
             </div>
@@ -68,3 +68,4 @@ export default function Journey() {
     </section>
   );
 }
+

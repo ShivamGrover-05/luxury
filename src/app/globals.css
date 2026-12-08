@@ -1,60 +1,78 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Nexa Serif';
+  src: local('Nexa Serif'), local('NexaSerif-Regular'), local('NexaSerif-Bold'), local('Nexa-Bold');
+  font-display: swap;
+}
+
+.font-serif {
+  font-family: 'Nexa Serif', 'Cinzel', 'Playfair Display', 'Cormorant Garamond', Georgia, Cambria, 'Times New Roman', serif !important;
+}
+
+.font-display-lg,
+.font-headline-lg,
+.font-headline-lg-mobile,
+.font-headline-md {
+  font-family: 'Nexa Serif', 'Cinzel', 'Playfair Display', 'Cormorant Garamond', Georgia, Cambria, 'Times New Roman', serif !important;
+}
+
 @theme {
-  --color-inverse-on-surface: #FAF7F2;
-  --color-on-tertiary-fixed-variant: #5C534E;
-  --color-on-secondary-fixed: #082622;
-  --color-outline-variant: #E5DACB;
-  --color-tertiary-fixed: #EFE6D8;
-  --color-surface-container-lowest: #F5EFEB;
-  --color-surface-variant: #F4EFEB;
-  --color-inverse-surface: #082622;
-  --color-on-background: #082622;
-  --color-primary-container: #DFBA73;
-  --color-on-surface: #082622;
-  --color-on-primary: #082622;
-  --color-surface: #FFFFFF;
-  --color-on-primary-fixed: #082622;
-  --color-surface-container-low: #FAF7F2;
-  --color-tertiary-fixed-dim: #DFD2C0;
-  --color-secondary-fixed-dim: #DFD2C0;
-  --color-surface-container-highest: #EBE3D5;
-  --color-error-container: #FFE5E5;
-  --color-on-secondary-fixed-variant: #5C534E;
-  --color-primary-fixed-dim: #C5A059;
-  --color-tertiary-container: #EFE6D8;
-  --color-inverse-primary: #DFBA73;
-  --color-on-primary-container: #082622;
-  --color-on-tertiary: #FFFFFF;
-  --color-background: #FBF9F5;
-  --color-on-tertiary-fixed: #082622;
-  --color-on-primary-fixed-variant: #8A631E;
-  --color-surface-dim: #FAF7F2;
-  --color-surface-tint: #C5A059;
-  --color-surface-container-high: #F2ECE1;
-  --color-on-tertiary-container: #082622;
-  --color-on-error-container: #800000;
-  --color-tertiary: #8A725B;
-  --color-on-secondary: #FFFFFF;
-  --color-error: #D32F2F;
-  --color-secondary-fixed: #EFE6D8;
-  --color-secondary: #082622;
-  --color-on-surface-variant: #5C534E;
-  --color-outline: #DFD2C0;
-  --color-surface-container: #FFFFFF;
-  --color-primary-fixed: #F5E8C7;
-  --color-on-secondary-container: #082622;
-  --color-secondary-container: #EFE6D8;
+  --color-inverse-on-surface: #2A0C1B;
+  --color-on-tertiary-fixed-variant: #7D1B3B;
+  --color-on-secondary-fixed: #2A0C1B;
+  --color-outline-variant: #4D1933;
+  --color-tertiary-fixed: #FFE0EB;
+  --color-surface-container-lowest: #1A0610;
+  --color-surface-variant: #341022;
+  --color-inverse-surface: #FFE0EB;
+  --color-on-background: #FFE0EB;
+  --color-primary-container: #8A1C3D;
+  --color-on-surface: #FFE0EB;
+  --color-on-primary: #FFE0EB;
+  --color-surface: #320F20;
+  --color-on-primary-fixed: #FFE0EB;
+  --color-surface-container-low: #341022;
+  --color-tertiary-fixed-dim: #F5B8CC;
+  --color-secondary-fixed-dim: #FF85AB;
+  --color-surface-container-highest: #4D1933;
+  --color-error-container: #5C0B1E;
+  --color-on-secondary-fixed-variant: #4D1933;
+  --color-primary-fixed-dim: #BE2C55;
+  --color-tertiary-container: #521836;
+  --color-inverse-primary: #BE2C55;
+  --color-on-primary-container: #FFE0EB;
+  --color-on-tertiary: #2A0C1B;
+  --color-background: #2A0C1B;
+  --color-on-tertiary-fixed: #2A0C1B;
+  --color-on-primary-fixed-variant: #FFE0EB;
+  --color-surface-dim: #1C0711;
+  --color-surface-tint: #BE2C55;
+  --color-surface-container-high: #45162D;
+  --color-on-tertiary-container: #FFE0EB;
+  --color-on-error-container: #FECDD3;
+  --color-tertiary: #F5B8CC;
+  --color-on-secondary: #2A0C1B;
+  --color-error: #F43F5E;
+  --color-secondary-fixed: #FFE0EB;
+  --color-secondary: #FFE0EB;
+  --color-on-surface-variant: #F3C4D5;
+  --color-outline: #6B2848;
+  --color-surface-container: #3B1327;
+  --color-primary-fixed: #FFD1E0;
+  --color-on-secondary-container: #FFE0EB;
+  --color-secondary-container: #4D1933;
   --color-on-error: #FFFFFF;
-  --color-surface-bright: #FFFFFF;
-  --color-primary: #C5A059;
+  --color-surface-bright: #561D39;
+  --color-primary: #BE2C55;
 
   /* Fonts */
+  --font-serif: 'Nexa Serif', 'Cinzel', 'Playfair Display', 'Cormorant Garamond', Georgia, Cambria, 'Times New Roman', serif;
   --font-sans: var(--font-dm-sans);
-  --font-display-lg: var(--font-dm-sans);
-  --font-headline-lg: var(--font-dm-sans);
-  --font-headline-lg-mobile: var(--font-dm-sans);
-  --font-headline-md: var(--font-dm-sans);
+  --font-display-lg: 'Nexa Serif', 'Cinzel', 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-headline-lg: 'Nexa Serif', 'Cinzel', 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-headline-lg-mobile: 'Nexa Serif', 'Cinzel', 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-headline-md: 'Nexa Serif', 'Cinzel', 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
   --font-body-lg: var(--font-dm-sans);
   --font-body-md: var(--font-dm-sans);
   --font-label-caps: var(--font-dm-sans);
@@ -76,8 +94,8 @@
 }
 
 :root {
-  --background: #FBF9F5;
-  --foreground: #082622;
+  --background: #2A0C1B;
+  --foreground: #FFE0EB;
 }
 
 /* Absolute Zero-Overflow Base Rules */
@@ -108,27 +126,31 @@ img, video, canvas, svg {
   height: auto;
 }
 
-/* Glass Panels & Luxury Visual Utilities (Light Luxury Ivory/Beige/White Edition) */
+/* Glass Panels & Black Cherry, Carousel Pink & Perfect Rose Visual Utilities */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(59, 19, 39, 0.9);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid #E5DACB;
-  box-shadow: 0 10px 30px rgba(11, 59, 54, 0.04);
+  border: 1px solid rgba(255, 224, 235, 0.22);
+  box-shadow: 0 14px 36px rgba(20, 4, 12, 0.55), inset 0 1px 0 rgba(255, 224, 235, 0.1);
 }
 
 .ghost-border {
-  border: 1px solid #E5DACB;
-  background-color: #FFFFFF;
+  border: 1px solid rgba(255, 224, 235, 0.2);
+  background-color: #3B1327;
 }
 
-.gold-glow:hover {
-  box-shadow: 0 12px 35px rgba(197, 160, 89, 0.22);
-  border-color: rgba(197, 160, 89, 0.6);
+.gold-glow:hover,
+.red-glow:hover,
+.silver-glow:hover {
+  box-shadow: 0 12px 34px rgba(190, 44, 85, 0.32), 0 0 22px rgba(255, 224, 235, 0.14);
+  border-color: rgba(190, 44, 85, 0.75);
 }
 
-.text-gold-gradient {
-  background: linear-gradient(135deg, #8A631E 0%, #C5A059 50%, #8A631E 100%);
+.text-gold-gradient,
+.text-red-gradient,
+.text-silver-gradient {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFE0EB 52%, #BE2C55 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -140,7 +162,7 @@ img, video, canvas, svg {
 }
 
 .timeline-line {
-  background: linear-gradient(90deg, rgba(197, 160, 89, 0) 0%, rgba(197, 160, 89, 1) 50%, rgba(197, 160, 89, 0) 100%);
+  background: linear-gradient(90deg, rgba(255, 224, 235, 0) 0%, rgba(255, 224, 235, 0.7) 30%, rgba(190, 44, 85, 0.95) 50%, rgba(255, 224, 235, 0.7) 70%, rgba(255, 224, 235, 0) 100%);
   height: 1px;
   width: 100%;
 }
@@ -157,25 +179,32 @@ img, video, canvas, svg {
   height: 5px;
 }
 .custom-horizontal-scrollbar::-webkit-scrollbar-track {
-  background: rgba(197, 160, 89, 0.06);
+  background: rgba(255, 224, 235, 0.1);
   border-radius: 9999px;
 }
 .custom-horizontal-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(197, 160, 89, 0.4);
+  background: rgba(190, 44, 85, 0.65);
   border-radius: 9999px;
 }
 .custom-horizontal-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(197, 160, 89, 0.7);
+  background: rgba(255, 224, 235, 0.85);
 }
 
 /* Animations */
 @keyframes gold-pulse {
-  0% { border-color: rgba(197, 160, 89, 0.25); }
-  50% { border-color: rgba(197, 160, 89, 0.7); }
-  100% { border-color: rgba(197, 160, 89, 0.25); }
+  0% { border-color: rgba(255, 224, 235, 0.25); }
+  50% { border-color: rgba(190, 44, 85, 0.85); }
+  100% { border-color: rgba(255, 224, 235, 0.25); }
 }
 
-.animate-gold-pulse {
+@keyframes red-pulse {
+  0% { border-color: rgba(255, 224, 235, 0.25); }
+  50% { border-color: rgba(190, 44, 85, 0.85); }
+  100% { border-color: rgba(255, 224, 235, 0.25); }
+}
+
+.animate-gold-pulse,
+.animate-red-pulse {
   animation: gold-pulse 3s infinite ease-in-out;
 }
 

@@ -13,3 +13,11 @@ node_modules/**
 *.cjs
 *.mp4
 **/*.mp4
+*.zip
+**/*.zip
+photo
+photo/**
+framedesktop
+framedesktop/**
+framemoblie
+framemoblie/**

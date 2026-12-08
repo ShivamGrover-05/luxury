@@ -159,20 +159,20 @@ export default function RentPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FBF9F5] text-[#082622] flex flex-col justify-between selection:bg-[#C5A059] selection:text-white">
+    <div className="min-h-screen bg-[#2A0C1B] text-[#FFE0EB] flex flex-col justify-between selection:bg-[#BE2C55] selection:text-[#FFE0EB]">
       <Navbar />
 
       <main className="flex-1 pt-28 sm:pt-36 pb-20 px-4 sm:px-6 max-w-container-max mx-auto w-full">
         {/* Hero Section */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-14 sm:mb-20 animate-fade-in">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FAF7F2] border border-[#E5DACB] text-[#8A631E] font-label-caps text-[10px] sm:text-xs font-bold tracking-widest uppercase shadow-xs">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#3B1327] border border-[#FFE0EB]/25 text-[#FF6B96] font-label-caps text-[10px] sm:text-xs font-bold tracking-widest uppercase shadow-xs">
             <span>✦</span>
             <span>EXECUTIVE &amp; SUPERCAR RENTAL FLEET</span>
           </div>
           <h1 className="font-headline-md text-3xl sm:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-gold-gradient uppercase leading-tight">
             Rent a Luxury Car
           </h1>
-          <p className="text-sm sm:text-base text-[#5C534E] max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-[#D99BB2] max-w-2xl mx-auto leading-relaxed">
             Experience the pinnacle of automotive prestige. Chauffeur-driven executive VIP limousines, self-drive supercars, weddings, and airport transfers across India.
           </p>
         </div>
@@ -181,11 +181,11 @@ export default function RentPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
           {/* Left Column: Fleet Grid */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-[#E5DACB]">
-              <h2 className="font-headline-md text-lg sm:text-xl font-bold text-[#082622]">
+            <div className="flex items-center justify-between pb-3 border-b border-[#FFE0EB]/15">
+              <h2 className="font-headline-md text-lg sm:text-xl font-bold text-[#FFE0EB]">
                 Featured Rental Fleet ({fleet.length} Vehicles)
               </h2>
-              <span className="text-xs text-[#8A631E] font-label-caps font-bold tracking-wider uppercase">
+              <span className="text-xs text-[#F3C4D5] font-label-caps font-bold tracking-wider uppercase">
                 Pan-India Availability
               </span>
             </div>
@@ -195,53 +195,53 @@ export default function RentPage() {
                 <div
                   key={car.id}
                   onClick={() => setSelectedCar(car.name)}
-                  className={`bg-[#FFFFFF] rounded-2xl overflow-hidden border transition-all duration-300 cursor-pointer p-4 space-y-3.5 shadow-xs hover:shadow-xl group ${
+                  className={`bg-[#3B1327] rounded-2xl overflow-hidden border transition-all duration-300 cursor-pointer p-4 space-y-3.5 shadow-sm hover:shadow-[0_14px_38px_rgba(0,0,0,0.6)] group ${
                     selectedCar === car.name
-                      ? "border-[#C5A059] shadow-[0_8px_25px_rgba(197,160,89,0.22)] ring-1 ring-[#C5A059]"
-                      : "border-[#E5DACB] hover:border-[#C5A059]/60"
+                      ? "border-[#BE2C55] shadow-[0_8px_25px_rgba(190,44,85,0.22)] ring-1 ring-[#BE2C55]"
+                      : "border-[#FFE0EB]/20 hover:border-[#BE2C55]/60"
                   }`}
                 >
-                  <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-[#FAF7F2] border border-[#E5DACB]">
+                  <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-[#210915] border border-[#FFE0EB]/15">
                     <img
                       src={car.image_url}
                       alt={car.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
-                    <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#FFFFFF]/90 backdrop-blur-md text-[9px] font-label-caps font-bold text-[#082622] border border-[#E5DACB] shadow-xs">
+                    <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#2A0C1B]/85 backdrop-blur-md text-[9px] font-label-caps font-bold text-[#FFE0EB] border border-[#FFE0EB]/25 shadow-xs">
                       {car.category}
                     </div>
                     {selectedCar === car.name && (
-                      <div className="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-[#082622] text-[#FFFFFF] flex items-center justify-center text-xs font-bold shadow-md">
+                      <div className="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-[#BE2C55] text-[#FFE0EB] flex items-center justify-center text-xs font-bold shadow-md">
                         ✓
                       </div>
                     )}
                   </div>
 
                   <div>
-                    <span className="font-label-caps text-[9px] tracking-widest text-[#8A631E] font-bold uppercase block">
+                    <span className="font-label-caps text-[9px] tracking-widest text-[#F3C4D5] font-bold uppercase block">
                       {car.brand}
                     </span>
-                    <h3 className="font-headline-md text-sm sm:text-base font-bold text-[#082622] mt-0.5 truncate group-hover:text-[#C5A059] transition-colors">
+                    <h3 className="font-headline-md text-sm sm:text-base font-bold text-[#FFE0EB] mt-0.5 truncate group-hover:text-[#F3C4D5] transition-colors">
                       {car.name}
                     </h3>
                   </div>
 
-                  <p className="text-[11px] text-[#5C534E] line-clamp-2 leading-relaxed font-normal">
+                  <p className="text-[11px] text-[#D99BB2] line-clamp-2 leading-relaxed font-normal">
                     {car.description}
                   </p>
 
-                  <div className="pt-2 border-t border-[#E5DACB] flex items-center justify-between">
+                  <div className="pt-2 border-t border-[#FFE0EB]/15 flex items-center justify-between">
                     <div>
-                      <span className="text-[9px] text-[#5C534E] block font-label-caps uppercase font-semibold">DAILY TARIFF</span>
-                      <span className="text-sm font-extrabold text-[#8A631E]">{car.daily_rate}</span>
+                      <span className="text-[9px] text-[#D99BB2] block font-label-caps uppercase font-semibold">DAILY TARIFF</span>
+                      <span className="text-sm font-extrabold text-[#FF6B96]">{car.daily_rate}</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => setSelectedCar(car.name)}
                       className={`px-3 py-1.5 rounded-xl font-label-caps text-[10px] font-bold tracking-wider uppercase transition-colors cursor-pointer ${
                         selectedCar === car.name
-                          ? "bg-[#082622] text-[#FFFFFF]"
-                          : "bg-[#FAF7F2] text-[#082622] border border-[#DFD2C0] hover:border-[#C5A059]"
+                          ? "bg-[#BE2C55] text-[#FFE0EB]"
+                          : "bg-[#210915] text-[#FFE0EB] border border-[#FFE0EB]/25 hover:border-[#BE2C55] hover:text-[#FF6B96]"
                       }`}
                     >
                       {selectedCar === car.name ? "Selected" : "Select"}
@@ -253,37 +253,37 @@ export default function RentPage() {
           </div>
 
           {/* Right Column: Instant Booking Form (Triggers Lead Directly to Super Admin) */}
-          <div className="lg:col-span-5 sticky top-28 bg-[#FFFFFF] border border-[#E5DACB] rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden backdrop-blur-xl">
-            <div className="border-b border-[#E5DACB] pb-5 mb-6">
+          <div className="lg:col-span-5 sticky top-28 bg-[#3B1327] border border-[#FFE0EB]/25 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden backdrop-blur-xl">
+            <div className="border-b border-[#FFE0EB]/15 pb-5 mb-6">
               <div className="flex items-center gap-2">
-                <span className="text-[#C5A059] text-xs">✦</span>
-                <span className="font-label-caps text-[10px] tracking-[0.2em] text-[#8A631E] uppercase font-bold">
+                <span className="text-[#FF6B96] text-xs">✦</span>
+                <span className="font-label-caps text-[10px] tracking-[0.2em] text-[#F3C4D5] uppercase font-bold">
                   INSTANT RENTAL RESERVATION
                 </span>
               </div>
-              <h2 className="font-headline-md text-xl sm:text-2xl font-serif font-bold text-[#082622] mt-1">
+              <h2 className="font-headline-md text-xl sm:text-2xl font-serif font-bold text-[#FFE0EB] mt-1">
                 Book Your Luxury Drive
               </h2>
-              <p className="text-xs text-[#5C534E] mt-1 leading-relaxed">
+              <p className="text-xs text-[#D99BB2] mt-1 leading-relaxed">
                 Fill your details below. Your lead is instantly dispatched to our Super Admin &amp; concierge dispatch team.
               </p>
             </div>
 
             {submitted ? (
               <div className="py-10 text-center space-y-5 animate-fade-in">
-                <div className="w-16 h-16 rounded-full bg-[#FAF7F2] border border-[#C5A059] text-[#082622] text-3xl flex items-center justify-center mx-auto shadow-sm">
+                <div className="w-16 h-16 rounded-full bg-[#210915] border border-[#FFE0EB]/50 text-[#FFE0EB] text-3xl flex items-center justify-center mx-auto shadow-sm">
                   ✓
                 </div>
                 <div>
                   <h3 className="font-headline-md text-xl font-bold text-gold-gradient uppercase">
                     Rental Request Received!
                   </h3>
-                  <p className="text-xs text-[#5C534E] mt-2 max-w-sm mx-auto leading-relaxed">
-                    Thank you, <strong>{name}</strong>. Your rental request for <strong>{selectedCar}</strong> has been logged in our Super Admin system. A confirmation email has been dispatched.
+                  <p className="text-xs text-[#D99BB2] mt-2 max-w-sm mx-auto leading-relaxed">
+                    Thank you, <strong className="text-[#FFE0EB]">{name}</strong>. Your rental request for <strong className="text-[#FFE0EB]">{selectedCar}</strong> has been logged in our Super Admin system. A confirmation email has been dispatched.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E5DACB] text-xs text-[#082622] space-y-1">
+                <div className="p-4 rounded-2xl bg-[#210915] border border-[#FFE0EB]/20 text-xs text-[#FFE0EB] space-y-1">
                   <div><strong>Selected Car:</strong> {selectedCar}</div>
                   <div><strong>Duration:</strong> {selectedDuration}</div>
                   <div><strong>City:</strong> {city}</div>
@@ -302,7 +302,7 @@ export default function RentPage() {
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="text-xs text-[#5C534E] hover:text-[#082622] underline pt-1 cursor-pointer"
+                    className="text-xs text-[#D99BB2] hover:text-[#FF6B96] underline pt-1 cursor-pointer"
                   >
                     Submit Another Booking
                   </button>
@@ -311,23 +311,23 @@ export default function RentPage() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 {errorMsg && (
-                  <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-600 text-xs font-medium text-center">
+                  <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-medium text-center">
                     {errorMsg}
                   </div>
                 )}
 
                 {/* Selected Car Display */}
                 <div>
-                  <label className="block font-label-caps text-[10px] tracking-widest text-[#8A631E] uppercase font-semibold mb-1.5">
+                  <label className="block font-label-caps text-[10px] tracking-widest text-[#F3C4D5] uppercase font-semibold mb-1.5">
                     Selected Luxury Vehicle *
                   </label>
                   <select
                     value={selectedCar}
                     onChange={(e) => setSelectedCar(e.target.value)}
-                    className="w-full bg-[#FAF7F2] border border-[#DFD2C0] rounded-xl px-4 py-3 text-xs text-[#082622] focus:outline-none focus:border-[#C5A059] font-bold"
+                    className="w-full bg-[#210915] border border-[#FFE0EB]/25 rounded-xl px-4 py-3 text-xs text-[#FFE0EB] focus:outline-none focus:border-[#BE2C55] font-bold"
                   >
                     {fleet.map((c) => (
-                      <option key={c.id} value={c.name} className="bg-[#FFFFFF] text-[#082622]">
+                      <option key={c.id} value={c.name} className="bg-[#3B1327] text-[#FFE0EB]">
                         {c.name} ({c.daily_rate})
                       </option>
                     ))}
@@ -336,7 +336,7 @@ export default function RentPage() {
 
                 {/* Full Name */}
                 <div>
-                  <label className="block font-label-caps text-[10px] tracking-widest text-[#8A631E] uppercase font-semibold mb-1.5">
+                  <label className="block font-label-caps text-[10px] tracking-widest text-[#F3C4D5] uppercase font-semibold mb-1.5">
                     Your Full Name *
                   </label>
                   <input
@@ -345,14 +345,14 @@ export default function RentPage() {
                     placeholder="e.g. Vikram Singhania"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full bg-[#FAF7F2] border border-[#DFD2C0] rounded-xl px-4 py-3 text-xs text-[#082622] focus:outline-none focus:border-[#C5A059] placeholder:text-[#5C534E]/40"
+                    className="w-full bg-[#210915] border border-[#FFE0EB]/25 rounded-xl px-4 py-3 text-xs text-[#FFE0EB] focus:outline-none focus:border-[#BE2C55] placeholder:text-[#D99BB2]/50"
                   />
                 </div>
 
                 {/* Email (Gmail) & Phone */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block font-label-caps text-[10px] tracking-widest text-[#8A631E] uppercase font-semibold mb-1.5">
+                    <label className="block font-label-caps text-[10px] tracking-widest text-[#F3C4D5] uppercase font-semibold mb-1.5">
                       Gmail / Email *
                     </label>
                     <input
@@ -361,12 +361,12 @@ export default function RentPage() {
                       placeholder="vikram@gmail.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-[#FAF7F2] border border-[#DFD2C0] rounded-xl px-4 py-3 text-xs text-[#082622] focus:outline-none focus:border-[#C5A059] placeholder:text-[#5C534E]/40"
+                      className="w-full bg-[#210915] border border-[#FFE0EB]/25 rounded-xl px-4 py-3 text-xs text-[#FFE0EB] focus:outline-none focus:border-[#BE2C55] placeholder:text-[#D99BB2]/50"
                     />
                   </div>
 
                   <div>
-                    <label className="block font-label-caps text-[10px] tracking-widest text-[#8A631E] uppercase font-semibold mb-1.5">
+                    <label className="block font-label-caps text-[10px] tracking-widest text-[#F3C4D5] uppercase font-semibold mb-1.5">
                       Phone Number *
                     </label>
                     <input
@@ -375,7 +375,7 @@ export default function RentPage() {
                       placeholder="+91 98200 00000"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full bg-[#FAF7F2] border border-[#DFD2C0] rounded-xl px-4 py-3 text-xs text-[#082622] focus:outline-none focus:border-[#C5A059] placeholder:text-[#5C534E]/40"
+                      className="w-full bg-[#210915] border border-[#FFE0EB]/25 rounded-xl px-4 py-3 text-xs text-[#FFE0EB] focus:outline-none focus:border-[#BE2C55] placeholder:text-[#D99BB2]/50"
                     />
                   </div>
                 </div>
@@ -383,59 +383,59 @@ export default function RentPage() {
                 {/* Duration & City */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block font-label-caps text-[10px] tracking-widest text-[#8A631E] uppercase font-semibold mb-1.5">
+                    <label className="block font-label-caps text-[10px] tracking-widest text-[#F3C4D5] uppercase font-semibold mb-1.5">
                       Rental Duration
                     </label>
                     <select
                       value={selectedDuration}
                       onChange={(e) => setSelectedDuration(e.target.value)}
-                      className="w-full bg-[#FAF7F2] border border-[#DFD2C0] rounded-xl px-4 py-3 text-xs text-[#082622] focus:outline-none focus:border-[#C5A059]"
+                      className="w-full bg-[#210915] border border-[#FFE0EB]/25 rounded-xl px-4 py-3 text-xs text-[#FFE0EB] focus:outline-none focus:border-[#BE2C55]"
                     >
-                      <option value="1 Day">1 Day (24 Hours)</option>
-                      <option value="Weekend (3 Days)">Weekend (3 Days)</option>
-                      <option value="1 Week (7 Days)">1 Week (7 Days)</option>
-                      <option value="1 Month">Monthly Retainer</option>
-                      <option value="Wedding / Event">Wedding / VIP Event</option>
+                      <option value="1 Day" className="bg-[#3B1327]">1 Day (24 Hours)</option>
+                      <option value="Weekend (3 Days)" className="bg-[#3B1327]">Weekend (3 Days)</option>
+                      <option value="1 Week (7 Days)" className="bg-[#3B1327]">1 Week (7 Days)</option>
+                      <option value="1 Month" className="bg-[#3B1327]">Monthly Retainer</option>
+                      <option value="Wedding / Event" className="bg-[#3B1327]">Wedding / VIP Event</option>
                     </select>
                   </div>
 
                   <div>
-                    <label className="block font-label-caps text-[10px] tracking-widest text-[#8A631E] uppercase font-semibold mb-1.5">
+                    <label className="block font-label-caps text-[10px] tracking-widest text-[#F3C4D5] uppercase font-semibold mb-1.5">
                       Delivery City
                     </label>
                     <select
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      className="w-full bg-[#FAF7F2] border border-[#DFD2C0] rounded-xl px-4 py-3 text-xs text-[#082622] focus:outline-none focus:border-[#C5A059]"
+                      className="w-full bg-[#210915] border border-[#FFE0EB]/25 rounded-xl px-4 py-3 text-xs text-[#FFE0EB] focus:outline-none focus:border-[#BE2C55]"
                     >
-                      <option value="Mumbai">Mumbai</option>
-                      <option value="Delhi NCR">Delhi NCR</option>
-                      <option value="Bangalore">Bangalore</option>
-                      <option value="Hyderabad">Hyderabad</option>
-                      <option value="Chennai">Chennai</option>
-                      <option value="Goa">Goa</option>
-                      <option value="Jaipur">Jaipur</option>
-                      <option value="Pan-India Custom">Other / Pan-India</option>
+                      <option value="Mumbai" className="bg-[#3B1327]">Mumbai</option>
+                      <option value="Delhi NCR" className="bg-[#3B1327]">Delhi NCR</option>
+                      <option value="Bangalore" className="bg-[#3B1327]">Bangalore</option>
+                      <option value="Hyderabad" className="bg-[#3B1327]">Hyderabad</option>
+                      <option value="Chennai" className="bg-[#3B1327]">Chennai</option>
+                      <option value="Goa" className="bg-[#3B1327]">Goa</option>
+                      <option value="Jaipur" className="bg-[#3B1327]">Jaipur</option>
+                      <option value="Pan-India Custom" className="bg-[#3B1327]">Other / Pan-India</option>
                     </select>
                   </div>
                 </div>
 
                 {/* Start Date */}
                 <div>
-                  <label className="block font-label-caps text-[10px] tracking-widest text-[#8A631E] uppercase font-semibold mb-1.5">
+                  <label className="block font-label-caps text-[10px] tracking-widest text-[#F3C4D5] uppercase font-semibold mb-1.5">
                     Desired Start Date
                   </label>
                   <input
                     type="date"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="w-full bg-[#FAF7F2] border border-[#DFD2C0] rounded-xl px-4 py-3 text-xs text-[#082622] focus:outline-none focus:border-[#C5A059]"
+                    className="w-full bg-[#210915] border border-[#FFE0EB]/25 rounded-xl px-4 py-3 text-xs text-[#FFE0EB] focus:outline-none focus:border-[#BE2C55]"
                   />
                 </div>
 
                 {/* Notes */}
                 <div>
-                  <label className="block font-label-caps text-[10px] tracking-widest text-[#8A631E] uppercase font-semibold mb-1.5">
+                  <label className="block font-label-caps text-[10px] tracking-widest text-[#F3C4D5] uppercase font-semibold mb-1.5">
                     Special Requirements (Chauffeur, Airport VIP, Escort)
                   </label>
                   <textarea
@@ -443,7 +443,7 @@ export default function RentPage() {
                     placeholder="e.g. Uniformed English-speaking chauffeur needed, airport pickup at Terminal 2..."
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    className="w-full bg-[#FAF7F2] border border-[#DFD2C0] rounded-xl p-3 text-xs text-[#082622] focus:outline-none focus:border-[#C5A059] placeholder:text-[#5C534E]/40 resize-none"
+                    className="w-full bg-[#210915] border border-[#FFE0EB]/25 rounded-xl p-3 text-xs text-[#FFE0EB] focus:outline-none focus:border-[#BE2C55] placeholder:text-[#D99BB2]/50 resize-none"
                   />
                 </div>
 
@@ -451,11 +451,11 @@ export default function RentPage() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 rounded-xl bg-gradient-to-r from-[#DFBA73] via-[#FFF3B0] to-[#C29339] text-[#082622] font-label-caps text-xs font-black tracking-[0.2em] uppercase hover:brightness-105 transition-all cursor-pointer shadow-md flex items-center justify-center gap-2"
+                    className="w-full py-4 rounded-xl bg-gradient-to-r from-[#BE2C55] via-[#D43763] to-[#981D41] text-[#FFE0EB] font-label-caps text-xs font-black tracking-[0.2em] uppercase hover:brightness-105 hover:shadow-[0_4px_22px_rgba(190,44,85,0.45)] transition-all cursor-pointer shadow-md flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <>
-                        <div className="w-4 h-4 border-2 border-[#082622] border-t-transparent rounded-full animate-spin" />
+                        <div className="w-4 h-4 border-2 border-[#FFE0EB] border-t-transparent rounded-full animate-spin" />
                         <span>DISPATCHING LEAD TO SUPER ADMIN...</span>
                       </>
                     ) : (
@@ -467,7 +467,7 @@ export default function RentPage() {
                   </button>
                 </div>
 
-                <p className="text-[10px] text-[#5C534E]/70 text-center pt-1 font-medium">
+                <p className="text-[10px] text-[#D99BB2] text-center pt-1 font-medium">
                   🔒 Zero-Spam Guarantee • Official Luxury Car India Direct Dispatch
                 </p>
               </form>
@@ -480,3 +480,4 @@ export default function RentPage() {
     </div>
   );
 }
+
